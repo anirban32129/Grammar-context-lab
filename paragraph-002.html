@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Meeting That Almost Didn't Happen — English Grammar Context Lab</title>
+<meta name="description" content="Explore tense, aspect, and clause structure through a short workplace story." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="The Meeting That Almost Didn't Happen — English Grammar Context Lab" />
+<meta property="og:description" content="Explore tense, aspect, and clause structure through a short workplace story." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="The Meeting That Almost Didn't Happen — English Grammar Context Lab" />
+<meta name="twitter:description" content="Explore tense, aspect, and clause structure through a short workplace story." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.55); --ink:#232320; --ink-soft:#4b4940;
+    --rule:rgba(255,255,255,0.5); --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a; --pen-red:#b4463d;
+    --cat-article:#b4463d; --cat-noun:#1f4b4a; --cat-verb:#8a4f9e; --cat-pronoun:#3f7a3f;
+    --cat-preposition:#b8822a; --cat-adjective:#2f6f8f; --cat-adverb:#a05a2c; --cat-conjunction:#6b6b3f;
+    --cat-clause:#45566b; --cat-phrase:#6e4a3f; --cat-interjection:#a13f7a; --cat-default:#56534a;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.65);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.16), inset 0 1px 0 rgba(255,255,255,0.5);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(31,75,74,0.38), transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(227,167,62,0.38), transparent 45%),
+      radial-gradient(circle at 30% 85%, rgba(180,70,61,0.22), transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(63,122,63,0.22), transparent 45%),
+      linear-gradient(135deg, #e9e4d6 0%, #dbe7e4 45%, #f2e2c8 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.45);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:10}
+  .header-inner{max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
+  nav a{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);text-decoration:none;margin-left:16px}
+  nav a:hover{color:var(--teal-deep)}
+  main{max-width:1100px;margin:0 auto;padding:36px 24px 90px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .badge{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.7);color:var(--ink-soft);background:rgba(255,255,255,0.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .badge.level{color:var(--mustard-deep);border-color:var(--mustard-deep)}
+  h1{font-family:var(--font-display);font-size:30px;margin:0 0 10px;text-shadow:0 1px 0 rgba(255,255,255,0.4)}
+  .desc{color:var(--ink-soft);max-width:60ch;margin:0 0 8px}
+  .focus-status{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);padding:9px 14px;border-radius:12px;margin:14px 0 6px;display:none;box-shadow:var(--glass-shadow)}
+  .focus-status.active{display:block}
+  .focus-status strong{color:var(--ink)}
+  .focus-status a{margin-left:10px}
+  .layer-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px;font-family:var(--font-mono);font-size:12px}
+  .chip{border:var(--glass-border);background:rgba(255,255,255,0.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink-soft);padding:6px 12px;border-radius:999px;cursor:pointer;font-family:var(--font-mono);font-size:12px}
+  .chip[aria-pressed="true"]{background:rgba(31,75,74,0.75);border-color:rgba(31,75,74,0.8);color:#fff}
+  .layout{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start;margin-top:20px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .page{background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-radius:20px;padding:32px;box-shadow:var(--glass-shadow)}
+  @media (max-width:620px){.page{padding:22px 18px}}
+  .passage{font-family:var(--font-body);font-size:21px;line-height:2}
+  .passage p{margin:0 0 1.2em}
+  .tok{cursor:pointer;border-radius:4px;padding:0 1px;box-shadow:inset 0 -3px 0 -1px var(--cat-color,var(--mustard));transition:background-color .15s ease}
+  .tok:hover{background:rgba(227,167,62,.22)}
+  .tok.dim{opacity:.35}
+  .tok.active{background:rgba(227,167,62,.38);box-shadow:inset 0 -3px 0 -1px var(--mustard-deep)}
+  .tok:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+  .legend span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--swatch,var(--ink-soft));margin-right:5px;vertical-align:-1px}
+  .note{position:sticky;top:90px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);border-radius:20px;padding:22px;font-size:14.5px;max-height:calc(100vh - 130px);overflow-y:auto;box-shadow:var(--glass-shadow)}
+  .note-empty{color:var(--ink-soft);font-family:var(--font-mono);font-size:13px}
+  .note h2{font-family:var(--font-display);font-size:21px;margin:0 0 4px}
+  .note-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-family:var(--font-mono);font-size:11px;padding:3px 9px;border-radius:999px;color:#fff;background:var(--cat-color,var(--ink-soft))}
+  .note-sec{margin-bottom:14px}
+  .note-sec h3{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin:0 0 4px}
+  .note-sec p,.note-sec li{margin:0;font-size:14.5px;line-height:1.55}
+  .note-sec.rule{background:rgba(180,70,61,.12);border-left:2px solid var(--pen-red);padding:8px 10px;border-radius:8px}
+  .note-sec.rule h3{color:var(--pen-red)}
+  .note-sec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .note-sec li{padding-left:14px;position:relative;color:var(--ink-soft)}
+  .note-sec li::before{content:"—";position:absolute;left:0;color:var(--rule)}
+  .close-btn{display:none}
+  @media (max-width:900px){
+    .note{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:72vh;border-radius:24px 24px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.22);transform:translateY(100%);transition:transform .22s ease;z-index:50}
+    .note.open{transform:translateY(0)}
+    .backdrop{display:block;position:fixed;inset:0;background:rgba(35,35,32,.35);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:45}
+    .backdrop.open{opacity:1;pointer-events:auto}
+    .close-btn{display:block;margin:-4px 0 10px auto;font-family:var(--font-mono);font-size:12px;background:rgba(255,255,255,0.4);border:var(--glass-border);border-radius:999px;padding:5px 12px;cursor:pointer}
+  }
+  .backdrop{display:none}
+  .test-section{margin-top:36px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-radius:20px;padding:28px;box-shadow:var(--glass-shadow)}
+  @media (max-width:620px){.test-section{padding:20px}}
+  .test-section h2{font-family:var(--font-display);font-size:22px;margin:0 0 6px}
+  .test-section > p{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px}
+  .test-start-btn{font-family:var(--font-mono);font-size:14px;padding:11px 20px;border-radius:999px;border:1px solid rgba(31,75,74,0.7);background:rgba(31,75,74,0.75);backdrop-filter:blur(8px);color:#fff;cursor:pointer}
+  .test-body{display:none;margin-top:20px}
+  .test-body.open{display:block}
+  .q-block{border-top:1px solid rgba(255,255,255,0.5);padding:18px 0}
+  .q-block:first-child{border-top:none;padding-top:0}
+  .q-num{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+  .q-sentence{margin:6px 0 10px;font-size:16px}
+  .q-sentence strong{background:rgba(227,167,62,.4);padding:0 2px;border-radius:2px}
+  .q-prompt{font-family:var(--font-mono);font-size:13px;margin-bottom:10px}
+  .q-options label{display:block;padding:7px 0;cursor:pointer;font-size:14.5px}
+  .q-feedback{margin-top:8px;font-size:13.5px;display:none}
+  .q-feedback.shown{display:block}
+  .test-submit-btn{margin-top:10px;font-family:var(--font-mono);font-size:14px;padding:11px 22px;border-radius:999px;border:1px solid rgba(31,75,74,0.7);background:rgba(31,75,74,0.75);backdrop-filter:blur(8px);color:#fff;cursor:pointer}
+  .test-score{margin-top:16px;font-family:var(--font-mono);font-size:14px;color:var(--ink)}
+  footer{max-width:1100px;margin:0 auto;padding:30px 24px 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid rgba(255,255,255,0.5)}
+
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;box-shadow:0 0 0 rgba(227,167,62,0.0);}
+  .brand-mark::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.75),transparent);transform:skewX(-20deg);animation:brandShine 3.4s ease-in-out infinite;}
+  @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
+  @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">EN</span><span class="brand-name">Grammar Context Lab</span></a>
+    <nav><a href="index.html">Home</a><a href="tools.html">Lessons</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="badges">
+    <span class="badge level">Intermediate</span>
+    <span class="badge">Short length</span>
+    <span class="badge">Everyday</span>
+  </div>
+  <h1>The Meeting That Almost Didn't Happen</h1>
+  <p class="desc">Explore tense, aspect, and clause structure through a short workplace story.</p>
+  <p class="focus-status" id="focusStatus"></p>
+  <div class="layer-filters" id="layerFilters"></div>
+
+  <div class="layout">
+    <div class="page">
+      <div class="passage" id="passage"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="note" id="note"></aside>
+  </div>
+
+  <section class="test-section">
+    <h2>Optional: test what you just read</h2>
+    <p>A short, ungraded check based only on this passage — completely optional.</p>
+    <button type="button" class="test-start-btn" id="testStartBtn">Take the test</button>
+    <div class="test-body" id="testBody"></div>
+  </section>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+
+<footer>This lesson page is fully self-contained — its data, styling, and logic all live in this one file. Part-of-speech focus is saved in your browser and carries over between lessons.</footer>
+
+<script>
+
+const LESSON = {"id": "paragraph-002", "title": "The Meeting That Almost Didn't Happen", "level": "intermediate", "topics": ["tense and aspect", "conjunctions", "clauses"], "description": "Explore tense, aspect, and clause structure through a short workplace story.", "paragraphs": [{"id": "p1", "text": "Although she had been waiting for an hour, Priya stayed calm because she knew the delay was not her fault.", "annotations": [{"id": "b1", "start": 0, "end": 8, "display": "Although", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing a contrast between two clauses.", "contextExplanation": "\"Although\" signals that what follows (a long wait) will contrast with what comes in the main clause (staying calm) \u2014 normally waiting would cause frustration, but here it didn't.", "rule": "Subordinating conjunctions like \"although,\" \"because,\" and \"since\" attach a dependent clause to a main clause and signal the logical relationship between them.", "compare": "Compare with \"but,\" a coordinating conjunction, which would join two independent clauses instead: \"She had been waiting for an hour, but she stayed calm.\"", "examples": ["Although it rained, they went for a walk.", "Although he is tired, he keeps working."]}, {"id": "b2", "start": 9, "end": 29, "display": "she had been waiting", "category": "verb phrase", "subtype": "past perfect continuous", "shortDefinition": "A verb phrase describing an action that continued up to a point in the past.", "contextExplanation": "This shows Priya's waiting started before and continued up until another past moment (implied: until the meeting started or someone arrived).", "rule": "Past perfect continuous = had + been + verb-ing, used for a duration of action leading up to a past reference point.", "compare": "Compare with the simple past \"she waited,\" which would just state the fact without emphasizing duration leading up to a later moment.", "examples": ["He had been working for hours when the call came.", "They had been driving all night before they stopped."]}, {"id": "b3", "start": 30, "end": 41, "display": "for an hour", "category": "prepositional phrase", "subtype": "adverbial, duration", "shortDefinition": "A phrase telling us how long the waiting lasted.", "contextExplanation": "\"For an hour\" measures the duration of the waiting described just before it, answering the question \"how long?\"", "rule": "\"For\" + a length of time expresses duration; \"since\" + a point in time expresses a starting point instead.", "compare": "Compare with \"since noon,\" which would name the starting point of the wait rather than its length.", "examples": ["We talked for two hours.", "She has lived here for six years."]}, {"id": "b4", "start": 43, "end": 48, "display": "Priya", "category": "noun", "subtype": "proper noun", "shortDefinition": "A proper noun naming a specific person.", "contextExplanation": "\"Priya\" names the subject of the main clause \u2014 the person who stayed calm.", "rule": "Proper nouns name specific people, places, or things and are always capitalized.", "compare": "Compare with the pronoun \"she,\" used earlier in the sentence to refer to the same person before her name is given.", "examples": ["Tokyo is a large city.", "Marcus finished the report early."]}, {"id": "b5", "start": 49, "end": 60, "display": "stayed calm", "category": "verb phrase", "subtype": "simple past + adjective complement", "shortDefinition": "A linking construction showing Priya's resulting state.", "contextExplanation": "\"Stayed\" here acts like a linking verb connecting Priya to a description of her state \u2014 calm \u2014 rather than describing physical movement.", "rule": "Verbs like \"stay,\" \"remain,\" and \"seem\" can link a subject to an adjective describing its condition.", "compare": "Compare with \"stayed at the office,\" where \"stayed\" would instead describe a physical location, not a state.", "examples": ["He remained silent during the meeting.", "The soup stayed warm for an hour."]}, {"id": "b6", "start": 61, "end": 68, "display": "because", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing a reason.", "contextExplanation": "\"Because\" connects Priya's calmness to its cause: her knowledge that the delay wasn't her fault.", "rule": "\"Because\" introduces a dependent clause that explains the cause of the action or state in the main clause.", "compare": "Compare with \"so,\" which would reverse the logical direction: \"The delay was not her fault, so she stayed calm.\"", "examples": ["He left early because he felt sick.", "We stayed inside because it was raining."]}, {"id": "b7", "start": 69, "end": 105, "display": "she knew the delay was not her fault", "category": "clause", "subtype": "subordinate (noun) clause containing a subordinate clause", "shortDefinition": "A clause reporting what Priya knew.", "contextExplanation": "This whole clause functions as the reason within the \"because\" clause; inside it, \"the delay was not her fault\" is itself a clause acting as the object of \"knew.\"", "rule": "A clause introduced by a reporting verb like \"know,\" \"think,\" or \"believe\" often contains its own embedded clause functioning as its object.", "compare": "Compare with a simpler version, \"she knew the truth,\" where the object is a noun phrase instead of an embedded clause.", "examples": ["I think it will rain today.", "She believes he is telling the truth."]}]}], "length": "short", "genre": "everyday"};
+
+// ---- Category -> CSS color variable ----
+const CATVAR = {
+  "article":"--cat-article","noun":"--cat-noun","noun phrase":"--cat-noun",
+  "verb":"--cat-verb","verb phrase":"--cat-verb","pronoun":"--cat-pronoun",
+  "preposition":"--cat-preposition","prepositional phrase":"--cat-preposition",
+  "adjective":"--cat-adjective","adverb":"--cat-adverb","conjunction":"--cat-conjunction",
+  "clause":"--cat-clause","phrase":"--cat-phrase","interjection":"--cat-interjection"
+};
+function catVar(cat){ return CATVAR[cat] || "--cat-default"; }
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// ---- Part-of-speech focus (persists across pages via localStorage) ----
+const FOCUS_KEY = "egcl.focus";
+const CATEGORY_TO_GROUP = {
+  "article":"article",
+  "noun":"noun","noun phrase":"noun",
+  "verb":"verb","verb phrase":"verb",
+  "pronoun":"pronoun",
+  "preposition":"preposition","prepositional phrase":"preposition",
+  "adjective":"adjective",
+  "adverb":"adverb",
+  "conjunction":"conjunction",
+  "clause":"clause",
+  "phrase":"phrase",
+  "interjection":"interjection"
+};
+const GROUP_LABEL = {
+  article:"Articles", noun:"Nouns", verb:"Verbs", pronoun:"Pronouns",
+  preposition:"Prepositions", adjective:"Adjectives", adverb:"Adverbs",
+  conjunction:"Conjunctions", clause:"Clauses", phrase:"Phrases", interjection:"Interjections"
+};
+
+function getFocusGroups(){
+  try{
+    const raw = localStorage.getItem(FOCUS_KEY);
+    if(!raw) return null;
+    const arr = JSON.parse(raw);
+    if(!Array.isArray(arr) || arr.length === 0) return null;
+    return new Set(arr);
+  }catch{ return null; }
+}
+
+function renderFocusStatus(focus){
+  const el = document.getElementById("focusStatus");
+  if(!focus){
+    el.classList.remove("active");
+    el.innerHTML = "";
+    return;
+  }
+  const labels = Array.from(focus).map(g => GROUP_LABEL[g] || g).join(", ");
+  el.classList.add("active");
+  el.innerHTML = `Focusing on: <strong>${esc(labels)}</strong> — everything else in this passage is plain text. <a href="index.html">Change focus</a> · <a href="#" id="showAllLink">Show all parts of speech</a>`;
+  const showAll = document.getElementById("showAllLink");
+  showAll.addEventListener("click", (e)=>{
+    e.preventDefault();
+    localStorage.removeItem(FOCUS_KEY);
+    location.reload();
+  });
+}
+
+// ---- Build non-overlapping click spans (shortest span wins at each start) ----
+function buildSpans(text, anns){
+  const sorted = [...anns].sort((a,b)=> a.start!==b.start ? a.start-b.start : (a.end-a.start)-(b.end-b.start));
+  const spans = []; let cursor = 0;
+  for(const a of sorted){
+    if(a.start < cursor) continue;
+    if(a.start > cursor) spans.push({text:text.slice(cursor,a.start), plain:true});
+    spans.push({text:text.slice(a.start,a.end), ann:a});
+    cursor = a.end;
+  }
+  if(cursor < text.length) spans.push({text:text.slice(cursor), plain:true});
+  return spans;
+}
+
+// ---- Render explanation panel ----
+function renderNote(ann){
+  const note = document.getElementById("note");
+  const cv = catVar(ann.category);
+  note.innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <h2>${esc(ann.display)}</h2>
+    <div class="note-tags">
+      <span class="tag" style="--cat-color:var(${cv})">${esc(ann.category)}</span>
+      ${ann.subtype ? `<span class="tag" style="--cat-color:var(--ink-soft)">${esc(ann.subtype)}</span>` : ""}
+    </div>
+    <div class="note-sec"><h3>In short</h3><p>${esc(ann.shortDefinition)}</p></div>
+    <div class="note-sec"><h3>In this sentence</h3><p>${esc(ann.contextExplanation)}</p></div>
+    ${ann.rule ? `<div class="note-sec rule"><h3>Rule</h3><p>${esc(ann.rule)}</p></div>` : ""}
+    ${ann.compare ? `<div class="note-sec"><h3>Compare</h3><p>${esc(ann.compare)}</p></div>` : ""}
+    ${ann.examples && ann.examples.length ? `<div class="note-sec"><h3>More examples</h3><ul>${ann.examples.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
+  `;
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
+}
+function renderEmptyNote(){
+  document.getElementById("note").innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <p class="note-empty">Tap any underlined word or phrase to see what it's doing in the sentence.</p>
+  `;
+  const btn = document.getElementById("closeBtn");
+  if(btn) btn.addEventListener("click", closeSheet);
+}
+function openSheet(){ document.getElementById("note").classList.add("open"); document.getElementById("backdrop").classList.add("open"); }
+function closeSheet(){ document.getElementById("note").classList.remove("open"); document.getElementById("backdrop").classList.remove("open"); }
+
+// ---- Render passage + wire up interactivity ----
+function renderPassage(focus){
+  const container = document.getElementById("passage");
+  container.innerHTML = "";
+  const allCats = new Set();
+
+  LESSON.paragraphs.forEach(p=>{
+    const pEl = document.createElement("p");
+    const activeAnns = (p.annotations || []).filter(a=>{
+      if(!focus) return true;
+      const group = CATEGORY_TO_GROUP[a.category] || a.category;
+      return focus.has(group);
+    });
+    const spans = buildSpans(p.text, activeAnns);
+    spans.forEach(seg=>{
+      if(seg.plain){ pEl.appendChild(document.createTextNode(seg.text)); return; }
+      allCats.add(seg.ann.category);
+      const el = document.createElement("span");
+      el.className = "tok";
+      el.textContent = seg.text;
+      el.tabIndex = 0;
+      el.setAttribute("role","button");
+      el.setAttribute("aria-label", `${seg.text}: ${seg.ann.category}. Show explanation.`);
+      el.dataset.category = seg.ann.category;
+      el.style.setProperty("--cat-color", `var(${catVar(seg.ann.category)})`);
+      const activate = ()=>{
+        document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
+        el.classList.add("active");
+        renderNote(seg.ann);
+        if(window.matchMedia("(max-width: 900px)").matches) openSheet();
+      };
+      el.addEventListener("click", activate);
+      el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
+      pEl.appendChild(el);
+    });
+    container.appendChild(pEl);
+  });
+
+  return Array.from(allCats).sort();
+}
+
+function renderFilters(cats){
+  const el = document.getElementById("layerFilters");
+  if(cats.length === 0){ el.innerHTML = ""; return; }
+  el.innerHTML = `<button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>` +
+    cats.map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+      chip.setAttribute("aria-pressed","true");
+      const cat = chip.dataset.cat;
+      document.querySelectorAll(".tok").forEach(t=>{
+        if(cat === "all") t.classList.remove("dim");
+        else t.classList.toggle("dim", t.dataset.category !== cat);
+      });
+    });
+  });
+}
+
+function renderLegend(cats){
+  const el = document.getElementById("legend");
+  if(cats.length === 0){
+    el.innerHTML = `<span style="font-family:var(--font-mono);color:var(--ink-soft);">No words match your current focus in this lesson.</span>`;
+    return;
+  }
+  el.innerHTML = cats.map(c=>`<span><span class="sw" style="--swatch:var(${catVar(c)})"></span>${esc(c)}</span>`).join("");
+}
+
+// ---- Optional end-of-lesson test, built from this lesson's own annotations ----
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildTestQuestions(){
+  const all = [];
+  LESSON.paragraphs.forEach(p=>{
+    (p.annotations||[]).forEach(a=> all.push({...a, sentence:p.text}));
+  });
+  const categories = Array.from(new Set(all.map(a=>a.category)));
+  const pool = shuffle(all).slice(0, Math.min(6, all.length));
+  return pool.map(a=>{
+    const wrong = shuffle(categories.filter(c=>c!==a.category)).slice(0,3);
+    const options = shuffle([a.category, ...wrong]);
+    return { id:a.id, sentence:a.sentence, start:a.start, end:a.end, target:a.display,
+             correct:a.category, options, explain:a.shortDefinition };
+  });
+}
+
+function highlightTarget(text,start,end){
+  return esc(text.slice(0,start)) + "<strong>" + esc(text.slice(start,end)) + "</strong>" + esc(text.slice(end));
+}
+
+function initTest(){
+  const startBtn = document.getElementById("testStartBtn");
+  const body = document.getElementById("testBody");
+  startBtn.addEventListener("click", ()=>{
+    if(body.classList.contains("open")){
+      body.classList.remove("open");
+      startBtn.textContent = "Take the test";
+      return;
+    }
+    const questions = buildTestQuestions();
+    if(questions.length === 0){
+      body.innerHTML = `<p style="color:var(--ink-soft);font-family:var(--font-mono);font-size:13px;">This lesson doesn't have enough annotated words for a test.</p>`;
+    } else {
+      body.innerHTML = questions.map((q,i)=>`
+        <div class="q-block">
+          <div class="q-num">Question ${i+1}</div>
+          <p class="q-sentence">${highlightTarget(q.sentence,q.start,q.end)}</p>
+          <p class="q-prompt">What is <strong>${esc(q.target)}</strong> in this sentence?</p>
+          <div class="q-options" role="radiogroup">
+            ${q.options.map(opt=>`
+              <label><input type="radio" name="tq-${q.id}" value="${esc(opt)}"> ${esc(opt)}</label>
+            `).join("")}
+          </div>
+          <p class="q-feedback" data-for="${q.id}"></p>
+        </div>
+      `).join("") + `<button type="button" class="test-submit-btn" id="testSubmitBtn">Check my answers</button>
+        <p class="test-score" id="testScore"></p>`;
+
+      const answers = {};
+      body.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.addEventListener("change", e=>{
+          const qid = e.target.name.replace("tq-","");
+          answers[qid] = e.target.value;
+        });
+      });
+      document.getElementById("testSubmitBtn").addEventListener("click", ()=>{
+        let correct = 0;
+        questions.forEach(q=>{
+          const fb = body.querySelector(`.q-feedback[data-for="${q.id}"]`);
+          fb.classList.add("shown");
+          if(answers[q.id] === q.correct){
+            correct++;
+            fb.innerHTML = `✓ Correct — ${esc(q.explain||"")}`;
+            fb.style.color = "var(--teal-deep)";
+          } else {
+            fb.innerHTML = `✗ It's actually <strong>${esc(q.correct)}</strong> — ${esc(q.explain||"")}`;
+            fb.style.color = "var(--pen-red)";
+          }
+        });
+        document.getElementById("testScore").textContent = `Score: ${correct} / ${questions.length}`;
+      });
+    }
+    body.classList.add("open");
+    startBtn.textContent = "Hide the test";
+  });
+}
+
+document.title = `${LESSON.title} — English Grammar Context Lab`;
+document.getElementById("backdrop") && document.getElementById("backdrop").addEventListener("click", closeSheet);
+
+const FOCUS = getFocusGroups();
+renderFocusStatus(FOCUS);
+renderEmptyNote();
+const cats = renderPassage(FOCUS);
+renderFilters(cats);
+renderLegend(cats);
+initTest();
+
+</script>
+</body>
+</html>

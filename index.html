@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>English Grammar Context Lab</title>
+<meta name="description" content="Learn English grammar inside real sentences. Tap any word to see its part of speech, the rule behind it, and a comparison — with lessons you can filter by focus, length, and topic." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="English Grammar Context Lab" />
+<meta property="og:description" content="Learn English grammar inside real sentences. Tap any word to see its part of speech, the rule behind it, and a comparison — with lessons you can filter by focus, length, and topic." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="English Grammar Context Lab" />
+<meta name="twitter:description" content="Learn English grammar inside real sentences. Tap any word to see its part of speech, the rule behind it, and a comparison — with lessons you can filter by focus, length, and topic." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.55); --ink:#232320; --ink-soft:#4b4940;
+    --rule:rgba(255,255,255,0.5); --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a;
+    --pen-red:#b4463d;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.65);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.16), inset 0 1px 0 rgba(255,255,255,0.5);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(31,75,74,0.4), transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(227,167,62,0.4), transparent 45%),
+      radial-gradient(circle at 30% 85%, rgba(180,70,61,0.24), transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(63,122,63,0.24), transparent 45%),
+      linear-gradient(135deg, #e9e4d6 0%, #dbe7e4 45%, #f2e2c8 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.45);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:10}
+  .header-inner{max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
+  nav a{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);text-decoration:none;margin-left:20px}
+  nav a:hover{color:var(--teal-deep)}
+  .hero{max-width:1100px;margin:0 auto;padding:70px 24px 50px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:14px}
+  h1{font-family:var(--font-display);font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 20px;max-width:16ch;text-shadow:0 1px 0 rgba(255,255,255,0.4)}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:52ch;margin:0 0 30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:14px;padding:12px 22px;border-radius:999px;text-decoration:none;border:1px solid rgba(31,75,74,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .btn-primary{background:rgba(31,75,74,0.78);color:#fff}
+  .btn-primary:hover{background:rgba(22,55,54,0.85)}
+  .btn-ghost{background:rgba(255,255,255,0.3)}
+  .hero-demo{background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-radius:24px;padding:28px;position:relative;box-shadow:var(--glass-shadow)}
+  .hero-demo__label{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+  .hero-demo__text{font-family:var(--font-body);font-size:22px;line-height:1.7}
+  .hero-demo__hint{margin-top:18px;font-size:13px;color:var(--ink-soft);font-family:var(--font-mono)}
+  .hero-demo__note{margin-top:16px;border-top:1px dashed rgba(255,255,255,0.6);padding-top:14px;font-size:14px;min-height:46px}
+  .hero-demo__note strong{color:var(--teal-deep)}
+  .tok{cursor:pointer;border-radius:4px;padding:0 1px;box-shadow:inset 0 -3px 0 -1px var(--mustard);transition:background-color .15s ease}
+  .tok:hover{background:rgba(227,167,62,.22)}
+  .tok.active{background:rgba(227,167,62,.38)}
+  .features{max-width:1100px;margin:20px auto 0;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media (max-width:760px){.features{grid-template-columns:1fr}}
+  .feature{background:rgba(255,255,255,0.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.4);border-radius:14px;padding:16px}
+  .feature h3{font-family:var(--font-display);font-size:18px;margin:0 0 6px}
+  .feature p{font-size:14px;color:var(--ink-soft);margin:0}
+  .feature .idx{font-family:var(--font-mono);font-size:12px;color:var(--mustard-deep);display:block;margin-bottom:8px}
+  .note{max-width:1100px;margin:50px auto 0;padding:0 24px 80px}
+  .callout{background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--teal);padding:16px 18px;border-radius:16px;font-size:14.5px;color:var(--ink-soft);box-shadow:var(--glass-shadow)}
+  .focus-picker{max-width:1100px;margin:10px auto 0;padding:32px 24px;background:rgba(255,255,255,0.22);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top:var(--glass-border);border-bottom:var(--glass-border)}
+  .focus-picker h2{font-family:var(--font-display);font-size:22px;margin:0 0 6px}
+  .focus-picker p{color:var(--ink-soft);font-size:14.5px;margin:0 0 20px;max-width:60ch}
+  .focus-options{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+  @media (max-width:760px){.focus-options{grid-template-columns:repeat(2,1fr)}}
+  .focus-option{position:relative}
+  .focus-option input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .focus-option label{display:block;border:var(--glass-border);border-radius:12px;padding:12px 14px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);background:rgba(255,255,255,0.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;text-align:center;transition:border-color .15s ease, color .15s ease, background .15s ease}
+  .focus-option input:checked + label{border-color:rgba(31,75,74,0.8);color:#fff;background:rgba(31,75,74,0.78)}
+  .focus-option input:focus-visible + label{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .focus-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .focus-hint{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);margin-top:10px}
+  footer{max-width:1100px;margin:0 auto;padding:30px 24px 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid rgba(255,255,255,0.5)}
+
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;box-shadow:0 0 0 rgba(227,167,62,0.0);}
+  .brand-mark::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.75),transparent);transform:skewX(-20deg);animation:brandShine 3.4s ease-in-out infinite;}
+  @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
+  @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">EN</span><span class="brand-name">Grammar Context Lab</span></a>
+    <nav><a href="index.html" aria-current="page">Home</a><a href="tools.html">Lessons</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Grammar, in context</p>
+    <h1>Don't memorize rules. Tap the word that's breaking them.</h1>
+    <p class="lede">Each lesson is one short paragraph. Tap any underlined word to see what it is, why it's there, and how the sentence would change without it.</p>
+    <a class="btn btn-primary" href="tools.html">Browse lessons →</a>
+  </section>
+
+  <section class="focus-picker">
+    <h2>Pick what you want to focus on</h2>
+    <p>Choose one or more parts of speech. Every lesson will then only make those words tappable — everything else stays as plain, non-interactive text, so you can concentrate on exactly what you're practicing.</p>
+    <form id="focusForm">
+      <div class="focus-options">
+        <div class="focus-option"><input type="checkbox" id="fo-article" value="article"><label for="fo-article">Articles</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-noun" value="noun"><label for="fo-noun">Nouns</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-verb" value="verb"><label for="fo-verb">Verbs</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-pronoun" value="pronoun"><label for="fo-pronoun">Pronouns</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-preposition" value="preposition"><label for="fo-preposition">Prepositions</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-adjective" value="adjective"><label for="fo-adjective">Adjectives</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-adverb" value="adverb"><label for="fo-adverb">Adverbs</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-conjunction" value="conjunction"><label for="fo-conjunction">Conjunctions</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-clause" value="clause"><label for="fo-clause">Clauses</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-phrase" value="phrase"><label for="fo-phrase">Phrases</label></div>
+        <div class="focus-option"><input type="checkbox" id="fo-interjection" value="interjection"><label for="fo-interjection">Interjections</label></div>
+      </div>
+
+      <h2 style="margin-top:26px;">How long should each paragraph be?</h2>
+      <p>Short one-liners, medium passages, or full multi-paragraph short stories.</p>
+      <div class="focus-options" style="grid-template-columns:repeat(4,1fr);" id="lengthOptions">
+        <div class="focus-option"><input type="radio" name="lengthPref" id="len-all" value="all" checked><label for="len-all">Any length</label></div>
+        <div class="focus-option"><input type="radio" name="lengthPref" id="len-short" value="short"><label for="len-short">Short</label></div>
+        <div class="focus-option"><input type="radio" name="lengthPref" id="len-medium" value="medium"><label for="len-medium">Medium</label></div>
+        <div class="focus-option"><input type="radio" name="lengthPref" id="len-long" value="long"><label for="len-long">Long (short story)</label></div>
+      </div>
+
+      <h2 style="margin-top:26px;">What kind of topic?</h2>
+      <p>Everyday scenes, science facts, history, or original short fiction.</p>
+      <div class="focus-options" style="grid-template-columns:repeat(4,1fr);" id="genreOptions">
+        <div class="focus-option"><input type="radio" name="genrePref" id="gen-all" value="all" checked><label for="gen-all">Any topic</label></div>
+        <div class="focus-option"><input type="radio" name="genrePref" id="gen-science" value="science"><label for="gen-science">Science</label></div>
+        <div class="focus-option"><input type="radio" name="genrePref" id="gen-history" value="history"><label for="gen-history">History</label></div>
+        <div class="focus-option"><input type="radio" name="genrePref" id="gen-fiction" value="fiction"><label for="gen-fiction">Fiction</label></div>
+      </div>
+
+      <div class="focus-actions" style="margin-top:22px;">
+        <button type="submit" class="btn btn-primary">Start with these choices →</button>
+        <a class="btn btn-ghost" href="#" id="showAllBtn" style="border-color:var(--ink);color:var(--ink);">Skip — show everything</a>
+      </div>
+      <p class="focus-hint" id="focusHint"></p>
+    </form>
+  </section>
+
+  <section class="features">
+    <div class="feature"><span class="idx">Read</span><h3>Real paragraphs</h3><p>Every rule is taught inside an actual sentence, not an isolated flashcard.</p></div>
+    <div class="feature"><span class="idx">Tap</span><h3>Word-level detail</h3><p>See the category, the rule, and a comparison for any word or phrase.</p></div>
+    <div class="feature"><span class="idx">Standalone</span><h3>Self-contained lessons</h3><p>Each lesson page works entirely on its own — no shared files required.</p></div>
+  </section>
+
+  <section class="note">
+    <div class="callout">Each lesson lives in its own file with everything it needs built in. Open <a href="tools.html">Lessons</a> to pick one.</div>
+  </section>
+</main>
+
+<footer>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-family:var(--font-mono);font-size:12px;">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="accessibility.html">Accessibility</a>
+    <a href="sitemap.html">Sitemap</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+  English Grammar Context Lab
+</footer>
+
+<script>
+  const FOCUS_KEY = "egcl.focus";
+
+  // Pre-check any boxes matching a previously saved focus
+  (function restoreFocus(){
+    try{
+      const raw = localStorage.getItem(FOCUS_KEY);
+      if(!raw) return;
+      const arr = JSON.parse(raw);
+      if(!Array.isArray(arr)) return;
+      arr.forEach(v=>{
+        const box = document.getElementById("fo-" + v);
+        if(box) box.checked = true;
+      });
+      if(arr.length){
+        document.getElementById("focusHint").textContent =
+          "Currently saved focus: " + arr.join(", ") + ". Pick different boxes and start again to change it.";
+      }
+    }catch{}
+  })();
+
+  document.getElementById("focusForm").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const checked = Array.from(document.querySelectorAll('.focus-options input[type="checkbox"]:checked')).map(i=>i.value);
+    const lengthPref = document.querySelector('input[name="lengthPref"]:checked').value;
+    const genrePref = document.querySelector('input[name="genrePref"]:checked').value;
+
+    if(checked.length > 0){
+      localStorage.setItem(FOCUS_KEY, JSON.stringify(checked));
+    } else {
+      localStorage.removeItem(FOCUS_KEY);
+    }
+    localStorage.setItem("egcl.lengthPref", lengthPref);
+    localStorage.setItem("egcl.genrePref", genrePref);
+    location.href = "tools.html";
+  });
+
+  document.getElementById("showAllBtn").addEventListener("click", (e)=>{
+    e.preventDefault();
+    localStorage.removeItem(FOCUS_KEY);
+    localStorage.removeItem("egcl.lengthPref");
+    localStorage.removeItem("egcl.genrePref");
+    location.href = "tools.html";
+  });
+</script>
+</body>
+</html>
