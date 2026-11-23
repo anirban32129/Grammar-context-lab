@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/paragraph-002.html" />
 <title>The Meeting That Almost Didn't Happen — English Grammar Context Lab</title>
 <meta name="description" content="Explore tense, aspect, and clause structure through a short workplace story." />
 <meta name="theme-color" content="#1f4b4a" />
@@ -69,6 +70,9 @@
   .tok.dim{opacity:.35}
   .tok.active{background:rgba(227,167,62,.38);box-shadow:inset 0 -3px 0 -1px var(--mustard-deep)}
   .tok:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .tok-plain{box-shadow:none;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(35,50,50,0.35);text-underline-offset:3px}
+  .tok-plain:hover{background:rgba(35,50,50,0.06)}
+  .tok-plain.active{background:rgba(35,50,50,0.1);box-shadow:none;text-decoration-color:var(--teal-deep)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
   .legend span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--swatch,var(--ink-soft));margin-right:5px;vertical-align:-1px}
   .note{position:sticky;top:90px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);border-radius:20px;padding:22px;font-size:14.5px;max-height:calc(100vh - 130px);overflow-y:auto;box-shadow:var(--glass-shadow)}
@@ -118,6 +122,12 @@
   @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
   @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
   @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+
+  .pdf-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+  .pdf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;border:1px solid var(--mustard-deep);color:var(--mustard-deep);background:rgba(255,255,255,0.55);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,color .15s}
+  .pdf-btn:hover,.pdf-btn:focus-visible{background:var(--mustard-deep);color:#fff}
+  .pdf-btn.alt{border-color:var(--ink-soft);color:var(--ink-soft)}
+  .pdf-btn.alt:hover,.pdf-btn.alt:focus-visible{background:var(--ink-soft);color:#fff}
 </style>
 </head>
 <body>
@@ -136,6 +146,10 @@
   </div>
   <h1>The Meeting That Almost Didn't Happen</h1>
   <p class="desc">Explore tense, aspect, and clause structure through a short workplace story.</p>
+  <div class="pdf-links">
+    <a class="pdf-btn" href="pdfs/paragraph-002-answers.pdf" download>&#11015; PDF with answers</a>
+    <a class="pdf-btn alt" href="pdfs/paragraph-002-practice.pdf" download>&#11015; PDF without answers</a>
+  </div>
   <p class="focus-status" id="focusStatus"></p>
   <div class="layer-filters" id="layerFilters"></div>
 
@@ -259,15 +273,62 @@ function renderNote(ann){
 function renderEmptyNote(){
   document.getElementById("note").innerHTML = `
     <button class="close-btn" id="closeBtn">Close ✕</button>
-    <p class="note-empty">Tap any underlined word or phrase to see what it's doing in the sentence.</p>
+    <p class="note-empty">Tap any word to see what it's doing in the sentence — words with a colored underline have a full grammar breakdown; other words show a quick note.</p>
   `;
   const btn = document.getElementById("closeBtn");
   if(btn) btn.addEventListener("click", closeSheet);
+}
+function renderPlainWordNote(word){
+  const note = document.getElementById("note");
+  note.innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <h2>${esc(word)}</h2>
+    <p class="note-empty">This word doesn't have a full grammar breakdown in this lesson (or it's outside your current focus). Tap a colored, underlined word nearby for the full explanation — rule, comparison, and examples.</p>
+  `;
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
 }
 function openSheet(){ document.getElementById("note").classList.add("open"); document.getElementById("backdrop").classList.add("open"); }
 function closeSheet(){ document.getElementById("note").classList.remove("open"); document.getElementById("backdrop").classList.remove("open"); }
 
 // ---- Render passage + wire up interactivity ----
+// Splits a plain (non-annotated) text run into individual tappable words
+// and the whitespace/punctuation between them (which stays non-interactive).
+const WORD_RE = /[A-Za-z0-9]+(?:['\u2019][A-Za-z0-9]+)*/g;
+
+function makePlainWordEl(word, container){
+  const el = document.createElement("span");
+  el.className = "tok tok-plain";
+  el.textContent = word;
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label", `${word}: no detailed annotation. Show note.`);
+  const activate = ()=>{
+    document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
+    el.classList.add("active");
+    renderPlainWordNote(word);
+    if(window.matchMedia("(max-width: 900px)").matches) openSheet();
+  };
+  el.addEventListener("click", activate);
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
+  return el;
+}
+
+function appendTokenizedPlainText(pEl, text){
+  let lastIndex = 0;
+  let m;
+  WORD_RE.lastIndex = 0;
+  while((m = WORD_RE.exec(text)) !== null){
+    if(m.index > lastIndex){
+      pEl.appendChild(document.createTextNode(text.slice(lastIndex, m.index)));
+    }
+    pEl.appendChild(makePlainWordEl(m[0], pEl));
+    lastIndex = WORD_RE.lastIndex;
+  }
+  if(lastIndex < text.length){
+    pEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function renderPassage(focus){
   const container = document.getElementById("passage");
   container.innerHTML = "";
@@ -282,7 +343,7 @@ function renderPassage(focus){
     });
     const spans = buildSpans(p.text, activeAnns);
     spans.forEach(seg=>{
-      if(seg.plain){ pEl.appendChild(document.createTextNode(seg.text)); return; }
+      if(seg.plain){ appendTokenizedPlainText(pEl, seg.text); return; }
       allCats.add(seg.ann.category);
       const el = document.createElement("span");
       el.className = "tok";

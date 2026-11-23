@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/paragraph-004.html" />
 <title>You Should Carry an Umbrella — English Grammar Context Lab</title>
 <meta name="description" content="Learn how modal verbs express advice, possibility, and necessity." />
 <meta name="theme-color" content="#1f4b4a" />
@@ -69,6 +70,9 @@
   .tok.dim{opacity:.35}
   .tok.active{background:rgba(227,167,62,.38);box-shadow:inset 0 -3px 0 -1px var(--mustard-deep)}
   .tok:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .tok-plain{box-shadow:none;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(35,50,50,0.35);text-underline-offset:3px}
+  .tok-plain:hover{background:rgba(35,50,50,0.06)}
+  .tok-plain.active{background:rgba(35,50,50,0.1);box-shadow:none;text-decoration-color:var(--teal-deep)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
   .legend span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--swatch,var(--ink-soft));margin-right:5px;vertical-align:-1px}
   .note{position:sticky;top:90px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);border-radius:20px;padding:22px;font-size:14.5px;max-height:calc(100vh - 130px);overflow-y:auto;box-shadow:var(--glass-shadow)}
@@ -118,6 +122,12 @@
   @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
   @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
   @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+
+  .pdf-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+  .pdf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;border:1px solid var(--mustard-deep);color:var(--mustard-deep);background:rgba(255,255,255,0.55);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,color .15s}
+  .pdf-btn:hover,.pdf-btn:focus-visible{background:var(--mustard-deep);color:#fff}
+  .pdf-btn.alt{border-color:var(--ink-soft);color:var(--ink-soft)}
+  .pdf-btn.alt:hover,.pdf-btn.alt:focus-visible{background:var(--ink-soft);color:#fff}
 </style>
 </head>
 <body>
@@ -136,6 +146,10 @@
   </div>
   <h1>You Should Carry an Umbrella</h1>
   <p class="desc">Learn how modal verbs express advice, possibility, and necessity.</p>
+  <div class="pdf-links">
+    <a class="pdf-btn" href="pdfs/paragraph-004-answers.pdf" download>&#11015; PDF with answers</a>
+    <a class="pdf-btn alt" href="pdfs/paragraph-004-practice.pdf" download>&#11015; PDF without answers</a>
+  </div>
   <p class="focus-status" id="focusStatus"></p>
   <div class="layer-filters" id="layerFilters"></div>
 
@@ -161,7 +175,7 @@
 
 <script>
 
-const LESSON = {"id": "paragraph-004", "title": "You Should Carry an Umbrella", "level": "beginner", "topics": ["modal verbs", "conjunctions"], "description": "Learn how modal verbs express advice, possibility, and necessity.", "paragraphs": [{"id": "p1", "text": "You should carry an umbrella because it might rain later.", "annotations": [{"id": "d1", "start": 4, "end": 10, "display": "should", "category": "verb", "subtype": "modal verb, advice", "shortDefinition": "A modal verb used to give advice or a recommendation.", "contextExplanation": "\"Should\" tells the listener what the speaker recommends doing, without making it a strict requirement.", "rule": "Modal verbs like \"should,\" \"can,\" and \"must\" combine directly with a base verb (no \"to,\" no -s ending) and express attitude toward an action: advice, ability, permission, obligation, or possibility.", "compare": "Compare with \"must,\" which would express a stronger obligation: \"You must carry an umbrella\" sounds like a requirement, not a suggestion.", "examples": ["You should see a doctor.", "We should leave soon."]}, {"id": "d2", "start": 11, "end": 16, "display": "carry", "category": "verb", "subtype": "base form", "shortDefinition": "The base form of the verb, used directly after a modal.", "contextExplanation": "\"Carry\" follows \"should\" in its plain base form \u2014 modal verbs never take \"to\" or an -s ending on the verb that follows them.", "rule": "After a modal verb, always use the base form of the next verb: should go, can see, must finish (never \"should to go\" or \"should goes\").", "compare": "Compare with a non-modal construction like \"needs to carry,\" where \"to\" is required because \"need\" isn't a modal verb.", "examples": ["She can swim very well.", "They must finish the report today."]}, {"id": "d3", "start": 17, "end": 19, "display": "an", "category": "article", "subtype": "indefinite article", "shortDefinition": "The indefinite article used before a vowel sound.", "contextExplanation": "\"An\" appears before \"umbrella\" because the word starts with a vowel sound.", "rule": "Use \"an\" before words that begin with a vowel sound, regardless of spelling.", "compare": "Compare with \"a raincoat,\" where \"a\" is used because \"raincoat\" starts with a consonant sound.", "examples": ["She ate an apple.", "He is an honest man."]}, {"id": "d4", "start": 29, "end": 36, "display": "because", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing the reason for the advice.", "contextExplanation": "\"Because\" connects the advice (carry an umbrella) to its reason (possible rain).", "rule": "\"Because\" introduces a clause that explains the cause behind the main clause's action or state.", "compare": "Compare with \"so,\" which would reverse the order: \"It might rain later, so you should carry an umbrella.\"", "examples": ["He stayed home because he was sick.", "We celebrated because we won."]}, {"id": "d5", "start": 40, "end": 45, "display": "might", "category": "verb", "subtype": "modal verb, possibility", "shortDefinition": "A modal verb expressing a weak or uncertain possibility.", "contextExplanation": "\"Might\" tells us rain is possible, but not certain \u2014 a weaker claim than \"will.\"", "rule": "\"Might\" and \"may\" express possibility; \"will\" expresses more certainty; \"must\" (for deduction) expresses strong likelihood based on evidence.", "compare": "Compare with \"it will rain later,\" which states the rain as a certainty rather than a possibility.", "examples": ["She might join us later.", "It might snow tonight."]}, {"id": "d6", "start": 46, "end": 50, "display": "rain", "category": "verb", "subtype": "base form", "shortDefinition": "The base form of the verb, following the modal \"might.\"", "contextExplanation": "\"Rain\" stays in its base form after \"might,\" just as \"carry\" did after \"should.\"", "rule": "Every modal verb is followed by a base-form verb, with no exceptions.", "compare": "Compare with the non-modal \"is likely to rain,\" which does require \"to\" before the verb.", "examples": ["It could rain tomorrow.", "They might visit next week."]}, {"id": "d7", "start": 51, "end": 56, "display": "later", "category": "adverb", "subtype": "adverb of time", "shortDefinition": "An adverb specifying when the possible rain might occur.", "contextExplanation": "\"Later\" places the possible rain at some point after now, rather than immediately.", "rule": "Adverbs of time like \"later,\" \"soon,\" and \"today\" typically appear at the end of a clause when they modify the whole action.", "compare": "Compare with \"soon,\" which would suggest the rain is expected sooner rather than at an unspecified later time.", "examples": ["We'll talk about it later.", "She arrived later than expected."]}]}], "length": "short", "genre": "everyday"};
+const LESSON = {"id": "paragraph-004", "title": "You Should Carry an Umbrella", "level": "beginner", "topics": ["modal verbs", "conjunctions"], "description": "Learn how modal verbs express advice, possibility, and necessity.", "paragraphs": [{"id": "p1", "text": "You should carry an umbrella because it might rain later.", "annotations": [{"start": 0, "end": 3, "display": "You", "category": "pronoun", "subtype": "personal pronoun, subject", "shortDefinition": "A personal pronoun referring to the person being spoken to.", "contextExplanation": "\"You\" is the subject of the sentence — the speaker is giving advice directly to the listener.", "rule": "\"You\" is used for both singular and plural second person, and takes the same verb form as plural subjects (you should, not you shoulds).", "compare": "Compare with \"I should carry an umbrella,\" which would shift the advice to the speaker instead.", "examples": ["You look tired today.", "You should call her back."], "id": "a1"}, {"id": "d1", "start": 4, "end": 10, "display": "should", "category": "verb", "subtype": "modal verb, advice", "shortDefinition": "A modal verb used to give advice or a recommendation.", "contextExplanation": "\"Should\" tells the listener what the speaker recommends doing, without making it a strict requirement.", "rule": "Modal verbs like \"should,\" \"can,\" and \"must\" combine directly with a base verb (no \"to,\" no -s ending) and express attitude toward an action: advice, ability, permission, obligation, or possibility.", "compare": "Compare with \"must,\" which would express a stronger obligation: \"You must carry an umbrella\" sounds like a requirement, not a suggestion.", "examples": ["You should see a doctor.", "We should leave soon."]}, {"id": "d2", "start": 11, "end": 16, "display": "carry", "category": "verb", "subtype": "base form", "shortDefinition": "The base form of the verb, used directly after a modal.", "contextExplanation": "\"Carry\" follows \"should\" in its plain base form — modal verbs never take \"to\" or an -s ending on the verb that follows them.", "rule": "After a modal verb, always use the base form of the next verb: should go, can see, must finish (never \"should to go\" or \"should goes\").", "compare": "Compare with a non-modal construction like \"needs to carry,\" where \"to\" is required because \"need\" isn't a modal verb.", "examples": ["She can swim very well.", "They must finish the report today."]}, {"id": "d3", "start": 17, "end": 19, "display": "an", "category": "article", "subtype": "indefinite article", "shortDefinition": "The indefinite article used before a vowel sound.", "contextExplanation": "\"An\" appears before \"umbrella\" because the word starts with a vowel sound.", "rule": "Use \"an\" before words that begin with a vowel sound, regardless of spelling.", "compare": "Compare with \"a raincoat,\" where \"a\" is used because \"raincoat\" starts with a consonant sound.", "examples": ["She ate an apple.", "He is an honest man."]}, {"start": 20, "end": 28, "display": "umbrella", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming a device used for shelter from rain.", "contextExplanation": "\"Umbrella\" is the object of the verb \"carry\" — it names the thing being recommended.", "rule": "Common nouns name general classes of things and take an article (\"an umbrella\") when introduced for the first time.", "compare": "Compare with \"raincoat,\" another item you might carry for the same purpose, which would change the specific advice given.", "examples": ["She opened her umbrella in the rain.", "He forgot his umbrella at home."], "id": "a2"}, {"id": "d4", "start": 29, "end": 36, "display": "because", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing the reason for the advice.", "contextExplanation": "\"Because\" connects the advice (carry an umbrella) to its reason (possible rain).", "rule": "\"Because\" introduces a clause that explains the cause behind the main clause's action or state.", "compare": "Compare with \"so,\" which would reverse the order: \"It might rain later, so you should carry an umbrella.\"", "examples": ["He stayed home because he was sick.", "We celebrated because we won."]}, {"start": 37, "end": 39, "display": "it", "category": "pronoun", "subtype": "personal pronoun, subject (dummy/weather)", "shortDefinition": "A pronoun used here as a placeholder subject for weather, not referring to a specific noun.", "contextExplanation": "\"It might rain\" uses \"it\" the way English requires a subject even when talking about weather — there is no real thing \"it\" refers to.", "rule": "English weather expressions require a dummy subject \"it,\" even though it points to nothing specific (it's raining, it's cold, it's late).", "compare": "Compare with \"It watches the birds\" in another lesson, where \"it\" does refer back to a specific noun — here it does not.", "examples": ["It is snowing outside.", "It got dark early tonight."], "id": "a3"}, {"id": "d5", "start": 40, "end": 45, "display": "might", "category": "verb", "subtype": "modal verb, possibility", "shortDefinition": "A modal verb expressing a weak or uncertain possibility.", "contextExplanation": "\"Might\" tells us rain is possible, but not certain — a weaker claim than \"will.\"", "rule": "\"Might\" and \"may\" express possibility; \"will\" expresses more certainty; \"must\" (for deduction) expresses strong likelihood based on evidence.", "compare": "Compare with \"it will rain later,\" which states the rain as a certainty rather than a possibility.", "examples": ["She might join us later.", "It might snow tonight."]}, {"id": "d6", "start": 46, "end": 50, "display": "rain", "category": "verb", "subtype": "base form", "shortDefinition": "The base form of the verb, following the modal \"might.\"", "contextExplanation": "\"Rain\" stays in its base form after \"might,\" just as \"carry\" did after \"should.\"", "rule": "Every modal verb is followed by a base-form verb, with no exceptions.", "compare": "Compare with the non-modal \"is likely to rain,\" which does require \"to\" before the verb.", "examples": ["It could rain tomorrow.", "They might visit next week."]}, {"id": "d7", "start": 51, "end": 56, "display": "later", "category": "adverb", "subtype": "adverb of time", "shortDefinition": "An adverb specifying when the possible rain might occur.", "contextExplanation": "\"Later\" places the possible rain at some point after now, rather than immediately.", "rule": "Adverbs of time like \"later,\" \"soon,\" and \"today\" typically appear at the end of a clause when they modify the whole action.", "compare": "Compare with \"soon,\" which would suggest the rain is expected sooner rather than at an unspecified later time.", "examples": ["We'll talk about it later.", "She arrived later than expected."]}]}], "length": "short", "genre": "everyday"};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {
@@ -259,15 +273,62 @@ function renderNote(ann){
 function renderEmptyNote(){
   document.getElementById("note").innerHTML = `
     <button class="close-btn" id="closeBtn">Close ✕</button>
-    <p class="note-empty">Tap any underlined word or phrase to see what it's doing in the sentence.</p>
+    <p class="note-empty">Tap any word to see what it's doing in the sentence — words with a colored underline have a full grammar breakdown; other words show a quick note.</p>
   `;
   const btn = document.getElementById("closeBtn");
   if(btn) btn.addEventListener("click", closeSheet);
+}
+function renderPlainWordNote(word){
+  const note = document.getElementById("note");
+  note.innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <h2>${esc(word)}</h2>
+    <p class="note-empty">This word doesn't have a full grammar breakdown in this lesson (or it's outside your current focus). Tap a colored, underlined word nearby for the full explanation — rule, comparison, and examples.</p>
+  `;
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
 }
 function openSheet(){ document.getElementById("note").classList.add("open"); document.getElementById("backdrop").classList.add("open"); }
 function closeSheet(){ document.getElementById("note").classList.remove("open"); document.getElementById("backdrop").classList.remove("open"); }
 
 // ---- Render passage + wire up interactivity ----
+// Splits a plain (non-annotated) text run into individual tappable words
+// and the whitespace/punctuation between them (which stays non-interactive).
+const WORD_RE = /[A-Za-z0-9]+(?:['\u2019][A-Za-z0-9]+)*/g;
+
+function makePlainWordEl(word, container){
+  const el = document.createElement("span");
+  el.className = "tok tok-plain";
+  el.textContent = word;
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label", `${word}: no detailed annotation. Show note.`);
+  const activate = ()=>{
+    document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
+    el.classList.add("active");
+    renderPlainWordNote(word);
+    if(window.matchMedia("(max-width: 900px)").matches) openSheet();
+  };
+  el.addEventListener("click", activate);
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
+  return el;
+}
+
+function appendTokenizedPlainText(pEl, text){
+  let lastIndex = 0;
+  let m;
+  WORD_RE.lastIndex = 0;
+  while((m = WORD_RE.exec(text)) !== null){
+    if(m.index > lastIndex){
+      pEl.appendChild(document.createTextNode(text.slice(lastIndex, m.index)));
+    }
+    pEl.appendChild(makePlainWordEl(m[0], pEl));
+    lastIndex = WORD_RE.lastIndex;
+  }
+  if(lastIndex < text.length){
+    pEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function renderPassage(focus){
   const container = document.getElementById("passage");
   container.innerHTML = "";
@@ -282,7 +343,7 @@ function renderPassage(focus){
     });
     const spans = buildSpans(p.text, activeAnns);
     spans.forEach(seg=>{
-      if(seg.plain){ pEl.appendChild(document.createTextNode(seg.text)); return; }
+      if(seg.plain){ appendTokenizedPlainText(pEl, seg.text); return; }
       allCats.add(seg.ann.category);
       const el = document.createElement("span");
       el.className = "tok";

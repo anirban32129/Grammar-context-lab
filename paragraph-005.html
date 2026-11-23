@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/paragraph-005.html" />
 <title>The Most Beautiful Hike — English Grammar Context Lab</title>
 <meta name="description" content="Compare things and rank them at the extreme with comparative and superlative adjectives." />
 <meta name="theme-color" content="#1f4b4a" />
@@ -69,6 +70,9 @@
   .tok.dim{opacity:.35}
   .tok.active{background:rgba(227,167,62,.38);box-shadow:inset 0 -3px 0 -1px var(--mustard-deep)}
   .tok:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .tok-plain{box-shadow:none;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(35,50,50,0.35);text-underline-offset:3px}
+  .tok-plain:hover{background:rgba(35,50,50,0.06)}
+  .tok-plain.active{background:rgba(35,50,50,0.1);box-shadow:none;text-decoration-color:var(--teal-deep)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
   .legend span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--swatch,var(--ink-soft));margin-right:5px;vertical-align:-1px}
   .note{position:sticky;top:90px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);border-radius:20px;padding:22px;font-size:14.5px;max-height:calc(100vh - 130px);overflow-y:auto;box-shadow:var(--glass-shadow)}
@@ -118,6 +122,12 @@
   @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
   @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
   @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+
+  .pdf-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+  .pdf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;border:1px solid var(--mustard-deep);color:var(--mustard-deep);background:rgba(255,255,255,0.55);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,color .15s}
+  .pdf-btn:hover,.pdf-btn:focus-visible{background:var(--mustard-deep);color:#fff}
+  .pdf-btn.alt{border-color:var(--ink-soft);color:var(--ink-soft)}
+  .pdf-btn.alt:hover,.pdf-btn.alt:focus-visible{background:var(--ink-soft);color:#fff}
 </style>
 </head>
 <body>
@@ -136,6 +146,10 @@
   </div>
   <h1>The Most Beautiful Hike</h1>
   <p class="desc">Compare things and rank them at the extreme with comparative and superlative adjectives.</p>
+  <div class="pdf-links">
+    <a class="pdf-btn" href="pdfs/paragraph-005-answers.pdf" download>&#11015; PDF with answers</a>
+    <a class="pdf-btn alt" href="pdfs/paragraph-005-practice.pdf" download>&#11015; PDF without answers</a>
+  </div>
   <p class="focus-status" id="focusStatus"></p>
   <div class="layer-filters" id="layerFilters"></div>
 
@@ -161,7 +175,7 @@
 
 <script>
 
-const LESSON = {"id": "paragraph-005", "title": "The Most Beautiful Hike", "level": "intermediate", "topics": ["comparative adjectives", "superlative adjectives", "conjunctions"], "description": "Compare things and rank them at the extreme with comparative and superlative adjectives.", "paragraphs": [{"id": "p1", "text": "This trail is more difficult than the last one, but it is the most beautiful hike in the park.", "annotations": [{"id": "e1", "start": 14, "end": 28, "display": "more difficult", "category": "adjective", "subtype": "comparative adjective (periphrastic)", "shortDefinition": "A comparative form built with \"more\" instead of an -er ending.", "contextExplanation": "\"More difficult\" compares this trail's difficulty to one other trail \u2014 the last one.", "rule": "Longer adjectives (usually three or more syllables) form the comparative with \"more\" + adjective rather than adding -er.", "compare": "Compare with a short adjective like \"harder,\" which takes the -er ending directly instead of \"more.\"", "examples": ["This book is more interesting than the last.", "She is more confident than she used to be."]}, {"id": "e2", "start": 29, "end": 33, "display": "than", "category": "conjunction", "subtype": "comparative conjunction", "shortDefinition": "A word connecting the two things being compared.", "contextExplanation": "\"Than\" introduces the second item in the comparison \u2014 the trail this one is being measured against.", "rule": "\"Than\" always follows a comparative adjective or adverb to introduce what's being compared to.", "compare": "Compare with the superlative later in the sentence, \"the most beautiful,\" which needs no \"than\" because it compares against an entire group, not one other item.", "examples": ["He runs faster than his brother.", "This year was busier than last year."]}, {"id": "e3", "start": 34, "end": 46, "display": "the last one", "category": "noun phrase", "subtype": "noun phrase, comparison object", "shortDefinition": "The specific thing being compared to \u2014 the previous trail.", "contextExplanation": "\"The last one\" refers back to a previously mentioned or implied trail, giving \"than\" something concrete to compare against.", "rule": "\"One\" can substitute for a previously mentioned noun to avoid repeating it (\"the last trail\" \u2192 \"the last one\").", "compare": "Compare with repeating the noun directly: \"more difficult than the last trail,\" which is grammatically fine but more repetitive.", "examples": ["I liked this one better than that one.", "The new model is faster than the old one."]}, {"id": "e4", "start": 48, "end": 51, "display": "but", "category": "conjunction", "subtype": "coordinating conjunction", "shortDefinition": "A conjunction joining two contrasting independent clauses.", "contextExplanation": "\"But\" signals a contrast: despite being more difficult, the trail is also described positively as the most beautiful.", "rule": "Coordinating conjunctions like \"but,\" \"and,\" and \"or\" join two independent clauses of equal grammatical weight.", "compare": "Compare with \"although,\" a subordinating conjunction, which would restructure the sentence: \"Although this trail is more difficult, it is the most beautiful.\"", "examples": ["It was raining, but we went anyway.", "She is tired, but she keeps working."]}, {"id": "e5", "start": 58, "end": 76, "display": "the most beautiful", "category": "adjective", "subtype": "superlative adjective (periphrastic)", "shortDefinition": "A superlative form built with \"most\" instead of an -est ending.", "contextExplanation": "\"The most beautiful\" ranks this hike above every other hike in the park \u2014 not just one, but the whole group.", "rule": "Longer adjectives form the superlative with \"the most\" + adjective, and the superlative is always preceded by \"the.\"", "compare": "Compare with the comparative \"more difficult\" earlier in the sentence, which measures against just one other trail rather than an entire group.", "examples": ["That was the most exciting match of the season.", "This is the most useful tool I own."]}, {"id": "e6", "start": 77, "end": 81, "display": "hike", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "The noun being described by the superlative adjective.", "contextExplanation": "\"Hike\" is what \"the most beautiful\" describes \u2014 the trail is being praised as a hiking experience.", "rule": "A superlative adjective directly precedes the noun it ranks.", "compare": "Compare with \"trail,\" used earlier in the sentence to refer to the same physical path from a different angle.", "examples": ["That was a long hike.", "We planned a hike for Saturday."]}, {"id": "e7", "start": 82, "end": 93, "display": "in the park", "category": "prepositional phrase", "subtype": "adverbial, place", "shortDefinition": "A phrase defining the group the superlative is measured against.", "contextExplanation": "\"In the park\" sets the boundary of the comparison \u2014 this hike is the most beautiful among all hikes within that specific park, not all hikes everywhere.", "rule": "A phrase following a superlative often defines the comparison group (\"in the class,\" \"on the team,\" \"in the park\").", "compare": "Compare with \"in the country,\" which would widen the comparison group far beyond a single park.", "examples": ["She is the tallest student in the class.", "It's the best restaurant in the city."]}]}], "length": "short", "genre": "everyday"};
+const LESSON = {"id": "paragraph-005", "title": "The Most Beautiful Hike", "level": "intermediate", "topics": ["comparative adjectives", "superlative adjectives", "conjunctions"], "description": "Compare things and rank them at the extreme with comparative and superlative adjectives.", "paragraphs": [{"id": "p1", "text": "This trail is more difficult than the last one, but it is the most beautiful hike in the park.", "annotations": [{"start": 0, "end": 4, "display": "This", "category": "pronoun", "subtype": "demonstrative pronoun/determiner", "shortDefinition": "A demonstrative word pointing to something close by or already in view.", "contextExplanation": "\"This trail\" points to the specific trail the speaker is currently on or looking at, as opposed to another one.", "rule": "\"This\" (singular) and \"these\" (plural) point to things near the speaker; \"that\" and \"those\" point to things farther away.", "compare": "Compare with \"That trail,\" which would point to a trail farther from the speaker, perhaps one seen in the distance.", "examples": ["This book is mine.", "This is exactly what I needed."], "id": "a1"}, {"start": 5, "end": 10, "display": "trail", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming a path, especially for walking or hiking.", "contextExplanation": "\"Trail\" is the subject of the sentence — everything that follows describes this particular trail.", "rule": "Common nouns name general classes of things; here it's the head noun of the subject phrase \"this trail.\"", "compare": "Compare with \"path\" or \"route,\" near-synonyms that could replace \"trail\" with only slight differences in tone.", "examples": ["The trail wound through the forest.", "They followed the trail to the summit."], "id": "a2"}, {"start": 11, "end": 13, "display": "is", "category": "verb", "subtype": "linking verb (be)", "shortDefinition": "A form of \"be\" linking the subject to a description of it.", "contextExplanation": "\"Is\" connects \"this trail\" to the comparative description \"more difficult,\" stating a quality of the trail.", "rule": "Linking verbs like \"be\" connect a subject to a noun, pronoun, or adjective that describes or renames it.", "compare": "Compare with an action verb like \"climbs,\" which would describe something the trail does rather than a quality it has.", "examples": ["The soup is hot.", "She is a careful driver."], "id": "a3"}, {"id": "e1", "start": 14, "end": 28, "display": "more difficult", "category": "adjective", "subtype": "comparative adjective (periphrastic)", "shortDefinition": "A comparative form built with \"more\" instead of an -er ending.", "contextExplanation": "\"More difficult\" compares this trail's difficulty to one other trail — the last one.", "rule": "Longer adjectives (usually three or more syllables) form the comparative with \"more\" + adjective rather than adding -er.", "compare": "Compare with a short adjective like \"harder,\" which takes the -er ending directly instead of \"more.\"", "examples": ["This book is more interesting than the last.", "She is more confident than she used to be."]}, {"id": "e2", "start": 29, "end": 33, "display": "than", "category": "conjunction", "subtype": "comparative conjunction", "shortDefinition": "A word connecting the two things being compared.", "contextExplanation": "\"Than\" introduces the second item in the comparison — the trail this one is being measured against.", "rule": "\"Than\" always follows a comparative adjective or adverb to introduce what's being compared to.", "compare": "Compare with the superlative later in the sentence, \"the most beautiful,\" which needs no \"than\" because it compares against an entire group, not one other item.", "examples": ["He runs faster than his brother.", "This year was busier than last year."]}, {"id": "e3", "start": 34, "end": 46, "display": "the last one", "category": "noun phrase", "subtype": "noun phrase, comparison object", "shortDefinition": "The specific thing being compared to — the previous trail.", "contextExplanation": "\"The last one\" refers back to a previously mentioned or implied trail, giving \"than\" something concrete to compare against.", "rule": "\"One\" can substitute for a previously mentioned noun to avoid repeating it (\"the last trail\" → \"the last one\").", "compare": "Compare with repeating the noun directly: \"more difficult than the last trail,\" which is grammatically fine but more repetitive.", "examples": ["I liked this one better than that one.", "The new model is faster than the old one."]}, {"id": "e4", "start": 48, "end": 51, "display": "but", "category": "conjunction", "subtype": "coordinating conjunction", "shortDefinition": "A conjunction joining two contrasting independent clauses.", "contextExplanation": "\"But\" signals a contrast: despite being more difficult, the trail is also described positively as the most beautiful.", "rule": "Coordinating conjunctions like \"but,\" \"and,\" and \"or\" join two independent clauses of equal grammatical weight.", "compare": "Compare with \"although,\" a subordinating conjunction, which would restructure the sentence: \"Although this trail is more difficult, it is the most beautiful.\"", "examples": ["It was raining, but we went anyway.", "She is tired, but she keeps working."]}, {"start": 52, "end": 54, "display": "it", "category": "pronoun", "subtype": "personal pronoun, subject", "shortDefinition": "A pronoun replacing a previously mentioned noun.", "contextExplanation": "\"It\" refers back to \"this trail,\" avoiding repeating the noun in the second half of the sentence.", "rule": "Personal pronouns like \"it\" stand in for a noun already mentioned, keeping the sentence from sounding repetitive.", "compare": "Compare with repeating \"the trail is the most beautiful,\" which would be correct but less natural.", "examples": ["I found an old photo. It was faded.", "The bridge is closed. It needs repairs."], "id": "a4"}, {"start": 55, "end": 57, "display": "is", "category": "verb", "subtype": "linking verb (be)", "shortDefinition": "A form of \"be\" linking the subject to a description of it.", "contextExplanation": "\"Is\" links \"it\" to the superlative description \"the most beautiful hike,\" stating the trail's standout quality.", "rule": "Linking verbs like \"be\" connect a subject to a noun, pronoun, or adjective that describes or renames it.", "compare": "Compare with the first \"is\" in this sentence, which links the same subject to a comparative rather than a superlative description.", "examples": ["This is the best pizza in town.", "He is the tallest player on the team."], "id": "a5"}, {"id": "e5", "start": 58, "end": 76, "display": "the most beautiful", "category": "adjective", "subtype": "superlative adjective (periphrastic)", "shortDefinition": "A superlative form built with \"most\" instead of an -est ending.", "contextExplanation": "\"The most beautiful\" ranks this hike above every other hike in the park — not just one, but the whole group.", "rule": "Longer adjectives form the superlative with \"the most\" + adjective, and the superlative is always preceded by \"the.\"", "compare": "Compare with the comparative \"more difficult\" earlier in the sentence, which measures against just one other trail rather than an entire group.", "examples": ["That was the most exciting match of the season.", "This is the most useful tool I own."]}, {"id": "e6", "start": 77, "end": 81, "display": "hike", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "The noun being described by the superlative adjective.", "contextExplanation": "\"Hike\" is what \"the most beautiful\" describes — the trail is being praised as a hiking experience.", "rule": "A superlative adjective directly precedes the noun it ranks.", "compare": "Compare with \"trail,\" used earlier in the sentence to refer to the same physical path from a different angle.", "examples": ["That was a long hike.", "We planned a hike for Saturday."]}, {"id": "e7", "start": 82, "end": 93, "display": "in the park", "category": "prepositional phrase", "subtype": "adverbial, place", "shortDefinition": "A phrase defining the group the superlative is measured against.", "contextExplanation": "\"In the park\" sets the boundary of the comparison — this hike is the most beautiful among all hikes within that specific park, not all hikes everywhere.", "rule": "A phrase following a superlative often defines the comparison group (\"in the class,\" \"on the team,\" \"in the park\").", "compare": "Compare with \"in the country,\" which would widen the comparison group far beyond a single park.", "examples": ["She is the tallest student in the class.", "It's the best restaurant in the city."]}]}], "length": "short", "genre": "everyday"};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {
@@ -259,15 +273,62 @@ function renderNote(ann){
 function renderEmptyNote(){
   document.getElementById("note").innerHTML = `
     <button class="close-btn" id="closeBtn">Close ✕</button>
-    <p class="note-empty">Tap any underlined word or phrase to see what it's doing in the sentence.</p>
+    <p class="note-empty">Tap any word to see what it's doing in the sentence — words with a colored underline have a full grammar breakdown; other words show a quick note.</p>
   `;
   const btn = document.getElementById("closeBtn");
   if(btn) btn.addEventListener("click", closeSheet);
+}
+function renderPlainWordNote(word){
+  const note = document.getElementById("note");
+  note.innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <h2>${esc(word)}</h2>
+    <p class="note-empty">This word doesn't have a full grammar breakdown in this lesson (or it's outside your current focus). Tap a colored, underlined word nearby for the full explanation — rule, comparison, and examples.</p>
+  `;
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
 }
 function openSheet(){ document.getElementById("note").classList.add("open"); document.getElementById("backdrop").classList.add("open"); }
 function closeSheet(){ document.getElementById("note").classList.remove("open"); document.getElementById("backdrop").classList.remove("open"); }
 
 // ---- Render passage + wire up interactivity ----
+// Splits a plain (non-annotated) text run into individual tappable words
+// and the whitespace/punctuation between them (which stays non-interactive).
+const WORD_RE = /[A-Za-z0-9]+(?:['\u2019][A-Za-z0-9]+)*/g;
+
+function makePlainWordEl(word, container){
+  const el = document.createElement("span");
+  el.className = "tok tok-plain";
+  el.textContent = word;
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label", `${word}: no detailed annotation. Show note.`);
+  const activate = ()=>{
+    document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
+    el.classList.add("active");
+    renderPlainWordNote(word);
+    if(window.matchMedia("(max-width: 900px)").matches) openSheet();
+  };
+  el.addEventListener("click", activate);
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
+  return el;
+}
+
+function appendTokenizedPlainText(pEl, text){
+  let lastIndex = 0;
+  let m;
+  WORD_RE.lastIndex = 0;
+  while((m = WORD_RE.exec(text)) !== null){
+    if(m.index > lastIndex){
+      pEl.appendChild(document.createTextNode(text.slice(lastIndex, m.index)));
+    }
+    pEl.appendChild(makePlainWordEl(m[0], pEl));
+    lastIndex = WORD_RE.lastIndex;
+  }
+  if(lastIndex < text.length){
+    pEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function renderPassage(focus){
   const container = document.getElementById("passage");
   container.innerHTML = "";
@@ -282,7 +343,7 @@ function renderPassage(focus){
     });
     const spans = buildSpans(p.text, activeAnns);
     spans.forEach(seg=>{
-      if(seg.plain){ pEl.appendChild(document.createTextNode(seg.text)); return; }
+      if(seg.plain){ appendTokenizedPlainText(pEl, seg.text); return; }
       allCats.add(seg.ann.category);
       const el = document.createElement("span");
       el.className = "tok";

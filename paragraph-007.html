@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/paragraph-007.html" />
 <title>If the Factory Had Installed Better Filters — English Grammar Context Lab</title>
 <meta name="description" content="Talk about an unreal past with the third conditional, and see how it combines with the passive voice." />
 <meta name="theme-color" content="#1f4b4a" />
@@ -69,6 +70,9 @@
   .tok.dim{opacity:.35}
   .tok.active{background:rgba(227,167,62,.38);box-shadow:inset 0 -3px 0 -1px var(--mustard-deep)}
   .tok:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .tok-plain{box-shadow:none;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(35,50,50,0.35);text-underline-offset:3px}
+  .tok-plain:hover{background:rgba(35,50,50,0.06)}
+  .tok-plain.active{background:rgba(35,50,50,0.1);box-shadow:none;text-decoration-color:var(--teal-deep)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
   .legend span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--swatch,var(--ink-soft));margin-right:5px;vertical-align:-1px}
   .note{position:sticky;top:90px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-left:3px solid var(--mustard-deep);border-radius:20px;padding:22px;font-size:14.5px;max-height:calc(100vh - 130px);overflow-y:auto;box-shadow:var(--glass-shadow)}
@@ -118,6 +122,12 @@
   @keyframes brandShimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
   @keyframes brandShine{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
   @media (prefers-reduced-motion: reduce){.brand-mark{animation:none;}.brand-mark::after{display:none;}}
+
+  .pdf-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+  .pdf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;border:1px solid var(--mustard-deep);color:var(--mustard-deep);background:rgba(255,255,255,0.55);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,color .15s}
+  .pdf-btn:hover,.pdf-btn:focus-visible{background:var(--mustard-deep);color:#fff}
+  .pdf-btn.alt{border-color:var(--ink-soft);color:var(--ink-soft)}
+  .pdf-btn.alt:hover,.pdf-btn.alt:focus-visible{background:var(--ink-soft);color:#fff}
 </style>
 </head>
 <body>
@@ -136,6 +146,10 @@
   </div>
   <h1>If the Factory Had Installed Better Filters</h1>
   <p class="desc">Talk about an unreal past with the third conditional, and see how it combines with the passive voice.</p>
+  <div class="pdf-links">
+    <a class="pdf-btn" href="pdfs/paragraph-007-answers.pdf" download>&#11015; PDF with answers</a>
+    <a class="pdf-btn alt" href="pdfs/paragraph-007-practice.pdf" download>&#11015; PDF without answers</a>
+  </div>
   <p class="focus-status" id="focusStatus"></p>
   <div class="layer-filters" id="layerFilters"></div>
 
@@ -161,7 +175,7 @@
 
 <script>
 
-const LESSON = {"id": "paragraph-007", "title": "If the Factory Had Installed Better Filters", "level": "advanced", "topics": ["conditionals", "passive voice", "modal verbs"], "description": "Talk about an unreal past with the third conditional, and see how it combines with the passive voice.", "paragraphs": [{"id": "p1", "text": "If the factory had installed better filters, the river would not have been polluted for decades.", "annotations": [{"id": "g1", "start": 0, "end": 2, "display": "If", "category": "conjunction", "subtype": "subordinating conjunction, conditional", "shortDefinition": "A conjunction introducing a hypothetical condition.", "contextExplanation": "\"If\" opens a conditional clause describing something that did not actually happen \u2014 the factory never installed better filters.", "rule": "\"If\" introduces the condition clause in a conditional sentence; the tense used after it signals whether the condition is real, unlikely, or (as here) impossible because it's already in the past.", "compare": "Compare with a first conditional use like \"If it rains, we'll stay in,\" which describes a real future possibility rather than an unreal past.", "examples": ["If she had studied, she would have passed.", "If we had left earlier, we wouldn't have missed the train."]}, {"id": "g2", "start": 15, "end": 28, "display": "had installed", "category": "verb", "subtype": "past perfect", "shortDefinition": "The past perfect tense, used in the \"if\" clause of a third conditional.", "contextExplanation": "\"Had installed\" describes an action that, in reality, never happened \u2014 the third conditional always uses the past perfect in its if-clause to talk about an impossible past.", "rule": "Third conditional structure: If + past perfect, ... would have + past participle. It's used for hypothetical situations in the past that did not occur.", "compare": "Compare with the simple past \"installed,\" which would describe something that actually happened, not a hypothetical.", "examples": ["If he had known, he would have called.", "If they had left earlier, they would have caught the flight."]}, {"id": "g3", "start": 29, "end": 43, "display": "better filters", "category": "noun phrase", "subtype": "noun phrase, direct object", "shortDefinition": "The thing that, hypothetically, would have been installed.", "contextExplanation": "\"Better filters\" is the object of \"had installed\" \u2014 the specific upgrade that, in this imagined past, never took place.", "rule": "A comparative adjective (\"better\") can modify a noun directly, just like any other adjective.", "compare": "Compare with \"the filters,\" which would refer to specific, already-known filters rather than an unspecified better version.", "examples": ["We need better tools for this job.", "She found a better solution."]}, {"id": "g4", "start": 45, "end": 54, "display": "the river", "category": "noun phrase", "subtype": "noun phrase, subject", "shortDefinition": "The subject of the main clause \u2014 the thing affected by pollution.", "contextExplanation": "\"The river\" is what the whole second half of the sentence is about \u2014 the entity that, in reality, did get polluted.", "rule": "\"The\" is used because this is a specific, already-identified river relevant to the factory in question.", "compare": "Compare with \"a river,\" which would introduce an unspecified river instead of a known, particular one.", "examples": ["The lake froze over in winter.", "The bridge was closed for repairs."]}, {"id": "g5", "start": 55, "end": 83, "display": "would not have been polluted", "category": "verb phrase", "subtype": "third conditional result, passive", "shortDefinition": "The result clause of a third conditional, combined with the passive voice.", "contextExplanation": "This phrase states what would (hypothetically) not have happened to the river, and uses the passive voice because the focus is on the river, not on whoever or whatever polluted it.", "rule": "Third conditional result clause = would (not) have + past participle. When the result clause describes something happening to its subject rather than being done by it, this combines with the passive: would have been + past participle.", "compare": "Compare with the active version \"the factory would not have polluted the river,\" which would put the factory first as the one performing the action, instead of keeping focus on the river.", "examples": ["The building would not have been damaged if the storm had missed the city.", "The deal would have been finalized by now."]}, {"id": "g6", "start": 84, "end": 95, "display": "for decades", "category": "prepositional phrase", "subtype": "adverbial, duration", "shortDefinition": "A phrase expressing how long the (hypothetically avoided) pollution would have lasted.", "contextExplanation": "\"For decades\" tells us the scale of the real, ongoing pollution this sentence contrasts with the imagined alternative.", "rule": "\"For\" + a length of time expresses duration, answering the question \"for how long?\"", "compare": "Compare with \"since the 1980s,\" which would mark a starting point instead of a duration.", "examples": ["The dispute continued for years.", "She worked there for decades."]}]}], "length": "short", "genre": "science"};
+const LESSON = {"id": "paragraph-007", "title": "If the Factory Had Installed Better Filters", "level": "advanced", "topics": ["conditionals", "passive voice", "modal verbs"], "description": "Talk about an unreal past with the third conditional, and see how it combines with the passive voice.", "paragraphs": [{"id": "p1", "text": "If the factory had installed better filters, the river would not have been polluted for decades.", "annotations": [{"id": "g1", "start": 0, "end": 2, "display": "If", "category": "conjunction", "subtype": "subordinating conjunction, conditional", "shortDefinition": "A conjunction introducing a hypothetical condition.", "contextExplanation": "\"If\" opens a conditional clause describing something that did not actually happen — the factory never installed better filters.", "rule": "\"If\" introduces the condition clause in a conditional sentence; the tense used after it signals whether the condition is real, unlikely, or (as here) impossible because it's already in the past.", "compare": "Compare with a first conditional use like \"If it rains, we'll stay in,\" which describes a real future possibility rather than an unreal past.", "examples": ["If she had studied, she would have passed.", "If we had left earlier, we wouldn't have missed the train."]}, {"start": 3, "end": 6, "display": "the", "category": "article", "subtype": "definite article", "shortDefinition": "The definite article. It marks a noun as specific or already known.", "contextExplanation": "\"The factory\" refers to one particular, already-identified factory relevant to this story about pollution.", "rule": "Use \"the\" when the referent can be identified from shared knowledge, prior mention, or context.", "compare": "Compare with \"a factory,\" which would leave the identity of the factory unspecified.", "examples": ["The government passed a new law.", "The company issued a statement."], "id": "a1"}, {"start": 7, "end": 14, "display": "factory", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming a building where goods are manufactured.", "contextExplanation": "\"Factory\" is the subject of the hypothetical clause — the entity that, in this imagined past, would have installed better filters.", "rule": "Common nouns name general classes of things; here \"factory\" is the head noun of the conditional clause's subject.", "compare": "Compare with \"plant\" or \"mill,\" near-synonyms that could describe a similar industrial site.", "examples": ["The factory produced steel parts.", "Workers left the factory at dusk."], "id": "a2"}, {"id": "g2", "start": 15, "end": 28, "display": "had installed", "category": "verb", "subtype": "past perfect", "shortDefinition": "The past perfect tense, used in the \"if\" clause of a third conditional.", "contextExplanation": "\"Had installed\" describes an action that, in reality, never happened — the third conditional always uses the past perfect in its if-clause to talk about an impossible past.", "rule": "Third conditional structure: If + past perfect, ... would have + past participle. It's used for hypothetical situations in the past that did not occur.", "compare": "Compare with the simple past \"installed,\" which would describe something that actually happened, not a hypothetical.", "examples": ["If he had known, he would have called.", "If they had left earlier, they would have caught the flight."]}, {"id": "g3", "start": 29, "end": 43, "display": "better filters", "category": "noun phrase", "subtype": "noun phrase, direct object", "shortDefinition": "The thing that, hypothetically, would have been installed.", "contextExplanation": "\"Better filters\" is the object of \"had installed\" — the specific upgrade that, in this imagined past, never took place.", "rule": "A comparative adjective (\"better\") can modify a noun directly, just like any other adjective.", "compare": "Compare with \"the filters,\" which would refer to specific, already-known filters rather than an unspecified better version.", "examples": ["We need better tools for this job.", "She found a better solution."]}, {"id": "g4", "start": 45, "end": 54, "display": "the river", "category": "noun phrase", "subtype": "noun phrase, subject", "shortDefinition": "The subject of the main clause — the thing affected by pollution.", "contextExplanation": "\"The river\" is what the whole second half of the sentence is about — the entity that, in reality, did get polluted.", "rule": "\"The\" is used because this is a specific, already-identified river relevant to the factory in question.", "compare": "Compare with \"a river,\" which would introduce an unspecified river instead of a known, particular one.", "examples": ["The lake froze over in winter.", "The bridge was closed for repairs."]}, {"id": "g5", "start": 55, "end": 83, "display": "would not have been polluted", "category": "verb phrase", "subtype": "third conditional result, passive", "shortDefinition": "The result clause of a third conditional, combined with the passive voice.", "contextExplanation": "This phrase states what would (hypothetically) not have happened to the river, and uses the passive voice because the focus is on the river, not on whoever or whatever polluted it.", "rule": "Third conditional result clause = would (not) have + past participle. When the result clause describes something happening to its subject rather than being done by it, this combines with the passive: would have been + past participle.", "compare": "Compare with the active version \"the factory would not have polluted the river,\" which would put the factory first as the one performing the action, instead of keeping focus on the river.", "examples": ["The building would not have been damaged if the storm had missed the city.", "The deal would have been finalized by now."]}, {"id": "g6", "start": 84, "end": 95, "display": "for decades", "category": "prepositional phrase", "subtype": "adverbial, duration", "shortDefinition": "A phrase expressing how long the (hypothetically avoided) pollution would have lasted.", "contextExplanation": "\"For decades\" tells us the scale of the real, ongoing pollution this sentence contrasts with the imagined alternative.", "rule": "\"For\" + a length of time expresses duration, answering the question \"for how long?\"", "compare": "Compare with \"since the 1980s,\" which would mark a starting point instead of a duration.", "examples": ["The dispute continued for years.", "She worked there for decades."]}]}], "length": "short", "genre": "science"};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {
@@ -259,15 +273,62 @@ function renderNote(ann){
 function renderEmptyNote(){
   document.getElementById("note").innerHTML = `
     <button class="close-btn" id="closeBtn">Close ✕</button>
-    <p class="note-empty">Tap any underlined word or phrase to see what it's doing in the sentence.</p>
+    <p class="note-empty">Tap any word to see what it's doing in the sentence — words with a colored underline have a full grammar breakdown; other words show a quick note.</p>
   `;
   const btn = document.getElementById("closeBtn");
   if(btn) btn.addEventListener("click", closeSheet);
+}
+function renderPlainWordNote(word){
+  const note = document.getElementById("note");
+  note.innerHTML = `
+    <button class="close-btn" id="closeBtn">Close ✕</button>
+    <h2>${esc(word)}</h2>
+    <p class="note-empty">This word doesn't have a full grammar breakdown in this lesson (or it's outside your current focus). Tap a colored, underlined word nearby for the full explanation — rule, comparison, and examples.</p>
+  `;
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
 }
 function openSheet(){ document.getElementById("note").classList.add("open"); document.getElementById("backdrop").classList.add("open"); }
 function closeSheet(){ document.getElementById("note").classList.remove("open"); document.getElementById("backdrop").classList.remove("open"); }
 
 // ---- Render passage + wire up interactivity ----
+// Splits a plain (non-annotated) text run into individual tappable words
+// and the whitespace/punctuation between them (which stays non-interactive).
+const WORD_RE = /[A-Za-z0-9]+(?:['\u2019][A-Za-z0-9]+)*/g;
+
+function makePlainWordEl(word, container){
+  const el = document.createElement("span");
+  el.className = "tok tok-plain";
+  el.textContent = word;
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label", `${word}: no detailed annotation. Show note.`);
+  const activate = ()=>{
+    document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
+    el.classList.add("active");
+    renderPlainWordNote(word);
+    if(window.matchMedia("(max-width: 900px)").matches) openSheet();
+  };
+  el.addEventListener("click", activate);
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
+  return el;
+}
+
+function appendTokenizedPlainText(pEl, text){
+  let lastIndex = 0;
+  let m;
+  WORD_RE.lastIndex = 0;
+  while((m = WORD_RE.exec(text)) !== null){
+    if(m.index > lastIndex){
+      pEl.appendChild(document.createTextNode(text.slice(lastIndex, m.index)));
+    }
+    pEl.appendChild(makePlainWordEl(m[0], pEl));
+    lastIndex = WORD_RE.lastIndex;
+  }
+  if(lastIndex < text.length){
+    pEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function renderPassage(focus){
   const container = document.getElementById("passage");
   container.innerHTML = "";
@@ -282,7 +343,7 @@ function renderPassage(focus){
     });
     const spans = buildSpans(p.text, activeAnns);
     spans.forEach(seg=>{
-      if(seg.plain){ pEl.appendChild(document.createTextNode(seg.text)); return; }
+      if(seg.plain){ appendTokenizedPlainText(pEl, seg.text); return; }
       allCats.add(seg.ann.category);
       const el = document.createElement("span");
       el.className = "tok";
