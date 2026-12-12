@@ -128,6 +128,30 @@
   .pdf-btn:hover,.pdf-btn:focus-visible{background:var(--mustard-deep);color:#fff}
   .pdf-btn.alt{border-color:var(--ink-soft);color:var(--ink-soft)}
   .pdf-btn.alt:hover,.pdf-btn.alt:focus-visible{background:var(--ink-soft);color:#fff}
+
+  .practice-panel{margin:6px 0 14px;max-width:760px}
+  .practice-toggle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:8px 16px;border-radius:999px;border:1px solid #b5453a;color:#b5453a;background:rgba(255,255,255,0.6);cursor:pointer}
+  .practice-toggle[aria-expanded="true"]{background:#b5453a;color:#fff}
+  .practice-body{margin-top:10px;padding:12px 14px;border:1px solid rgba(255,255,255,0.7);border-radius:14px;background:rgba(255,255,255,0.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .practice-body[hidden]{display:none}
+  .practice-help{margin:0 0 8px;font-size:13px;color:var(--ink-soft)}
+  .practice-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pchip{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--ink-soft);color:var(--ink-soft);background:rgba(255,255,255,0.6);cursor:pointer}
+  .pchip[aria-pressed="true"]{background:var(--ink-soft);color:#fff}
+  .pchip.util{border-style:dashed}
+  .practice-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px}
+  .practice-score{font-family:var(--font-mono);font-size:12px;color:var(--mustard-deep)}
+  .practice-msg{flex:1 1 220px;min-height:1.2em}
+  .practice-msg.bad{color:#b5453a}
+  .practice-msg.good{color:#2e7d32}
+  .pbtn{font-family:var(--font-mono);font-size:11px;padding:5px 11px;border-radius:999px;border:1px solid var(--mustard-deep);color:var(--mustard-deep);background:rgba(255,255,255,0.7);cursor:pointer}
+  .pbtn[hidden]{display:none}
+  .tok.practice-blank{--cat-color:var(--ink-soft)!important;display:inline-block;min-height:1.15em;vertical-align:baseline;background:rgba(0,0,0,0.04)!important;border-bottom:2px dashed var(--ink-soft)!important;color:var(--ink)}
+  .tok.practice-blank.pb-wrong{color:#b5453a;border-bottom:2px solid #b5453a!important;background:rgba(181,69,58,0.12)!important;animation:pbshake .3s}
+  .tok.practice-blank.pb-correct{color:#2e7d32;border-bottom:2px solid #2e7d32!important;background:rgba(46,125,50,0.12)!important}
+  .tok.practice-blank.pb-shown{color:var(--mustard-deep);border-bottom:2px solid var(--mustard-deep)!important;background:rgba(200,150,40,0.14)!important}
+  .practice-input{font:inherit;width:100%;min-width:3em;border:0;outline:0;background:transparent;color:inherit;padding:0;text-align:center}
+  @keyframes pbshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 </style>
 </head>
 <body>
@@ -149,6 +173,20 @@
   <div class="pdf-links">
     <a class="pdf-btn" href="pdfs/paragraph-002-answers.pdf" download>&#11015; PDF with answers</a>
     <a class="pdf-btn alt" href="pdfs/paragraph-002-practice.pdf" download>&#11015; PDF without answers</a>
+  </div>
+    <div class="practice-panel" id="practicePanel">
+    <button class="practice-toggle" id="practiceToggle" type="button" aria-expanded="false" aria-controls="practiceBody">&#9998; Practice mode</button>
+    <div class="practice-body" id="practiceBody" hidden>
+      <p class="practice-help">Choose which parts of speech to remove. Tap a blank, type the word, and press Enter. Wrong answers turn red.</p>
+      <div class="practice-chips" id="practiceChips"></div>
+      <div class="practice-bar">
+        <span class="practice-score" id="practiceScore"></span>
+        <span class="practice-msg" id="practiceMsg" aria-live="polite"></span>
+        <button class="pbtn" id="practiceReveal" type="button" hidden>Show answer</button>
+        <button class="pbtn" id="practiceRevealAll" type="button">Show all answers</button>
+        <button class="pbtn" id="practiceReset" type="button">Reset</button>
+      </div>
+    </div>
   </div>
   <p class="focus-status" id="focusStatus"></p>
   <div class="layer-filters" id="layerFilters"></div>
@@ -352,6 +390,7 @@ function renderPassage(focus){
       el.setAttribute("role","button");
       el.setAttribute("aria-label", `${seg.text}: ${seg.ann.category}. Show explanation.`);
       el.dataset.category = seg.ann.category;
+      el._ann = seg.ann;
       el.style.setProperty("--cat-color", `var(${catVar(seg.ann.category)})`);
       const activate = ()=>{
         document.querySelectorAll(".tok.active").forEach(n=>n.classList.remove("active"));
@@ -494,5 +533,183 @@ renderLegend(cats);
 initTest();
 
 </script>
+
+<script>
+(function(){
+  var panel = document.getElementById("practicePanel");
+  if(!panel || typeof LESSON === "undefined") return;
+  var passage = document.getElementById("passage");
+  var toggle = document.getElementById("practiceToggle");
+  var body = document.getElementById("practiceBody");
+  var chipsEl = document.getElementById("practiceChips");
+  var msgEl = document.getElementById("practiceMsg");
+  var scoreEl = document.getElementById("practiceScore");
+  var revealBtn = document.getElementById("practiceReveal");
+  var revealAllBtn = document.getElementById("practiceRevealAll");
+  var resetBtn = document.getElementById("practiceReset");
+  var active = false, selected = new Set(), lastWrong = null;
+
+  function groupOf(c){ return (typeof CATEGORY_TO_GROUP !== "undefined" && CATEGORY_TO_GROUP[c]) || c; }
+  var groups = new Set();
+  LESSON.paragraphs.forEach(function(p){ (p.annotations||[]).forEach(function(a){ groups.add(groupOf(a.category)); }); });
+  var groupList = Array.from(groups).sort();
+
+  function norm(s){
+    return String(s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[-\u2010-\u2015]/g," ")
+      .replace(/[^a-z0-9' ]/g,"").replace(/\s+/g," ").trim();
+  }
+  function say(text, cls){ msgEl.textContent = text || ""; msgEl.className = "practice-msg" + (cls ? " " + cls : ""); }
+
+  function buildChips(){
+    chipsEl.innerHTML = "";
+    groupList.forEach(function(g){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pchip"; b.dataset.group = g;
+      b.textContent = g; b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){
+        if(selected.has(g)) selected.delete(g); else selected.add(g);
+        b.setAttribute("aria-pressed", selected.has(g) ? "true" : "false");
+        lastWrong = null; revealBtn.hidden = true; say("");
+        applyBlanks();
+      });
+      chipsEl.appendChild(b);
+    });
+    [["All", function(){ groupList.forEach(function(g){ selected.add(g); }); }],
+     ["None", function(){ selected.clear(); }]].forEach(function(u){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pchip util"; b.textContent = u[0];
+      b.addEventListener("click", function(){
+        u[1]();
+        chipsEl.querySelectorAll(".pchip[data-group]").forEach(function(c){
+          c.setAttribute("aria-pressed", selected.has(c.dataset.group) ? "true" : "false");
+        });
+        lastWrong = null; revealBtn.hidden = true; say("");
+        applyBlanks();
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function shownText(el){
+    var s = el.dataset.state;
+    if(s === "correct" || s === "shown") return el.dataset.answer;
+    if(s === "wrong") return el.dataset.guess || "";
+    return "";
+  }
+  function paint(el){
+    el.classList.remove("pb-correct","pb-wrong","pb-shown");
+    var s = el.dataset.state;
+    if(s === "correct") el.classList.add("pb-correct");
+    if(s === "wrong") el.classList.add("pb-wrong");
+    if(s === "shown") el.classList.add("pb-shown");
+    el.textContent = shownText(el);
+  }
+  function makeBlank(el){
+    el.dataset.answer = el.textContent;
+    el.dataset.state = "";
+    el.classList.add("practice-blank");
+    el.style.minWidth = Math.max(2.4, el.dataset.answer.length * 0.62) + "em";
+    el.setAttribute("aria-label", "Blank, " + el.dataset.category + ". Tap to answer.");
+    paint(el);
+  }
+  function unBlank(el){
+    var ans = el.dataset.answer;
+    el.classList.remove("practice-blank","pb-correct","pb-wrong","pb-shown");
+    el.style.minWidth = "";
+    el.textContent = ans;
+    delete el.dataset.answer; delete el.dataset.state; delete el.dataset.guess;
+    el.setAttribute("aria-label", ans + ": " + el.dataset.category + ". Show explanation.");
+  }
+  function applyBlanks(){
+    passage.querySelectorAll(".tok[data-category]").forEach(function(el){
+      var want = active && selected.has(groupOf(el.dataset.category));
+      var is = el.classList.contains("practice-blank");
+      if(want && !is) makeBlank(el);
+      else if(!want && is) unBlank(el);
+    });
+    updateScore();
+  }
+  function blanks(){ return Array.from(passage.querySelectorAll(".tok.practice-blank")); }
+  function updateScore(){
+    var b = blanks(), ok = b.filter(function(e){ return e.dataset.state === "correct"; }).length;
+    scoreEl.textContent = b.length ? ("Correct: " + ok + " / " + b.length) : "Pick a part of speech to blank out.";
+  }
+
+  function startEdit(el){
+    if(el.querySelector("input")) return;
+    var input = document.createElement("input");
+    input.type = "text"; input.className = "practice-input";
+    input.setAttribute("autocomplete","off"); input.setAttribute("autocapitalize","off");
+    input.setAttribute("spellcheck","false"); input.setAttribute("aria-label","Type the missing " + el.dataset.category);
+    el.textContent = ""; el.appendChild(input); input.focus();
+    var done = false;
+    function finish(submitIt){
+      if(done) return; done = true;
+      var v = input.value.trim();
+      if(submitIt && v){ submit(el, v); } else { paint(el); }
+    }
+    input.addEventListener("keydown", function(e){
+      e.stopPropagation();
+      if(e.key === "Enter"){ e.preventDefault(); finish(true); }
+      else if(e.key === "Escape"){ e.preventDefault(); finish(false); }
+    });
+    input.addEventListener("blur", function(){ finish(true); });
+  }
+  function submit(el, val){
+    var ann = el._ann || {};
+    if(norm(val) === norm(el.dataset.answer)){
+      el.dataset.state = "correct";
+      if(lastWrong === el){ lastWrong = null; revealBtn.hidden = true; }
+      say("\u2713 Correct!", "good");
+    } else {
+      el.dataset.state = "wrong"; el.dataset.guess = val;
+      lastWrong = el; revealBtn.hidden = false;
+      var hint = ann.category ? (" Hint: this blank is " + (/^[aeiou]/i.test(ann.category) ? "an " : "a ") + ann.category + (ann.subtype ? " (" + ann.subtype + ")" : "") + ".") : "";
+      say("\u2717 \u201C" + val + "\u201D isn\u2019t right." + hint + " Tap the blank to try again.", "bad");
+    }
+    paint(el); updateScore();
+  }
+  function reveal(el){
+    el.dataset.state = "shown"; paint(el);
+    if(el._ann && typeof renderNote === "function"){
+      document.querySelectorAll(".tok.active").forEach(function(n){ n.classList.remove("active"); });
+      el.classList.add("active"); renderNote(el._ann);
+      if(window.matchMedia("(max-width: 900px)").matches && typeof openSheet === "function") openSheet();
+    }
+  }
+
+  passage.addEventListener("click", function(e){
+    if(e.target.tagName === "INPUT") return;
+    var el = e.target.closest(".practice-blank"); if(!el) return;
+    e.stopImmediatePropagation(); e.preventDefault(); startEdit(el);
+  }, true);
+  passage.addEventListener("keydown", function(e){
+    if(e.target.tagName === "INPUT") return;
+    var el = e.target.closest(".practice-blank"); if(!el) return;
+    if(e.key === "Enter" || e.key === " "){ e.stopImmediatePropagation(); e.preventDefault(); startEdit(el); }
+  }, true);
+
+  toggle.addEventListener("click", function(){
+    active = !active;
+    toggle.setAttribute("aria-expanded", active ? "true" : "false");
+    body.hidden = !active;
+    if(!active){ lastWrong = null; revealBtn.hidden = true; say(""); }
+    applyBlanks();
+  });
+  revealBtn.addEventListener("click", function(){ if(lastWrong){ reveal(lastWrong); lastWrong = null; revealBtn.hidden = true; say(""); updateScore(); } });
+  revealAllBtn.addEventListener("click", function(){
+    blanks().forEach(function(el){ if(el.dataset.state !== "correct"){ el.dataset.state = "shown"; paint(el); } });
+    lastWrong = null; revealBtn.hidden = true; say("Answers revealed."); updateScore();
+  });
+  resetBtn.addEventListener("click", function(){
+    blanks().forEach(function(el){ el.dataset.state = ""; delete el.dataset.guess; paint(el); });
+    lastWrong = null; revealBtn.hidden = true; say(""); updateScore();
+  });
+
+  new MutationObserver(function(){ if(active) applyBlanks(); }).observe(passage, {childList:true});
+  buildChips(); updateScore();
+})();
+</script>
+
 </body>
 </html>
