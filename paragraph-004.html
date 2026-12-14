@@ -553,6 +553,12 @@ initTest();
   var groups = new Set();
   LESSON.paragraphs.forEach(function(p){ (p.annotations||[]).forEach(function(a){ groups.add(groupOf(a.category)); }); });
   var groupList = Array.from(groups).sort();
+  var focusSet = (typeof FOCUS !== "undefined" && FOCUS && FOCUS.size) ? FOCUS : null;
+  if(focusSet){
+    groupList = groupList.filter(function(g){ return focusSet.has(g); });
+    var help = panel.querySelector(".practice-help");
+    if(help) help.textContent += " Showing only your chosen focus topics.";
+  }
 
   function norm(s){
     return String(s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[-\u2010-\u2015]/g," ")
@@ -562,6 +568,13 @@ initTest();
 
   function buildChips(){
     chipsEl.innerHTML = "";
+    if(!groupList.length){
+      var none = document.createElement("span");
+      none.className = "practice-help";
+      none.textContent = "None of your focus topics appear in this lesson. Use \u201CShow all parts of speech\u201D to practice everything.";
+      chipsEl.appendChild(none);
+      return;
+    }
     groupList.forEach(function(g){
       var b = document.createElement("button");
       b.type = "button"; b.className = "pchip"; b.dataset.group = g;
