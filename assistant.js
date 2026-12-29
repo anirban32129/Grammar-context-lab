@@ -683,7 +683,7 @@
         b.type = "button";
         b.className = "egcl-ai-chip";
         b.textContent = s.label[currentLang] || s.label.en;
-        b.addEventListener("click", function () { handleQuery(s.q); });
+        b.addEventListener("click", function () { handleQuery(s.q, true); });
         chips.appendChild(b);
       });
     }
@@ -762,20 +762,101 @@
     scrollBottom();
   }
 
-  function findTopic(query) {
+  var chatHistory = [];
+
+  function findExactTopic(query) {
     var q = query.toLowerCase().trim();
-    var best = null, bestScore = 0;
-    KB.forEach(function (t) {
-      var score = 0;
-      if (t.id === q) score += 20;
-      t.keys.forEach(function (k) {
-        if (q === k) score += 15;
-        else if (q.indexOf(k) !== -1) score += k.length + 2;
-        else if (k.indexOf(q) !== -1 && q.length >= 3) score += q.length;
+    for (var i = 0; i < KB.length; i++) {
+      var t = KB[i];
+      if (q === t.id) return t;
+      for (var j = 0; j < t.keys.length; j++) {
+        if (q === t.keys[j]) return t;
+      }
+    }
+    return null;
+  }
+
+  function renderMdSimple(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\n/g, "<br>");
+  }
+
+  async function askRealAI(question) {
+    var box = document.getElementById("egclAiMsgs");
+    var loading = document.createElement("div");
+    loading.className = "egcl-msg bot";
+    var thinkingTxt = currentLang === "bn" ? "AI উত্তর তৈরি করছে…" : currentLang === "hi" ? "AI उत्तर बना रहा है…" : "Thinking…";
+    loading.textContent = thinkingTxt;
+    box.appendChild(loading);
+    scrollBottom();
+
+    var pageCtx = document.title ? ("Current lesson page: " + document.title + ". ") : "";
+    var sysPrompt = "You are a friendly, expert English grammar teacher on Grammar Context Lab. " + pageCtx +
+      "Answer the student's EXACT question clearly and accurately in simple English (3-6 short sentences with 1-2 concrete examples). " +
+      "Never switch topics or give a canned answer.";
+
+    chatHistory.push({ role: "user", content: question });
+    var recent = chatHistory.slice(-8);
+
+    var enAnswer = "";
+    try {
+      var res = await fetch("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "openai",
+          messages: [{ role: "system", content: sysPrompt }].concat(recent)
+        })
       });
-      if (score > bestScore) { bestScore = score; best = t; }
+      if (res.ok) {
+        var data = await res.json();
+        enAnswer = data && data.choices && data.choices[0] && data.choices[0].message
+          ? String(data.choices[0].message.content || "").trim()
+          : "";
+      }
+    } catch (e) {}
+
+    if (!enAnswer) {
+      // Honest error message — never fake a wrong canned answer!
+      chatHistory.pop();
+      loading.textContent = currentLang === "bn"
+        ? "এই মুহূর্তে AI সার্ভার ব্যস্ত আছে। অনুগ্রহ করে কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।"
+        : currentLang === "hi"
+        ? "इस समय AI सर्वर व्यस्त है। कृपया कुछ सेकंड बाद फिर से प्रयास करें।"
+        : "The live AI server is temporarily busy or unreachable. Please retry in a few seconds — I will never show a wrong canned answer.";
+      return;
+    }
+
+    chatHistory.push({ role: "assistant", content: enAnswer });
+    var translated = "";
+    if (currentLang === "bn" || currentLang === "hi") {
+      translated = await liveTr(enAnswer.replace(/\*\*/g, ""), currentLang);
+    }
+
+    var u = UI[currentLang];
+    var capturedLang = currentLang;
+    var mainHtml = "";
+    if (translated) {
+      mainHtml =
+        "<div class='btxt'>" + renderMdSimple(translated) + "</div>" +
+        "<details style='margin-top:7px;font-size:12.5px;color:#4b4940'><summary style='cursor:pointer;font-family:\"IBM Plex Mono\",monospace;font-size:10px'>Show English original</summary><div style='margin-top:4px'>" + renderMdSimple(enAnswer) + "</div></details>";
+    } else {
+      mainHtml = "<div class='btxt'>" + renderMdSimple(enAnswer) + "</div>";
+    }
+    loading.innerHTML =
+      mainHtml +
+      "<div style='display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px'>" +
+        "<button type='button' class='egcl-speak'>🔊 " + u.speak + "</button>" +
+        "<span style='font-family:\"IBM Plex Mono\",monospace;font-size:9px;opacity:.65'>Live AI</span>" +
+      "</div>";
+    loading.querySelector(".egcl-speak").addEventListener("click", function () {
+      speakText(translated || enAnswer.replace(/\*\*/g, ""), capturedLang);
     });
-    return bestScore >= 4 ? best : null;
+    scrollBottom();
   }
 
   async function lookupWord(word) {
@@ -800,7 +881,6 @@
       }
     } catch (e) {}
 
-    // Fetch Bengali & Hindi labels cleanly from Wikidata search API (CORS-safe, no key)
     try {
       var rWd = await fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=1&search=" + encodeURIComponent(clean));
       if (rWd.ok) {
@@ -819,7 +899,8 @@
     } catch (e) {}
 
     if (!out.en && !out.bn && !out.hi) {
-      loading.textContent = UI[currentLang].noMatch;
+      loading.remove();
+      askRealAI("Explain the English word '" + word + "' simply with one example.");
       return;
     }
 
@@ -840,25 +921,25 @@
     scrollBottom();
   }
 
-  function handleQuery(raw) {
+  function handleQuery(raw, fromChip) {
     var q = String(raw || "").trim();
     if (!q) return;
     appendUser(q);
-    var topic = findTopic(q);
-    if (topic) {
-      appendTopicCard(topic);
-      return;
+    // Only use instant curated cards for explicit quick-topic buttons / exact ID clicks!
+    if (fromChip) {
+      var topic = findExactTopic(q);
+      if (topic) {
+        appendTopicCard(topic);
+        return;
+      }
     }
-    if (/^[a-zA-Z'-]+$/.test(q)) {
+    // Single dictionary word (no spaces, no question mark) -> live dictionary + BN/HI
+    if (/^[a-zA-Z'-]+$/.test(q) && q.length >= 2) {
       lookupWord(q);
       return;
     }
-    var box = document.getElementById("egclAiMsgs");
-    var d = document.createElement("div");
-    d.className = "egcl-msg bot";
-    d.textContent = UI[currentLang].noMatch;
-    box.appendChild(d);
-    scrollBottom();
+    // ALL free-form user questions go directly to the REAL AI model!
+    askRealAI(q);
   }
 
   window.egclAsk = function (query, forceLang) {
@@ -870,7 +951,7 @@
       refreshChrome();
     }
     panel.classList.add("open");
-    handleQuery(query);
+    handleQuery(query, true);
   };
 
   /* Inline Bengali + Hindi grammar explanation translator for #stageCard
