@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/parts-of-speech.html" />
+<title>Parts of Speech Guide — English Grammar Context Lab</title>
+<meta name="description" content="Learn all 8 parts of speech (plus articles, phrases, and clauses) with color-coded guides, real sentence examples, spot-the-role tests, a 'One Word, Many Jobs' switcher, and an interactive quiz." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="Parts of Speech Guide — English Grammar Context Lab" />
+<meta property="og:description" content="Master nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, articles, and interjections inside real sentences." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Parts of Speech Guide — English Grammar Context Lab" />
+<meta name="twitter:description" content="Master all parts of speech with color-coded examples, quick tests, and an interactive quiz." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.58); --ink:#232320; --ink-soft:#4b4940;
+    --rule:rgba(255,255,255,0.55); --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a; --pen-red:#b4463d;
+    --cat-article:#b4463d; --cat-noun:#1f4b4a; --cat-verb:#8a4f9e; --cat-pronoun:#3f7a3f;
+    --cat-preposition:#b8822a; --cat-adjective:#2f6f8f; --cat-adverb:#a05a2c; --cat-conjunction:#6b6b3f;
+    --cat-interjection:#a13f7a; --cat-clause:#45566b; --cat-phrase:#6e4a3f;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.68);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.14), inset 0 1px 0 rgba(255,255,255,0.5);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(31,75,74,0.36), transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(227,167,62,0.36), transparent 45%),
+      radial-gradient(circle at 30% 85%, rgba(180,70,61,0.20), transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(63,122,63,0.22), transparent 45%),
+      linear-gradient(135deg, #e9e4d6 0%, #dbe7e4 45%, #f2e2c8 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.52);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:20}
+  .header-inner{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;color:#fff;font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;letter-spacing:.04em}
+  @keyframes brandShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  nav a{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);text-decoration:none;margin-left:18px}
+  nav a:hover, nav a[aria-current="page"]{color:var(--teal-deep);font-weight:500}
+
+  main{max-width:1120px;margin:0 auto;padding:38px 24px 80px}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:0 0 10px}
+  h1{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);max-width:62ch;font-size:18px;margin:0 0 22px}
+
+  /* Filter strip */
+  .pos-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+  .chip{border:var(--glass-border);background:rgba(255,255,255,0.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;font-family:var(--font-mono);font-size:12px;transition:all .15s ease}
+  .chip:hover{background:rgba(255,255,255,0.72);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--chip-col, var(--teal));border-color:var(--chip-col, var(--teal));color:#fff}
+
+  /* Grid of Parts of Speech cards */
+  .pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .pos-card{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-top:4px solid var(--c, var(--teal));
+    border-radius:18px;padding:22px 22px 20px;box-shadow:var(--glass-shadow);
+    display:flex;flex-direction:column;gap:11px;transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .pos-card:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(31,75,74,0.18), inset 0 1px 0 rgba(255,255,255,0.6)}
+  .pos-card[hidden]{display:none}
+  .pos-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pos-head h2{font-family:var(--font-display);font-size:23px;margin:0;color:var(--ink)}
+  .pos-tag{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;padding:3px 9px;border-radius:999px;background:var(--c, var(--teal));color:#fff;white-space:nowrap}
+  .pos-job{margin:0;color:var(--ink);font-size:15.5px;font-weight:600}
+  .pos-meta{font-size:14px;color:var(--ink-soft);margin:0;line-height:1.52}
+  .pos-meta strong{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);display:block;margin-bottom:2px}
+  .pos-ex{
+    background:rgba(255,255,255,0.52);border:1px solid rgba(255,255,255,0.7);
+    border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.55;margin:0;
+  }
+  .hl{box-shadow:inset 0 -3px 0 0 var(--c, var(--mustard));font-weight:600;padding:0 1px;border-radius:2px}
+  .pos-warn{
+    background:rgba(180,70,61,0.09);border-left:3px solid var(--pen-red);
+    border-radius:8px;padding:8px 11px;font-size:13.5px;color:var(--ink);margin:0;
+  }
+  .pos-warn b{color:var(--pen-red);font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+  .pos-subtypes{display:flex;flex-wrap:wrap;gap:5px}
+  .st-pill{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.55);border:1px solid rgba(35,35,32,0.12);color:var(--ink-soft)}
+  .pos-foot{margin-top:auto;padding-top:4px;display:flex;justify-content:flex-end}
+  .pos-link{font-family:var(--font-mono);font-size:12px;text-decoration:none;color:var(--c, var(--teal-deep));font-weight:500}
+  .pos-link:hover{text-decoration:underline}
+
+  /* Phrase & Clause callout */
+  .combo-box{
+    margin-top:24px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-left:4px solid var(--cat-clause);border-radius:16px;padding:18px 22px;box-shadow:var(--glass-shadow);
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  }
+  @media (max-width:720px){.combo-box{grid-template-columns:1fr}}
+  .combo-box h3{font-family:var(--font-display);font-size:19px;margin:0 0 6px}
+  .combo-box p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+
+  /* Interactive "One Word, Many Jobs" switcher */
+  .panel{
+    margin-top:28px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-radius:20px;padding:26px 28px;box-shadow:var(--glass-shadow);
+  }
+  @media (max-width:640px){.panel{padding:20px 18px}}
+  .panel h2{font-family:var(--font-display);font-size:25px;margin:0 0 6px}
+  .panel > p{color:var(--ink-soft);font-size:15px;margin:0 0 16px;max-width:64ch}
+  .word-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .word-tab{font-family:var(--font-mono);font-size:13px;padding:7px 15px;border-radius:999px;border:var(--glass-border);background:rgba(255,255,255,0.45);color:var(--ink-soft);cursor:pointer;transition:all .14s ease}
+  .word-tab[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .jobs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .job-item{background:rgba(255,255,255,0.58);border:1px solid rgba(255,255,255,0.75);border-left:4px solid var(--c, var(--teal));border-radius:12px;padding:13px 15px}
+  .job-role{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--c, var(--teal));font-weight:600;margin-bottom:4px}
+  .job-sent{font-size:16px;margin:0 0 4px}
+  .job-why{font-size:13px;color:var(--ink-soft);margin:0}
+
+  /* Quick interactive quiz */
+  .quiz-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+  .quiz-sentence{background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.75);border-radius:14px;padding:18px 20px;font-size:20px;line-height:1.55;margin:0 0 14px}
+  .quiz-target{background:rgba(227,167,62,0.42);border-bottom:3px solid var(--mustard-deep);padding:0 4px;border-radius:4px;font-weight:600}
+  .quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .quiz-opt{font-family:var(--font-mono);font-size:13px;padding:10px 14px;border-radius:12px;border:var(--glass-border);background:rgba(255,255,255,0.52);color:var(--ink);cursor:pointer;transition:all .14s ease}
+  .quiz-opt:hover{background:rgba(255,255,255,0.85)}
+  .quiz-opt.correct{background:rgba(63,122,63,0.22);border-color:var(--cat-pronoun);color:#1f4b1f;font-weight:600}
+  .quiz-opt.wrong{background:rgba(180,70,61,0.18);border-color:var(--pen-red);color:#7f1d1d}
+  .quiz-fb{min-height:22px;font-size:14.5px;color:var(--ink-soft);margin:12px 0 0}
+  .btn-primary{font-family:var(--font-mono);font-size:13px;padding:9px 18px;border-radius:999px;border:1px solid rgba(31,75,74,0.75);background:rgba(31,75,74,0.82);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary:hover{background:var(--teal-deep)}
+
+  footer{max-width:1120px;margin:0 auto;padding:28px 24px 56px;color:var(--ink-soft);font-size:13px;border-top:1px solid rgba(255,255,255,0.55)}
+  footer a{margin-right:16px;font-family:var(--font-mono);font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">EN</span><span class="brand-name">Grammar Context Lab</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Lessons</a>
+      <a href="parts-of-speech.html" aria-current="page">Parts of Speech</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Reference &amp; Practice</p>
+  <h1>Parts of Speech</h1>
+  <p class="lede">Every word in English does a specific job inside a sentence. Use the same color code you see across all 29 interactive lessons to spot each role at a glance, compare tricky words, and test yourself live.</p>
+
+  <div class="pos-filters" id="posFilters" role="group" aria-label="Filter parts of speech">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All (9)</button>
+    <button type="button" class="chip" data-filter="noun" style="--chip-col:var(--cat-noun)" aria-pressed="false">Noun</button>
+    <button type="button" class="chip" data-filter="pronoun" style="--chip-col:var(--cat-pronoun)" aria-pressed="false">Pronoun</button>
+    <button type="button" class="chip" data-filter="verb" style="--chip-col:var(--cat-verb)" aria-pressed="false">Verb</button>
+    <button type="button" class="chip" data-filter="adjective" style="--chip-col:var(--cat-adjective)" aria-pressed="false">Adjective</button>
+    <button type="button" class="chip" data-filter="adverb" style="--chip-col:var(--cat-adverb)" aria-pressed="false">Adverb</button>
+    <button type="button" class="chip" data-filter="preposition" style="--chip-col:var(--cat-preposition)" aria-pressed="false">Preposition</button>
+    <button type="button" class="chip" data-filter="conjunction" style="--chip-col:var(--cat-conjunction)" aria-pressed="false">Conjunction</button>
+    <button type="button" class="chip" data-filter="article" style="--chip-col:var(--cat-article)" aria-pressed="false">Article</button>
+    <button type="button" class="chip" data-filter="interjection" style="--chip-col:var(--cat-interjection)" aria-pressed="false">Interjection</button>
+  </div>
+
+  <section class="pos-grid" id="posGrid">
+    <article class="pos-card" data-pos="noun" style="--c:var(--cat-noun)">
+      <div class="pos-head"><h2>Noun</h2><span class="pos-tag">Naming word</span></div>
+      <p class="pos-job">Names a person, place, object, or abstract idea.</p>
+      <p class="pos-ex">There were no <span class="hl">cucumbers</span> in the <span class="hl">market</span> this <span class="hl">morning</span>.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Ask <em>Who?</em> or <em>What?</em> — or check whether you can place <em>the</em>, <em>my</em>, or a count in front of it.</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">common</span><span class="st-pill">proper</span><span class="st-pill">uncountable</span><span class="st-pill">plural</span><span class="st-pill">possessive</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Uncountable nouns like <em>hair</em>, <em>money</em>, and <em>tea</em> stay singular (<em>Her hair <u>has</u> turned gold</em>, never <em>have</em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="tools.html">See nouns in lessons &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="pronoun" style="--c:var(--cat-pronoun)">
+      <div class="pos-head"><h2>Pronoun</h2><span class="pos-tag">Stand-in</span></div>
+      <p class="pos-job">Replaces a noun or noun phrase to avoid clunky repetition.</p>
+      <p class="pos-ex"><span class="hl">I</span> ordered <span class="hl">them</span> specially for <span class="hl">her</span>.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Ask <em>Who or what does this word point back to?</em></p>
+      <div class="pos-subtypes">
+        <span class="st-pill">subject</span><span class="st-pill">object</span><span class="st-pill">possessive</span><span class="st-pill">relative</span><span class="st-pill">demonstrative</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b><em>Its</em> (possessive, no apostrophe) vs <em>it's</em> (<em>it is</em> / <em>it has</em>) — and use object pronouns after prepositions (<em>to <u>me</u></em>, not <em>to I</em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="tools.html">See pronouns in lessons &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="verb" style="--c:var(--cat-verb)">
+      <div class="pos-head"><h2>Verb</h2><span class="pos-tag">Action / State</span></div>
+      <p class="pos-job">Shows an action, event, or state of being — and carries the tense.</p>
+      <p class="pos-ex">I hope you <span class="hl">are behaving</span> well; she <span class="hl">hadn't been</span> there since May.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Can it shift into past tense (<em>walk &rarr; walked</em>) or follow <em>will / can / to</em>?</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">action</span><span class="st-pill">linking</span><span class="st-pill">auxiliary</span><span class="st-pill">modal</span><span class="st-pill">gerund</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>After modals (<em>would, can, will, shall</em>) always use the bare base verb (<em>would <u>leave</u></em>, never <em>would leaves</em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="paragraph-028.html">Narrative verb tenses &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="adjective" style="--c:var(--cat-adjective)">
+      <div class="pos-head"><h2>Adjective</h2><span class="pos-tag">Describes noun</span></div>
+      <p class="pos-job">Describes, limits, or qualifies a noun or pronoun.</p>
+      <p class="pos-ex">One of those <span class="hl">nice</span> cucumber sandwiches looks <span class="hl">smart</span>.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Ask <em>Which one? What kind? How many?</em> Right before a noun or after a linking verb (<em>be, look, feel</em>).</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">opinion</span><span class="st-pill">comparative</span><span class="st-pill">predicate</span><span class="st-pill">quantifier</span><span class="st-pill">participle</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Use <em>-ed</em> for feelings (<em>I am <u>distressed</u></em>) and <em>-ing</em> for the cause (<em><u>distressing</u> news</em>). Avoid double comparatives like <em>more younger</em>.</p>
+      <div class="pos-foot"><a class="pos-link" href="tools.html">See adjectives in lessons &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="adverb" style="--c:var(--cat-adverb)">
+      <div class="pos-head"><h2>Adverb</h2><span class="pos-tag">Modifies verb/adj</span></div>
+      <p class="pos-job">Describes a verb, an adjective, another adverb, or a whole sentence.</p>
+      <p class="pos-ex">The two things <span class="hl">rarely</span> go together, <span class="hl">certainly</span> not <span class="hl">tonight</span>.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Ask <em>How? When? Where? How often? To what degree?</em> (Many end in <em>-ly</em>, but words like <em>well, never, quite, twice</em> don't.)</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">manner</span><span class="st-pill">frequency</span><span class="st-pill">time</span><span class="st-pill">degree</span><span class="st-pill">negation</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Place frequency adverbs (<em>always, rarely, never</em>) <strong>after</strong> <em>be</em> (<em>I am <u>always</u> ready</em>) but <strong>before</strong> main verbs (<em>I <u>rarely</u> go</em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="tools.html">See adverbs in lessons &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="preposition" style="--c:var(--cat-preposition)">
+      <div class="pos-head"><h2>Preposition</h2><span class="pos-tag">Link word</span></div>
+      <p class="pos-job">Connects a noun or pronoun to the rest of the sentence (time, place, cause, direction).</p>
+      <p class="pos-ex">She waited <span class="hl">since</span> morning <span class="hl">in</span> the market <span class="hl">for</span> ready money.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Always followed by a noun, pronoun, or <em>-ing</em> gerund (never a bare verb).</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">place</span><span class="st-pill">time</span><span class="st-pill">direction</span><span class="st-pill">cause</span><span class="st-pill">partitive</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Any verb directly after a preposition takes <em>-ing</em> (<em>the pleasure of <u>dining</u></em>, <em>about there <u>being</u></em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="tools.html">See prepositions in lessons &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="conjunction" style="--c:var(--cat-conjunction)">
+      <div class="pos-head"><h2>Conjunction</h2><span class="pos-tag">Glue word</span></div>
+      <p class="pos-job">Joins words, phrases, or full clauses and shows their logical relationship.</p>
+      <p class="pos-ex">We are late, <span class="hl">but</span> I called on her, <span class="hl">and</span> now I'll have tea.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Remove it: do two ideas collide without a clear link (contrast, reason, time, addition)?</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">coordinating (FANBOYS)</span><span class="st-pill">subordinating</span><span class="st-pill">time clause</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Use a comma before <em>and / but / so</em> when joining two <strong>independent clauses</strong> (both sides have a subject and verb).</p>
+      <div class="pos-foot"><a class="pos-link" href="paragraph-028.html">Time-clause connectors &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="article" style="--c:var(--cat-article)">
+      <div class="pos-head"><h2>Article</h2><span class="pos-tag">Determiner</span></div>
+      <p class="pos-job">Signals whether a noun is one general item (<em>a / an</em>) or a specific one (<em>the</em>).</p>
+      <p class="pos-ex">I'll have <span class="hl">a</span> cup of tea from <span class="hl">the</span> table.</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Only three words exist: <em>a</em> (consonant sound), <em>an</em> (vowel sound), and <em>the</em> (specific / already known).</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">a (indefinite)</span><span class="st-pill">an (vowel sound)</span><span class="st-pill">the (definite)</span><span class="st-pill">zero article</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Choose <em>a</em> vs <em>an</em> by <strong>sound</strong>, not spelling: <em><u>an</u> hour</em> (silent h), <em><u>a</u> university</em> (starts with /j/ sound).</p>
+      <div class="pos-foot"><a class="pos-link" href="paragraph-004.html">Articles in context &rarr;</a></div>
+    </article>
+
+    <article class="pos-card" data-pos="interjection" style="--c:var(--cat-interjection)">
+      <div class="pos-head"><h2>Interjection</h2><span class="pos-tag">Reaction</span></div>
+      <p class="pos-job">Expresses sudden feeling, surprise, hesitation, or polite reaction.</p>
+      <p class="pos-ex"><span class="hl">Oh!</span> I hope I am not that. <span class="hl">Dear me,</span> you are smart!</p>
+      <p class="pos-meta"><strong>Quick spot test</strong>Remove it from the sentence — the grammar of everything else stays completely intact!</p>
+      <div class="pos-subtypes">
+        <span class="st-pill">surprise</span><span class="st-pill">relief</span><span class="st-pill">hesitation</span><span class="st-pill">greeting</span>
+      </div>
+      <p class="pos-warn"><b>Watch out</b>Use an exclamation mark for strong bursts (<em>Oh!</em>) and a comma for gentle pauses (<em>Oh, I see now</em>).</p>
+      <div class="pos-foot"><a class="pos-link" href="paragraph-029.html">Dialogue examples &rarr;</a></div>
+    </article>
+  </section>
+
+  <!-- Phrases vs Clauses helper -->
+  <section class="combo-box" aria-label="Phrases and clauses">
+    <div>
+      <h3 style="color:var(--cat-phrase)">Phrase (no subject + verb pair)</h3>
+      <p>A group of words working together as one unit — like <em>in the market</em>, <em>a cup of tea</em>, or <em>for ready money</em>. It cannot stand alone as a sentence.</p>
+    </div>
+    <div>
+      <h3 style="color:var(--cat-clause)">Clause (has a subject + finite verb)</h3>
+      <p>Contains its own subject and verb — either independent (<em>I ordered them</em>) or dependent (<em>if we are a little late</em>, <em>who seems to be living for pleasure</em>).</p>
+    </div>
+  </section>
+
+  <!-- Interactive One Word, Many Jobs Switcher -->
+  <section class="panel" id="manyJobs">
+    <h2>One Word, Many Jobs</h2>
+    <p>English never locks a word into one permanent box — its <strong>part of speech depends on the sentence around it</strong>. Tap a word below to watch it switch roles:</p>
+    <div class="word-tabs" id="wordTabs" role="group" aria-label="Choose a multi-role word"></div>
+    <div class="jobs-list" id="jobsList"></div>
+  </section>
+
+  <!-- Interactive Mini Practice Quiz -->
+  <section class="panel" id="posQuiz">
+    <h2>Quick Check: Name the Part of Speech</h2>
+    <p>Read the sentence and identify the job of the highlighted word in context.</p>
+    <div class="quiz-meta">
+      <span id="qCount">Question 1 of 8</span>
+      <span id="qScore">Score: 0 / 0</span>
+    </div>
+    <p class="quiz-sentence" id="qSentence"></p>
+    <div class="quiz-opts" id="qOpts"></div>
+    <p class="quiz-fb" id="qFb"></p>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+      <button type="button" class="btn-primary" id="qNextBtn">Next Question &rarr;</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Lessons</a>
+    <a href="parts-of-speech.html">Parts of Speech</a>
+    <a href="practice.html">Practice</a>
+    <a href="sitemap.html">Sitemap</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <p style="margin:10px 0 0;">English Grammar Context Lab &mdash; learn every rule inside real sentences.</p>
+</footer>
+
+<script>
+(function () {
+  // 1. Category filter chips
+  var filterBtns = document.querySelectorAll('#posFilters .chip');
+  var cards = document.querySelectorAll('#posGrid .pos-card');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.dataset.filter;
+      filterBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      cards.forEach(function (c) {
+        c.hidden = !(val === 'all' || c.dataset.pos === val);
+      });
+    });
+  });
+
+  // 2. One Word, Many Jobs switcher
+  var WORD_JOBS = {
+    well: [
+      { pos: 'adverb', col: 'var(--cat-adverb)', before: 'I hope you are behaving very ', target: 'well', after: '.', why: 'Modifies the action verb "behaving" (how).' },
+      { pos: 'adjective', col: 'var(--cat-adjective)', before: "I'm feeling very ", target: 'well', after: ' today.', why: 'Follows linking verb "feeling" to mean healthy.' },
+      { pos: 'noun', col: 'var(--cat-noun)', before: 'They drew water from a deep ', target: 'well', after: '.', why: 'Names a physical object ("a deep well").' },
+      { pos: 'interjection', col: 'var(--cat-interjection)', before: '', target: 'Well', after: ', what shall we do next?', why: 'Spoken pause word opening a remark.' }
+    ],
+    light: [
+      { pos: 'noun', col: 'var(--cat-noun)', before: 'The morning ', target: 'light', after: ' filled the room.', why: 'Names a thing; follows "the" and an adjective.' },
+      { pos: 'verb', col: 'var(--cat-verb)', before: 'Please ', target: 'light', after: ' the lantern before dusk.', why: 'Names the action of igniting.' },
+      { pos: 'adjective', col: 'var(--cat-adjective)', before: 'She packed a ', target: 'light', after: ' umbrella.', why: 'Describes the noun "umbrella" (not heavy).' }
+    ],
+    fast: [
+      { pos: 'adjective', col: 'var(--cat-adjective)', before: 'The ', target: 'fast', after: ' ferry reached the pier.', why: 'Describes the noun "ferry".' },
+      { pos: 'adverb', col: 'var(--cat-adverb)', before: 'He walked ', target: 'fast', after: ' to catch the train.', why: 'Modifies the verb "walked" (never "fastly").' },
+      { pos: 'verb', col: 'var(--cat-verb)', before: 'Some people ', target: 'fast', after: ' until sunset.', why: 'Action verb meaning abstain from food.' },
+      { pos: 'noun', col: 'var(--cat-noun)', before: 'They broke their ', target: 'fast', after: ' with warm soup.', why: 'Names the period without food.' }
+    ],
+    that: [
+      { pos: 'pronoun', col: 'var(--cat-pronoun)', before: 'I hope I am not ', target: 'that', after: '.', why: 'Stands in for an earlier idea ("perfect").' },
+      { pos: 'adjective', col: 'var(--cat-adjective)', before: 'Pass me ', target: 'that', after: ' teacup, please.', why: 'Demonstrative determiner pointing to a noun.' },
+      { pos: 'conjunction', col: 'var(--cat-conjunction)', before: 'She knew ', target: 'that', after: ' we were late.', why: 'Connects the reporting verb to its clause.' }
+    ],
+    run: [
+      { pos: 'verb', col: 'var(--cat-verb)', before: 'Buses ', target: 'run', after: ' every ten minutes.', why: 'Main action verb agreeing with plural "buses".' },
+      { pos: 'noun', col: 'var(--cat-noun)', before: 'We went for a morning ', target: 'run', after: '.', why: 'Names an activity after "a morning".' }
+    ]
+  };
+
+  var wordTabs = document.getElementById('wordTabs');
+  var jobsList = document.getElementById('jobsList');
+  var wordKeys = Object.keys(WORD_JOBS);
+
+  function renderWord(w) {
+    wordTabs.querySelectorAll('.word-tab').forEach(function (t) {
+      t.setAttribute('aria-pressed', t.dataset.word === w ? 'true' : 'false');
+    });
+    jobsList.innerHTML = WORD_JOBS[w].map(function (item) {
+      return '<div class="job-item" style="--c:' + item.col + '">' +
+        '<div class="job-role">' + item.pos + '</div>' +
+        '<p class="job-sent">' + item.before + '<span class="hl" style="--c:' + item.col + '">' + item.target + '</span>' + item.after + '</p>' +
+        '<p class="job-why">' + item.why + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  wordTabs.innerHTML = wordKeys.map(function (k, i) {
+    return '<button type="button" class="word-tab" data-word="' + k + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">"' + k + '"</button>';
+  }).join('');
+  wordTabs.querySelectorAll('.word-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () { renderWord(btn.dataset.word); });
+  });
+  renderWord(wordKeys[0]);
+
+  // 3. Interactive Quick Check Quiz
+  var QUIZ = [
+    { before: 'The two things ', word: 'rarely', after: ' go together.', ans: 'adverb', opts: ['adjective', 'adverb', 'verb', 'preposition'], why: '"rarely" modifies the verb "go" by telling how often.' },
+    { before: 'I hope you are behaving ', word: 'well', after: '.', ans: 'adverb', opts: ['adjective', 'adverb', 'noun', 'pronoun'], why: 'After an action verb ("behaving"), "well" tells how — adverb of manner.' },
+    { before: 'There were no cucumbers ', word: 'in', after: ' the market.', ans: 'preposition', opts: ['conjunction', 'adverb', 'preposition', 'article'], why: '"in" links the noun phrase "the market" to the rest of the sentence.' },
+    { before: 'We are late, ', word: 'but', after: ' I called on Lady Harbury.', ans: 'conjunction', opts: ['preposition', 'conjunction', 'adverb', 'pronoun'], why: '"but" joins two independent clauses and signals contrast.' },
+    { before: 'Lady Harbury, ', word: 'who', after: ' seems happy, smiled warmly.', ans: 'pronoun', opts: ['noun', 'conjunction', 'pronoun', 'adjective'], why: '"who" is a relative pronoun standing in for Lady Harbury.' },
+    { before: 'It would leave no ', word: 'room', after: ' for developments.', ans: 'noun', opts: ['verb', 'adjective', 'adverb', 'noun'], why: 'Here "room" is an uncountable abstract noun meaning "space/opportunity".' },
+    { before: 'She waited ', word: 'an', after: ' hour before the ferry arrived.', ans: 'article', opts: ['article', 'pronoun', 'preposition', 'conjunction'], why: '"an" is the indefinite article chosen before the vowel sound of "hour".' },
+    { before: '', word: 'Oh!', after: ' I hope I am not quite perfect.', ans: 'interjection', opts: ['adverb', 'verb', 'interjection', 'adjective'], why: '"Oh!" expresses sudden reaction and sits outside the clause grammar.' }
+  ];
+
+  var qi = 0, score = 0, answered = 0, locked = false;
+  var qCount = document.getElementById('qCount');
+  var qScore = document.getElementById('qScore');
+  var qSentence = document.getElementById('qSentence');
+  var qOpts = document.getElementById('qOpts');
+  var qFb = document.getElementById('qFb');
+  var qNextBtn = document.getElementById('qNextBtn');
+
+  function showQ() {
+    locked = false;
+    var q = QUIZ[qi];
+    qCount.textContent = 'Question ' + (qi + 1) + ' of ' + QUIZ.length;
+    qScore.textContent = 'Score: ' + score + ' / ' + answered;
+    qSentence.innerHTML = q.before + '<span class="quiz-target">' + q.word + '</span>' + q.after;
+    qFb.textContent = '';
+    qNextBtn.textContent = qi === QUIZ.length - 1 ? 'Restart Quiz ↻' : 'Next Question →';
+    qOpts.innerHTML = q.opts.map(function (o) {
+      return '<button type="button" class="quiz-opt" data-opt="' + o + '">' + o + '</button>';
+    }).join('');
+    qOpts.querySelectorAll('.quiz-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (locked) return;
+        locked = true;
+        answered++;
+        var ok = btn.dataset.opt === q.ans;
+        if (ok) score++;
+        btn.classList.add(ok ? 'correct' : 'wrong');
+        if (!ok) {
+          qOpts.querySelectorAll('.quiz-opt').forEach(function (b) {
+            if (b.dataset.opt === q.ans) b.classList.add('correct');
+          });
+        }
+        qScore.textContent = 'Score: ' + score + ' / ' + answered;
+        qFb.textContent = (ok ? 'Correct! ' : 'Not quite — it is a ' + q.ans + '. ') + q.why;
+      });
+    });
+  }
+
+  qNextBtn.addEventListener('click', function () {
+    if (qi === QUIZ.length - 1) {
+      qi = 0; score = 0; answered = 0;
+    } else {
+      qi++;
+    }
+    showQ();
+  });
+
+  showQ();
+})();
+</script>
+</body>
+</html>
