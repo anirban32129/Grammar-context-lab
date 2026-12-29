@@ -1,23 +1,59 @@
 /* ==========================================================================
-   English Grammar Context Lab — Live Dictionary & Pronunciation Helper
-   Uses Free Dictionary API (https://dictionaryapi.dev/) with Wiktionary REST
-   fallback + Web Speech API audio fallback. No API key required.
-   Automatically enhances the #note side panel on every lesson page!
+   English Grammar Context Lab — Live Dictionary, Translation & Pronunciation
+   English definitions: Free Dictionary API (dictionaryapi.dev) with Wiktionary
+   REST fallback + Web Speech API audio fallback.
+   Bengali (বাংলা) & Hindi (हिन्दी) translations: multi-tier zero-key cascade
+   (bn/hi Wiktionary → en Wiktionary → MyMemory → Wikidata) with stem fallback,
+   sessionStorage caching, and bn-IN / hi-IN audio pronunciation.
+   No API key required. Automatically enhances #note on every lesson page!
    ========================================================================== */
 (function () {
   var CACHE_PREFIX = "egcl.dict.v1.";
+  var TR_CACHE_PREFIX = "egcl.tr.v1.";
   var memCache = {};
+  var trCache = {};
   var activeWord = "";
   var currentAudio = null;
 
+  var LANG_META = {
+    bn: { name: "Bengali", native: "বাংলা", speech: "bn-IN", scriptRe: /[\u0980-\u09FF]/, cls: "egcl-tr-bn" },
+    hi: { name: "Hindi", native: "हिन्दी", speech: "hi-IN", scriptRe: /[\u0900-\u097F]/, cls: "egcl-tr-hi" }
+  };
+
   function cleanWord(raw) {
     var w = (raw || "").trim();
-    // Strip surrounding quotes/punctuation
     w = w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-    // Handle possessive 's (husband's -> husband)
     w = w.replace(/['\u2019]s$/i, "");
-    // Strip speaker-cue colons or uppercase display
     return w.toLowerCase();
+  }
+
+  function stemCandidates(word) {
+    var cands = [word];
+    var add = function (s) {
+      if (s && s.length >= 2 && cands.indexOf(s) === -1) cands.push(s);
+    };
+    if (/ies$/.test(word) && word.length > 4) add(word.slice(0, -3) + "y");
+    if (/ied$/.test(word) && word.length > 4) add(word.slice(0, -3) + "y");
+    if (/es$/.test(word) && word.length > 3) {
+      add(word.slice(0, -2));
+      add(word.slice(0, -1));
+    } else if (/s$/.test(word) && !/ss$/.test(word) && word.length > 3) {
+      add(word.slice(0, -1));
+    }
+    if (/ing$/.test(word) && word.length > 4) {
+      var b = word.slice(0, -3);
+      add(b);
+      add(b + "e");
+      if (b.length > 2 && b[b.length - 1] === b[b.length - 2]) add(b.slice(0, -1));
+    }
+    if (/ed$/.test(word) && word.length > 3) {
+      var d = word.slice(0, -2);
+      add(d);
+      add(d + "e");
+      if (d.length > 2 && d[d.length - 1] === d[d.length - 2]) add(d.slice(0, -1));
+    }
+    if (/ly$/.test(word) && word.length > 4) add(word.slice(0, -2));
+    return cands;
   }
 
   function esc(s) {
@@ -46,6 +82,20 @@
       "border:1px solid rgba(31,75,74,0.35);background:rgba(255,255,255,0.75);color:var(--teal-deep,#163736);",
       "cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:background .14s ease;}",
       ".egcl-listen-btn:hover{background:rgba(31,75,74,0.12);}",
+      ".egcl-dict-tr{display:flex;flex-direction:column;gap:6px;margin:8px 0 9px;padding:8px 9px;border-radius:9px;",
+      "background:rgba(255,255,255,0.62);border:1px solid rgba(31,75,74,0.12);}",
+      ".egcl-tr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;}",
+      ".egcl-tr-left{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1;flex-wrap:wrap;}",
+      ".egcl-tr-badge{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:9.5px;font-weight:600;padding:1px 6px;",
+      "border-radius:999px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0;}",
+      ".egcl-tr-bn .egcl-tr-badge{background:rgba(15,118,110,0.14);color:#0f5c56;border:1px solid rgba(15,118,110,0.28);}",
+      ".egcl-tr-hi .egcl-tr-badge{background:rgba(180,83,9,0.13);color:#92400e;border:1px solid rgba(180,83,9,0.28);}",
+      ".egcl-tr-val{font-size:14px;font-weight:600;color:var(--ink,#232320);line-height:1.4;}",
+      ".egcl-tr-muted{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:11px;color:var(--ink-soft,#4b4940);font-weight:400;}",
+      ".egcl-tr-speak{border:1px solid rgba(35,35,32,0.16);background:rgba(255,255,255,0.8);color:var(--ink,#232320);",
+      "border-radius:999px;padding:1px 6px;font-size:11px;line-height:1.35;cursor:pointer;flex-shrink:0;}",
+      ".egcl-tr-speak:hover{border-color:var(--teal,#1f4b4a);background:rgba(31,75,74,0.09);}",
+      ".egcl-tr-src{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:9px;color:var(--ink-soft,#4b4940);opacity:.72;}",
       ".egcl-dict-loading,.egcl-dict-empty{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:11.5px;color:var(--ink-soft,#4b4940);margin:2px 0 0;}",
       ".egcl-dict-item{margin:6px 0 0;}",
       ".egcl-dict-pos{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:10.5px;font-weight:500;",
@@ -82,7 +132,27 @@
     try { sessionStorage.setItem(CACHE_PREFIX + word, JSON.stringify(val)); } catch (e) {}
   }
 
-  function speakWord(word, audioUrl) {
+  function getTrCached(word, lang) {
+    var k = lang + "." + word;
+    if (Object.prototype.hasOwnProperty.call(trCache, k)) return trCache[k];
+    try {
+      var raw = sessionStorage.getItem(TR_CACHE_PREFIX + k);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        trCache[k] = parsed;
+        return parsed;
+      }
+    } catch (e) {}
+    return undefined;
+  }
+
+  function setTrCached(word, lang, val) {
+    var k = lang + "." + word;
+    trCache[k] = val;
+    try { sessionStorage.setItem(TR_CACHE_PREFIX + k, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function speakWord(word, audioUrl, langTag) {
     if (currentAudio) {
       try { currentAudio.pause(); } catch (e) {}
       currentAudio = null;
@@ -92,25 +162,26 @@
         var a = new Audio(audioUrl);
         currentAudio = a;
         var p = a.play();
-        if (p && p.catch) p.catch(function () { fallbackSpeak(word); });
+        if (p && p.catch) p.catch(function () { fallbackSpeak(word, langTag); });
         return;
       } catch (e) {}
     }
-    fallbackSpeak(word);
+    fallbackSpeak(word, langTag);
   }
 
-  function fallbackSpeak(word) {
+  function fallbackSpeak(word, langTag) {
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(word);
-        u.lang = "en-GB";
-        u.rate = 0.92;
+        u.lang = langTag || "en-GB";
+        u.rate = 0.9;
         window.speechSynthesis.speak(u);
       }
     } catch (e) {}
   }
 
+  /* ---- English Definitions ---- */
   function fetchDictApi(word) {
     var url = "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word);
     return fetch(url).then(function (res) {
@@ -159,11 +230,7 @@
         if (!defs.length) continue;
         var cleanDef = stripHtml(defs[0].definition || "");
         if (!cleanDef) continue;
-        items.push({
-          pos: list[i].partOfSpeech || "",
-          def: cleanDef,
-          ex: ""
-        });
+        items.push({ pos: list[i].partOfSpeech || "", def: cleanDef, ex: "" });
       }
       if (!items.length) throw new Error("wk_no_defs");
       return { word: word, ipa: "", audio: "", items: items, syns: [], source: "Wiktionary" };
@@ -175,29 +242,172 @@
     if (cached !== undefined) return Promise.resolve(cached);
     return fetchDictApi(word)
       .catch(function () { return fetchWiktionary(word); })
-      .then(function (res) {
-        setCached(word, res);
-        return res;
-      })
-      .catch(function () {
-        return null;
-      });
+      .then(function (res) { setCached(word, res); return res; })
+      .catch(function () { return null; });
   }
 
-  function renderBox(box, rawWord, data, loading) {
+  /* ---- Bengali & Hindi Translations (zero-key cascade) ---- */
+  function extractWiktionaryGlosses(wt, scriptRe) {
+    if (!wt) return [];
+    var out = [];
+    var lines = wt.split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var ls = lines[i].trim();
+      if (ls.charAt(0) === "#" && ls.charAt(1) !== ":" && ls.charAt(1) !== "*" && ls.charAt(1) !== "#") {
+        var s = ls.slice(1).replace(/\{\{[^{}]*\}\}/g, " ");
+        s = s.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1");
+        s = s.replace(/<[^>]+>/g, " ");
+        var parts = s.split(/[,;/।]+/);
+        for (var j = 0; j < parts.length; j++) {
+          var p = parts[j].replace(/[A-Za-z0-9\[\]{}<>|"'()]+/g, "").replace(/^[\s.,;:\-—–]+|[\s.,;:\-—–]+$/g, "");
+          if (p && scriptRe.test(p) && p.length <= 28 && out.indexOf(p) === -1) {
+            out.push(p);
+            if (out.length >= 4) return out;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function fetchLangWiktionary(word, lang) {
+    var meta = LANG_META[lang];
+    var url = "https://" + lang + ".wiktionary.org/w/api.php?action=query&titles=" +
+      encodeURIComponent(word) + "&prop=revisions&rvprop=content&redirects=1&format=json&origin=*";
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("lwk_http");
+      return res.json();
+    }).then(function (d) {
+      var pages = d && d.query && d.query.pages;
+      if (!pages) throw new Error("lwk_empty");
+      var p = pages[Object.keys(pages)[0]];
+      var wt = p && p.revisions && p.revisions[0] && p.revisions[0]["*"];
+      var glosses = extractWiktionaryGlosses(wt, meta.scriptRe);
+      if (!glosses.length) throw new Error("lwk_none");
+      return { words: glosses, source: meta.name + " Wiktionary" };
+    });
+  }
+
+  function fetchEnWiktionaryTr(word, lang) {
+    var meta = LANG_META[lang];
+    var url = "https://en.wiktionary.org/w/api.php?action=query&titles=" +
+      encodeURIComponent(word) + "&prop=revisions&rvprop=content&redirects=1&format=json&origin=*";
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("ewk_http");
+      return res.json();
+    }).then(function (d) {
+      var pages = d && d.query && d.query.pages;
+      if (!pages) throw new Error("ewk_empty");
+      var p = pages[Object.keys(pages)[0]];
+      var wt = p && p.revisions && p.revisions[0] && p.revisions[0]["*"];
+      if (!wt) throw new Error("ewk_none");
+      var re = new RegExp("\\{\\{t[t+\\-a-z]*\\s*\\|\\s*" + lang + "\\s*\\|\\s*([^|}\\n]+)", "g");
+      var out = [];
+      var m;
+      while ((m = re.exec(wt)) && out.length < 4) {
+        var v = (m[1] || "").trim();
+        if (v && meta.scriptRe.test(v) && out.indexOf(v) === -1) out.push(v);
+      }
+      if (!out.length) throw new Error("ewk_no_match");
+      return { words: out, source: "Wiktionary" };
+    });
+  }
+
+  function fetchMyMemory(word, lang) {
+    var meta = LANG_META[lang];
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(word) + "&langpair=en|" + lang;
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("mm_http");
+      return res.json();
+    }).then(function (d) {
+      var txt = d && d.responseData && d.responseData.translatedText;
+      if (!txt || /MYMEMORY WARNING/i.test(txt) || !meta.scriptRe.test(txt)) throw new Error("mm_none");
+      return { words: [txt.trim()], source: "MyMemory" };
+    });
+  }
+
+  function fetchWikidataLabel(word, lang) {
+    var meta = LANG_META[lang];
+    var titled = word.charAt(0).toUpperCase() + word.slice(1);
+    var url = "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=" +
+      encodeURIComponent(titled) + "&props=labels&languages=" + lang + "&format=json&origin=*";
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("wd_http");
+      return res.json();
+    }).then(function (d) {
+      var ents = d && d.entities;
+      if (!ents) throw new Error("wd_empty");
+      var ent = ents[Object.keys(ents)[0]];
+      var val = ent && ent.labels && ent.labels[lang] && ent.labels[lang].value;
+      if (!val || !meta.scriptRe.test(val)) throw new Error("wd_none");
+      return { words: [val.trim()], source: "Wikidata" };
+    });
+  }
+
+  function tryStemChain(cands, idx, fn) {
+    if (idx >= cands.length) return Promise.reject(new Error("all_stems_failed"));
+    return fn(cands[idx]).catch(function () { return tryStemChain(cands, idx + 1, fn); });
+  }
+
+  function translate(rawWord, lang) {
+    var w = cleanWord(rawWord);
+    if (!w || !LANG_META[lang]) return Promise.resolve(null);
+    var cached = getTrCached(w, lang);
+    if (cached !== undefined) return Promise.resolve(cached);
+    var cands = stemCandidates(w);
+    return tryStemChain(cands, 0, function (cw) { return fetchLangWiktionary(cw, lang); })
+      .catch(function () { return tryStemChain(cands, 0, function (cw) { return fetchEnWiktionaryTr(cw, lang); }); })
+      .catch(function () { return fetchMyMemory(w, lang); })
+      .catch(function () { return tryStemChain(cands, 0, function (cw) { return fetchWikidataLabel(cw, lang); }); })
+      .then(function (res) { setTrCached(w, lang, res); return res; })
+      .catch(function () { setTrCached(w, lang, null); return null; });
+  }
+
+  function renderTrRow(lang, state) {
+    var meta = LANG_META[lang];
+    var content = "";
+    var speakBtn = "";
+    if (state === "loading") {
+      content = '<span class="egcl-tr-muted">translating&hellip;</span>';
+    } else if (!state || !state.words || !state.words.length) {
+      content = '<span class="egcl-tr-muted">not available</span>';
+    } else {
+      var joined = state.words.join(" · ");
+      content = '<span class="egcl-tr-val">' + esc(joined) + '</span>';
+      speakBtn = '<button type="button" class="egcl-tr-speak" data-tr-speak="' + esc(state.words[0]) + '" data-tr-lang="' + meta.speech + '" aria-label="Listen in ' + meta.name + '">&#128266;</button>';
+    }
+    return '<div class="egcl-tr-row ' + meta.cls + '">' +
+      '<div class="egcl-tr-left"><span class="egcl-tr-badge">' + meta.native + '</span>' + content + '</div>' +
+      speakBtn + '</div>';
+  }
+
+  function bindTrEvents(box) {
+    box.querySelectorAll(".egcl-tr-speak").forEach(function (b) {
+      b.addEventListener("click", function () {
+        speakWord(b.dataset.trSpeak, "", b.dataset.trLang);
+      });
+    });
+  }
+
+  function renderBox(box, rawWord, data, loading, trState) {
     var w = cleanWord(rawWord);
     var headWord = (data && data.word) ? data.word : rawWord;
     var ipaHtml = (data && data.ipa) ? '<span class="egcl-dict-ipa">' + esc(data.ipa) + '</span>' : "";
+    var tr = trState || { bn: "loading", hi: "loading" };
     var html =
       '<div class="egcl-dict-head">' +
         '<span><span class="egcl-dict-lbl">Dictionary</span>' + ipaHtml + '</span>' +
         '<button type="button" class="egcl-listen-btn" aria-label="Listen to ' + esc(headWord) + '">&#128266; Listen</button>' +
+      '</div>' +
+      '<div class="egcl-dict-tr" data-tr-panel>' +
+        renderTrRow("bn", tr.bn) +
+        renderTrRow("hi", tr.hi) +
       '</div>';
 
     if (loading) {
       html += '<p class="egcl-dict-loading">Looking up "' + esc(w) + '"&hellip;</p>';
     } else if (!data) {
-      html += '<p class="egcl-dict-empty">No live entry found (or offline). You can still tap Listen above.</p>';
+      html += '<p class="egcl-dict-empty">No live English entry found (or offline). You can still tap Listen above.</p>';
     } else {
       data.items.forEach(function (it) {
         html += '<div class="egcl-dict-item">' +
@@ -212,24 +422,58 @@
             return '<button type="button" class="egcl-dict-syn" data-syn="' + esc(s) + '">' + esc(s) + '</button>';
           }).join("") + '</div>';
       }
-      html += '<div class="egcl-dict-src">Source: ' + esc(data.source) + '</div>';
+      html += '<div class="egcl-dict-src">Source: ' + esc(data.source) + ' &middot; BN/HI via Wiktionary / MyMemory / Wikidata</div>';
     }
 
     box.innerHTML = html;
     var btn = box.querySelector(".egcl-listen-btn");
     if (btn) {
       btn.addEventListener("click", function () {
-        speakWord(headWord, data && data.audio ? data.audio : "");
+        speakWord(headWord, data && data.audio ? data.audio : "", "en-GB");
       });
     }
+    bindTrEvents(box);
     box.querySelectorAll(".egcl-dict-syn").forEach(function (synBtn) {
       synBtn.addEventListener("click", function () {
-        var sw = synBtn.dataset.syn;
-        activeWord = sw;
-        renderBox(box, sw, null, true);
-        lookup(cleanWord(sw)).then(function (res) {
-          if (activeWord === sw) renderBox(box, sw, res, false);
-        });
+        runLookup(box, synBtn.dataset.syn);
+      });
+    });
+  }
+
+  function updateTrPanel(box, trState) {
+    var panel = box.querySelector("[data-tr-panel]");
+    if (!panel) return;
+    panel.innerHTML = renderTrRow("bn", trState.bn) + renderTrRow("hi", trState.hi);
+    bindTrEvents(panel);
+  }
+
+  function runLookup(box, rawWord) {
+    var w = cleanWord(rawWord);
+    activeWord = rawWord;
+    var enCached = getCached(w);
+    var trState = {
+      bn: getTrCached(w, "bn") !== undefined ? getTrCached(w, "bn") : "loading",
+      hi: getTrCached(w, "hi") !== undefined ? getTrCached(w, "hi") : "loading"
+    };
+
+    if (enCached !== undefined) {
+      renderBox(box, rawWord, enCached, false, trState);
+    } else {
+      renderBox(box, rawWord, null, true, trState);
+      lookup(w).then(function (res) {
+        if (activeWord === rawWord && box.isConnected) {
+          renderBox(box, rawWord, res, false, trState);
+        }
+      });
+    }
+
+    ["bn", "hi"].forEach(function (lang) {
+      if (trState[lang] !== "loading") return;
+      translate(w, lang).then(function (res) {
+        trState[lang] = res;
+        if (activeWord === rawWord && box.isConnected) {
+          updateTrPanel(box, trState);
+        }
       });
     });
   }
@@ -247,19 +491,7 @@
     var box = document.createElement("div");
     box.className = "egcl-dict";
     note.appendChild(box);
-
-    activeWord = rawWord;
-    var cached = getCached(w);
-    if (cached !== undefined) {
-      renderBox(box, rawWord, cached, false);
-      return;
-    }
-    renderBox(box, rawWord, null, true);
-    lookup(w).then(function (res) {
-      if (activeWord === rawWord && box.isConnected) {
-        renderBox(box, rawWord, res, false);
-      }
-    });
+    runLookup(box, rawWord);
   }
 
   function init() {
@@ -271,7 +503,7 @@
     enhanceNotePanel();
   }
 
-  window.EGCL_DICT = { lookup: lookup, speak: speakWord };
+  window.EGCL_DICT = { lookup: lookup, translate: translate, speak: speakWord };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
