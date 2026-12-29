@@ -175,6 +175,88 @@
   }
   .practice-cta:hover{background:var(--teal-deep)}
 
+
+  /* Deep Dive: AT (With vs. Without Context) */
+  .at-dive{
+    scroll-margin-top:82px;
+    border-top:4px solid var(--pen-red);
+    background:rgba(255,255,255,0.68);
+  }
+  .at-toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .at-tab{
+    font-family:var(--font-mono);font-size:11.5px;padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.72);color:var(--ink-soft);
+    cursor:pointer;transition:all .14s ease;
+  }
+  .at-tab:hover{border-color:var(--pen-red);color:var(--ink);background:#fff}
+  .at-tab[aria-pressed="true"]{background:var(--pen-red);border-color:var(--pen-red);color:#fff;font-weight:500}
+  .at-stage-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,0.92fr);gap:18px;align-items:center}
+  .at-anim-box{
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(31,75,74,0.18);
+    background:linear-gradient(180deg,#fdfbf6 0%,#f2ede2 100%);
+    background-image:radial-gradient(rgba(31,75,74,0.09) 1px,transparent 1px);
+    background-size:16px 16px;aspect-ratio:18 / 11;
+  }
+  .at-anim-box svg{width:100%;height:100%;display:block}
+  .at-explain-card{
+    background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);
+    border-left:4px solid var(--pen-red);border-radius:14px;padding:14px 16px;font-size:14.8px;line-height:1.55;
+  }
+  .at-explain-card h3{font-family:var(--font-display);font-size:20px;margin:0 0 6px;color:var(--ink)}
+  .at-explain-card p{margin:0 0 8px}
+  .at-explain-card p:last-child{margin-bottom:0}
+  .at-pill-tag{
+    display:inline-block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;
+    padding:2px 8px;border-radius:999px;background:rgba(180,70,61,0.12);color:var(--pen-red);margin-bottom:6px;font-weight:600;
+  }
+  .at-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+  .at-mini-card{
+    background:rgba(255,255,255,0.7);border:1px solid rgba(31,75,74,0.12);border-radius:13px;padding:12px 14px;
+    font-size:13.8px;line-height:1.48;
+  }
+  .at-mini-card b{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-deep);display:block;margin-bottom:4px}
+  .at-table-wrap{overflow-x:auto;margin-top:16px;border-radius:13px;border:1px solid rgba(31,75,74,0.14);background:rgba(255,255,255,0.72)}
+  .at-table{width:100%;border-collapse:collapse;font-size:13.8px}
+  .at-table th,.at-table td{padding:9px 12px;text-align:left;border-bottom:1px solid rgba(31,75,74,0.10)}
+  .at-table th{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-deep);background:rgba(31,75,74,0.06)}
+  .at-table tr:last-child td{border-bottom:none}
+  .at-deep-link{
+    display:inline-flex;align-items:center;gap:4px;margin-top:6px;margin-left:6px;
+    font-family:var(--font-mono);font-size:11px;padding:2px 9px;border-radius:999px;
+    border:1px solid rgba(31,75,74,0.32);background:rgba(255,255,255,0.85);color:var(--teal-deep);
+    text-decoration:none;
+  }
+  .at-deep-link:hover{background:#fff;border-color:var(--teal)}
+  @keyframes roamHome{
+    0%,100%{transform:translate(132px,112px)}
+    25%{transform:translate(184px,118px)}
+    50%{transform:translate(222px,136px)}
+    75%{transform:translate(106px,138px)}
+  }
+  @keyframes roamTheatre{
+    0%,100%{transform:translate(116px,134px)}
+    32%{transform:translate(178px,116px)}
+    64%{transform:translate(242px,134px)}
+  }
+  @keyframes haloPulse{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:.95;transform:scale(1.03)}}
+  @keyframes orbit3d{
+    0%{transform:translate(248px,116px) scale(1)}
+    25%{transform:translate(180px,142px) scale(1.12)}
+    50%{transform:translate(112px,116px) scale(1)}
+    75%{transform:translate(180px,88px) scale(0.84)}
+    100%{transform:translate(248px,116px) scale(1)}
+  }
+  @keyframes behindPeek{
+    0%,100%{transform:translate(154px,104px)}
+    50%{transform:translate(232px,104px)}
+  }
+  .a-roam-home{animation:roamHome 5.6s ease-in-out infinite}
+  .a-roam-th{animation:roamTheatre 5.2s ease-in-out infinite}
+  .a-halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 2.6s ease-in-out infinite}
+  .a-orbit3d{animation:orbit3d 4.2s linear infinite}
+  .a-peek{animation:behindPeek 3.4s ease-in-out infinite}
+  @media (max-width:780px){.at-stage-grid{grid-template-columns:1fr}}
+
   /* AT / ON / IN Pyramid comparison */
   .section-box{
     margin-top:34px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
@@ -292,6 +374,7 @@
       <a href="tools.html">Lessons</a>
       <a href="parts-of-speech.html">Parts of Speech</a>
       <a href="prepositions.html" aria-current="page">Prepositions</a>
+      <a href="conjunctions.html">Conjunctions</a>
       <a href="about.html">About</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
@@ -359,6 +442,58 @@
   </div>
 
   <div class="empty-state" id="emptyState" hidden>No prepositions matched your search. Clear the search box to see all 45.</div>
+
+  <!-- Deep Dive: Why AT Is Tricky (With vs Without Context) -->
+  <section class="section-box at-dive" id="at-deep-dive" aria-label="Deep dive on the preposition AT">
+    <p class="eyebrow" style="color:var(--pen-red);margin-bottom:4px">Hardest Preposition · Explained Visually</p>
+    <h2>Why &ldquo;at&rdquo; Is Confusing — With vs. Without Context</h2>
+    <p class="section-sub"><strong>in</strong> is easy: inside walls. But when someone says <em>&ldquo;I am at home&rdquo;</em> or <em>&ldquo;I am at the theatre,&rdquo;</em> they could be in the lobby, on the porch, in the garden, OR inside a room. Switch modes below to see why.</p>
+
+    <div class="at-toggle-row" role="group" aria-label="Switch AT context mode">
+      <button type="button" class="at-tab" data-at-mode="home" aria-pressed="true">Without Context: &ldquo;at home&rdquo;</button>
+      <button type="button" class="at-tab" data-at-mode="theatre" aria-pressed="false">Map-Pin / Activity: &ldquo;at the theatre&rdquo;</button>
+      <button type="button" class="at-tab" data-at-mode="inside" aria-pressed="false">Specific Context: &ldquo;IN the theatre, Row C&rdquo;</button>
+      <button type="button" class="at-tab" data-at-mode="point" aria-pressed="false">Exact Point: &ldquo;at the door&rdquo;</button>
+    </div>
+
+    <div class="at-stage-grid">
+      <div class="at-anim-box" id="atAnimBox"></div>
+      <div class="at-explain-card" id="atExplainCard"></div>
+    </div>
+
+    <div class="at-cards">
+      <div class="at-mini-card">
+        <b>1. Without Context (Whole Place = 1 Pin)</b>
+        <em>&ldquo;I&rsquo;m <strong>at</strong> home.&rdquo;</em> &mdash; answers <em>where are you generally?</em> Kitchen, sofa, balcony, or front yard all count as <strong>at home</strong>.
+      </div>
+      <div class="at-mini-card">
+        <b>2. Activity / Purpose</b>
+        <em>&ldquo;She&rsquo;s <strong>at</strong> school / <strong>at</strong> work / <strong>at</strong> the theatre.&rdquo;</em> &mdash; focuses on <strong>what you&rsquo;re doing there</strong> (studying, working, watching a show), not the building walls.
+      </div>
+      <div class="at-mini-card">
+        <b>3. With Context (Zooming IN)</b>
+        Once the exact enclosed space matters, switch to <strong>in</strong>: <em>&ldquo;Wait — I&rsquo;m <strong>in</strong> the kitchen,&rdquo;</em> or <em>&ldquo;I&rsquo;m <strong>in</strong> the theatre, seat 12.&rdquo;</em>
+      </div>
+      <div class="at-mini-card">
+        <b>4. Exact Point / Time / Target</b>
+        <em>&ldquo;<strong>at</strong> the bus stop&rdquo;</em>, <em>&ldquo;<strong>at</strong> 6:30 pm&rdquo;</em>, <em>&ldquo;look <strong>at</strong> me&rdquo;</em> &mdash; treats the target like one sharp dot.
+      </div>
+    </div>
+
+    <div class="at-table-wrap">
+      <table class="at-table">
+        <thead>
+          <tr><th>Use <strong>at</strong> (whole venue / activity / point)</th><th>Use <strong>in</strong> (specifically inside the enclosed space)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>&ldquo;I&rsquo;m <strong>at</strong> home.&rdquo; <em>(anywhere at the property)</em></td><td>&ldquo;I&rsquo;m <strong>in</strong> my bedroom.&rdquo; <em>(inside the room)</em></td></tr>
+          <tr><td>&ldquo;I&rsquo;m <strong>at</strong> the theatre.&rdquo; <em>(lobby, outside steps, or hall)</em></td><td>&ldquo;I&rsquo;m <strong>in</strong> the theatre, Row C.&rdquo; <em>(inside the auditorium)</em></td></tr>
+          <tr><td>&ldquo;She&rsquo;s <strong>at</strong> the airport.&rdquo; <em>(parking, curb, or inside)</em></td><td>&ldquo;She&rsquo;s <strong>in</strong> Terminal 2.&rdquo; <em>(inside the terminal building)</em></td></tr>
+          <tr><td>&ldquo;He&rsquo;s <strong>at</strong> school.&rdquo; <em>(attending school as a student)</em></td><td>&ldquo;He&rsquo;s <strong>in</strong> the school.&rdquo; <em>(physically inside the building)</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <!-- AT / ON / IN Quick Comparison Pyramids -->
   <section class="section-box" aria-label="AT ON IN Pyramid comparison">
@@ -431,24 +566,77 @@
     cause: { label: "Cause, Manner & Agency", color: "#6c4582", desc: "Explain why, how, with what tool, by whom, or in place of what." }
   };
 
-  /* Helper SVG primitives for clean, consistent animated scenes (viewBox 0 0 360 220) */
+  /* 3D-shaded SVG primitives (gradients, drop shadows, isometric cubes, glass box, 3D spheres) */
   function defs(){
     return '<defs>' +
       '<marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b4463d"/></marker>' +
       '<marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4b4a"/></marker>' +
       '<marker id="arrM" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b8822a"/></marker>' +
       '<marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6c4582"/></marker>' +
+      '<radialGradient id="sphRed" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#f29b91"/><stop offset="45%" stop-color="#c94b40"/><stop offset="100%" stop-color="#7c211a"/></radialGradient>' +
+      '<radialGradient id="sphGold" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#fae09e"/><stop offset="48%" stop-color="#d4962c"/><stop offset="100%" stop-color="#7f520d"/></radialGradient>' +
+      '<radialGradient id="sphTeal" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#7db7b4"/><stop offset="48%" stop-color="#225f5d"/><stop offset="100%" stop-color="#0f2c2b"/></radialGradient>' +
+      '<radialGradient id="sphPurple" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#c6a2da"/><stop offset="48%" stop-color="#754791"/><stop offset="100%" stop-color="#3c1e4f"/></radialGradient>' +
+      '<linearGradient id="glassTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f1ef" stop-opacity="0.72"/><stop offset="100%" stop-color="#9cc0bc" stop-opacity="0.35"/></linearGradient>' +
+      '<linearGradient id="glassFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dcebe9" stop-opacity="0.46"/><stop offset="100%" stop-color="#7fa9a5" stop-opacity="0.38"/></linearGradient>' +
+      '<linearGradient id="glassSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5c8e8a" stop-opacity="0.44"/><stop offset="100%" stop-color="#1f4b4a" stop-opacity="0.48"/></linearGradient>' +
+      '<linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef3f2"/><stop offset="100%" stop-color="#c5d7d5"/></linearGradient>' +
+      '<linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9dbbb8"/><stop offset="100%" stop-color="#6b918d"/></linearGradient>' +
+      '<linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a837f"/><stop offset="100%" stop-color="#315855"/></linearGradient>' +
+      '<linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e6ca"/><stop offset="100%" stop-color="#d8be8f"/></linearGradient>' +
+      '<linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#caa76f"/><stop offset="100%" stop-color="#9a7541"/></linearGradient>' +
+      '<linearGradient id="woodSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a6534"/><stop offset="100%" stop-color="#634520"/></linearGradient>' +
+      '<linearGradient id="tunnelBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9fbdb9"/><stop offset="30%" stop-color="#e2ecea"/><stop offset="72%" stop-color="#58807c"/><stop offset="100%" stop-color="#2a4d4a"/></linearGradient>' +
+      '<linearGradient id="tunnelDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#143231"/><stop offset="100%" stop-color="#356663"/></linearGradient>' +
+      '<filter id="drop3d" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#163736" flood-opacity="0.22"/></filter>' +
     '</defs>';
   }
   function box(x,y,w,h,fill,stroke){
-    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+(fill||'#e6dfd0')+'" stroke="'+(stroke||'#1f4b4a')+'" stroke-width="2.4"/>';
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+(fill||'#e6dfd0')+'" stroke="'+(stroke||'#1f4b4a')+'" stroke-width="2.2"/>';
+  }
+  function gradFor(fill){
+    if (fill === '#b8822a') return 'url(#sphGold)';
+    if (fill === '#1f4b4a') return 'url(#sphTeal)';
+    if (fill === '#6c4582') return 'url(#sphPurple)';
+    return 'url(#sphRed)';
   }
   function ball(cx,cy,r,fill,cls){
-    return '<g class="'+(cls||'')+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'#b4463d')+'" stroke="#fff" stroke-width="2.2"/></g>';
+    var g = gradFor(fill);
+    return '<g class="'+(cls||'')+'">' +
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+g+'" filter="url(#drop3d)"/>' +
+      '<ellipse cx="'+(cx-r*0.30)+'" cy="'+(cy-r*0.32)+'" rx="'+(r*0.30)+'" ry="'+(r*0.18)+'" fill="rgba(255,255,255,0.58)" transform="rotate(-24 '+(cx-r*0.30)+' '+(cy-r*0.32)+')"/>' +
+    '</g>';
   }
-  function openBox(x,y,w,h){
-    return '<path d="M'+x+','+(y+20)+' L'+(x+22)+','+y+' L'+(x+w+22)+','+y+' L'+(x+w)+','+(y+20)+' Z" fill="rgba(31,75,74,0.12)" stroke="#1f4b4a" stroke-width="1.8"/>' +
-           '<rect x="'+x+'" y="'+(y+20)+'" width="'+w+'" height="'+h+'" rx="5" fill="rgba(31,75,74,0.09)" stroke="#1f4b4a" stroke-width="2.4"/>';
+  /* True isometric 3D block centered around base (x, y) */
+  function isoBlock(x,y,w,d,h,wood){
+    var dx = d*0.72, dy = d*0.42;
+    var tFill = wood ? 'url(#woodTop)' : 'url(#cubeTop)';
+    var fFill = wood ? 'url(#woodFront)' : 'url(#cubeLeft)';
+    var sFill = wood ? 'url(#woodSide)' : 'url(#cubeRight)';
+    var st = wood ? '#7b592c' : '#1f4b4a';
+    // soft ground shadow
+    var sh = '<polygon points="'+(x-2)+','+(y+h+4)+' '+(x+w+4)+','+(y+h+4)+' '+(x+w+dx+6)+','+(y+h-dy+4)+' '+(x+dx+2)+','+(y+h-dy+4)+'" fill="rgba(22,55,54,0.12)"/>';
+    var top = '<polygon points="'+x+','+y+' '+(x+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y-dy)+' '+(x+w)+','+y+'" fill="'+tFill+'" stroke="'+st+'" stroke-width="1.8" stroke-linejoin="round"/>';
+    var front = '<polygon points="'+x+','+y+' '+(x+w)+','+y+' '+(x+w)+','+(y+h)+' '+x+','+(y+h)+'" fill="'+fFill+'" stroke="'+st+'" stroke-width="1.8" stroke-linejoin="round"/>';
+    var side = '<polygon points="'+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+h-dy)+' '+(x+w)+','+(y+h)+'" fill="'+sFill+'" stroke="'+st+'" stroke-width="1.8" stroke-linejoin="round"/>';
+    return sh + top + front + side;
+  }
+  /* Split 3D glass open-top box for proper back -> ball -> front depth! */
+  function glassBack(x,y,w,d,h){
+    var dx = d*0.66, dy = d*0.44;
+    var sh = '<polygon points="'+(x+4)+','+(y+h+6)+' '+(x+w+6)+','+(y+h+6)+' '+(x+w+dx+8)+','+(y+h-dy+4)+' '+(x+dx+2)+','+(y+h-dy+4)+'" fill="rgba(22,55,54,0.13)"/>';
+    var floor = '<polygon points="'+x+','+(y+h)+' '+(x+dx)+','+(y+h-dy)+' '+(x+w+dx)+','+(y+h-dy)+' '+(x+w)+','+(y+h)+'" fill="rgba(31,75,74,0.20)" stroke="#1f4b4a" stroke-width="1.3"/>';
+    var back = '<polygon points="'+(x+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+h-dy)+' '+(x+dx)+','+(y+h-dy)+'" fill="rgba(31,75,74,0.12)" stroke="#1f4b4a" stroke-width="1.6"/>';
+    var leftIn = '<polygon points="'+x+','+y+' '+(x+dx)+','+(y-dy)+' '+(x+dx)+','+(y+h-dy)+' '+x+','+(y+h)+'" fill="rgba(160,198,195,0.26)" stroke="#1f4b4a" stroke-width="1.6"/>';
+    return sh + floor + back + leftIn;
+  }
+  function glassFront(x,y,w,d,h){
+    var dx = d*0.66, dy = d*0.44;
+    var front = '<polygon points="'+x+','+y+' '+(x+w)+','+y+' '+(x+w)+','+(y+h)+' '+x+','+(y+h)+'" fill="url(#glassFront)" stroke="#1f4b4a" stroke-width="2.1" stroke-linejoin="round"/>';
+    var right = '<polygon points="'+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+h-dy)+' '+(x+w)+','+(y+h)+'" fill="url(#glassSide)" stroke="#1f4b4a" stroke-width="2.1" stroke-linejoin="round"/>';
+    // crisp top rim highlights
+    var rim = '<path d="M'+x+','+y+' L'+(x+dx)+','+(y-dy)+' L'+(x+w+dx)+','+(y-dy)+' L'+(x+w)+','+y+' Z" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>';
+    return front + right + rim;
   }
   function timelineBase(y){
     return '<line x1="36" y1="'+y+'" x2="324" y2="'+y+'" stroke="#4b4940" stroke-width="2.5" marker-end="url(#arrM)"/>' +
@@ -467,53 +655,68 @@
       cmp:"'at' marks an exact point; 'into' shows movement from outside to inside.", cmpId:"into",
       ex:["The keys are **in** my pocket.","She lives **in** Kolkata.","There is milk **in** the glass."],
       svg: function(){ return svg(
-        openBox(125,74,100,82) + ball(175,134,16,'#b4463d','a-bob') +
-        '<rect x="125" y="138" width="100" height="38" rx="4" fill="rgba(31,75,74,0.22)"/>',
-        "Enclosed inside a 3D space"
+        glassBack(126,86,86,44,74) +
+        '<ellipse cx="182" cy="146" rx="18" ry="6" fill="rgba(22,55,54,0.22)"/>' +
+        ball(182,118,16,'#b4463d','a-bob') +
+        glassFront(126,86,86,44,74),
+        "Inside a 3D glass container"
       ); } },
     { id:"on-place", word:"on", cat:"place", mini:"touching top surface",
       rule:"Use when something rests directly on a surface (table, floor, wall, screen) or along a line/street.",
       cmp:"'above' hovers with a gap; 'onto' shows movement ending on a surface.", cmpId:"above",
       ex:["The mug is **on** the desk.","A photo hung **on** the wall.","The café is **on** Park Street."],
       svg: function(){ return svg(
-        box(76,124,208,28,'#dfd7c5','#1f4b4a') +
-        '<ellipse cx="180" cy="124" rx="22" ry="5" fill="rgba(31,75,74,0.25)"/>' +
-        ball(180,104,18,'#b4463d','a-sway') +
-        '<line x1="150" y1="124" x2="210" y2="124" stroke="#e3a73e" stroke-width="3.5"/>',
-        "Contact with a flat surface"
+        isoBlock(82,126,162,48,26,true) +
+        '<ellipse cx="182" cy="115" rx="22" ry="7" fill="rgba(22,55,54,0.26)"/>' +
+        ball(182,95,18,'#b4463d','a-sway'),
+        "Resting directly on a 3D surface"
       ); } },
     { id:"at-place", word:"at", cat:"place", mini:"exact point / address",
-      rule:"Use for a specific point on a map, doorway, bus stop, station, or exact street address.",
-      cmp:"'in' emphasizes being inside the building; 'at' treats it as one spot.", cmpId:"in-place",
-      ex:["Meet me **at** the bus stop.","Someone is **at** the door.","She waits **at** the corner."],
+      rule:"Use when treating the WHOLE place as one point on the map or focusing on your activity/purpose — NOT specifying which room inside! Saying 'I am at home' or 'at the theatre' means you could be inside, in the lobby, or right outside.",
+      cmp:"Switch to 'in' when the speaker zooms IN inside the walls ('in the kitchen', 'in the theatre, Row C'). See the AT Deep Dive below ↓", cmpId:"in-place",
+      ex:["I am **at** home. *(kitchen, sofa, or porch — anywhere there)*","We're **at** the theatre. *(general venue / watching a play)*","Meet me **at** the bus stop. *(exact point on the map)*"],
       svg: function(){ return svg(
-        '<line x1="40" y1="124" x2="320" y2="124" stroke="#c8c2b4" stroke-width="4"/>' +
-        '<line x1="180" y1="40" x2="180" y2="182" stroke="#c8c2b4" stroke-width="4"/>' +
-        '<circle cx="180" cy="124" r="14" fill="none" stroke="#b4463d" stroke-width="2.5" class="a-ring"/>' +
-        '<circle cx="180" cy="124" r="11" fill="#b4463d" stroke="#fff" stroke-width="2.5"/>' +
-        '<text x="198" y="106" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">exact spot</text>',
-        "Pinpointing one exact location"
+        '<ellipse cx="180" cy="128" rx="116" ry="50" fill="rgba(180,70,61,0.10)" stroke="#b4463d" stroke-width="2" stroke-dasharray="6 5" class="a-halo"/>' +
+        '<ellipse cx="180" cy="128" rx="56" ry="18" fill="rgba(22,55,54,0.10)"/>' +
+        // 3D miniature house
+        '<polygon points="138,108 184,84 228,108 228,144 138,144" fill="url(#cubeTop)" stroke="#1f4b4a" stroke-width="2" stroke-linejoin="round"/>' +
+        '<polygon points="138,108 184,84 228,108 184,96" fill="url(#woodFront)" stroke="#7b592c" stroke-width="2" stroke-linejoin="round"/>' +
+        '<polygon points="184,84 228,108 228,144 184,126" fill="url(#cubeRight)" stroke="#1f4b4a" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<polygon points="168,144 168,122 184,122 184,144" fill="#b8822a" opacity="0.85"/>' +
+        // Roaming dot showing ANYWHERE inside halo counts as AT
+        '<g class="a-roam-home">' +
+          '<circle cx="0" cy="0" r="10" fill="url(#sphRed)" stroke="#fff" stroke-width="2"/>' +
+        '</g>' +
+        '<text x="180" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#b4463d">anywhere here = AT HOME</text>',
+        "Whole venue / activity = 1 pin"
       ); } },
     { id:"under", word:"under", cat:"place", mini:"directly beneath / covered",
       rule:"Use when something sits directly beneath (and often covered by) another object.",
       cmp:"'below' is more general for lower height/level on a scale.", cmpId:"below",
       ex:["The cat slept **under** the table.","She stood **under** an umbrella.","Keep shoes **under** the bed."],
       svg: function(){ return svg(
-        '<rect x="92" y="72" width="176" height="22" rx="6" fill="#dfd7c5" stroke="#1f4b4a" stroke-width="2.4"/>' +
-        '<rect x="104" y="94" width="12" height="72" fill="#1f4b4a"/><rect x="244" y="94" width="12" height="72" fill="#1f4b4a"/>' +
-        ball(180,142,16,'#b4463d','a-sway'),
-        "Directly beneath a covering object"
+        // 3D table legs (back)
+        '<rect x="132" y="96" width="11" height="60" rx="2" fill="#5e4321"/>' +
+        '<rect x="242" y="96" width="11" height="60" rx="2" fill="#5e4321"/>' +
+        '<ellipse cx="182" cy="164" rx="22" ry="7" fill="rgba(22,55,54,0.22)"/>' +
+        ball(182,142,16,'#b4463d','a-sway') +
+        // 3D front legs + tabletop
+        '<rect x="100" y="102" width="12" height="66" rx="2" fill="#8a6534"/>' +
+        '<rect x="218" y="102" width="12" height="66" rx="2" fill="#8a6534"/>' +
+        isoBlock(90,82,150,42,16,true),
+        "Beneath a 3D table / cover"
       ); } },
     { id:"above", word:"above", cat:"place", mini:"higher, no contact",
       rule:"Use when something is at a higher level than another object without touching it.",
       cmp:"'over' often implies arching motion or covering directly across.", cmpId:"over",
       ex:["A cloud drifted **above** the hill.","The clock hangs **above** the shelf.","Zero degrees is **above** freezing."],
       svg: function(){ return svg(
-        box(130,132,100,40,'#dfd7c5','#1f4b4a') +
-        '<line x1="180" y1="88" x2="180" y2="128" stroke="#1f4b4a" stroke-dasharray="4 4" stroke-width="2"/>' +
-        ball(180,68,16,'#b8822a','a-float') +
-        '<text x="192" y="112" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">gap</text>',
-        "Higher level with clear space"
+        isoBlock(122,134,88,38,26,false) +
+        '<line x1="180" y1="86" x2="180" y2="122" stroke="#1f4b4a" stroke-dasharray="4 4" stroke-width="2"/>' +
+        '<ellipse cx="180" cy="124" rx="16" ry="5" fill="rgba(22,55,54,0.18)"/>' +
+        ball(180,62,16,'#b8822a','a-float') +
+        '<text x="192" y="108" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">gap</text>',
+        "Floating higher with clear gap"
       ); } },
     { id:"below", word:"below", cat:"place", mini:"lower level / scale",
       rule:"Use when something sits at a lower position or number on a vertical scale (temperatures, floors, headings).",
@@ -531,11 +734,13 @@
       cmp:"Use 'among' when surrounded by three or more items as a group.", cmpId:"among",
       ex:["The key fell **between** two books.","I sit **between** Maya and Raj.","Open **between** 9 and 5."],
       svg: function(){ return svg(
-        box(66,78,64,78,'#c8d8d6','#1f4b4a') + box(230,78,64,78,'#c8d8d6','#1f4b4a') +
-        ball(180,117,17,'#b4463d','a-bob') +
-        '<text x="98" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#1f4b4a">A</text>' +
-        '<text x="262" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#1f4b4a">B</text>',
-        "Separating exactly two items"
+        isoBlock(60,96,52,32,58,false) +
+        '<ellipse cx="180" cy="148" rx="18" ry="6" fill="rgba(22,55,54,0.22)"/>' +
+        ball(180,118,17,'#b4463d','a-bob') +
+        isoBlock(236,96,52,32,58,false) +
+        '<text x="86" y="130" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#fff">A</text>' +
+        '<text x="262" y="130" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#fff">B</text>',
+        "Between two 3D blocks"
       ); } },
     { id:"among", word:"among", cat:"place", mini:"inside a group of 3+",
       rule:"Use when something is surrounded by or part of a group of three or more people or things.",
@@ -555,39 +760,43 @@
       cmp:"Opposite of 'in front of'.", cmpId:"in-front-of",
       ex:["The garden is **behind** the house.","Hide **behind** the sofa.","Wait **behind** the yellow line."],
       svg: function(){ return svg(
-        ball(212,92,20,'#b4463d','a-sway') +
-        box(118,74,98,84,'rgba(218,229,227,0.92)','#1f4b4a') +
-        '<text x="167" y="120" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">FRONT</text>',
-        "Hidden at the rear side"
+        ball(0,0,18,'#b4463d','a-peek') +
+        isoBlock(122,82,82,36,78,false) +
+        '<text x="163" y="125" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#fff">FRONT</text>',
+        "Tucked behind the 3D block"
       ); } },
     { id:"in-front-of", word:"in front of", cat:"place", mini:"directly ahead of",
       rule:"Use when someone or something faces or stands ahead of another object (closer to the viewer).",
       cmp:"Opposite of 'behind'; note 'in front of' is always 3 separate words.", cmpId:"behind",
       ex:["She parked **in front of** the shop.","Sit **in front of** the board.","He smiled **in front of** us."],
       svg: function(){ return svg(
-        box(144,68,96,86,'#c8d8d6','#1f4b4a') +
-        '<text x="192" y="106" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">WALL</text>' +
-        ball(146,132,19,'#b4463d','a-bob'),
-        "Closer side, facing ahead"
+        isoBlock(136,74,84,36,78,false) +
+        '<ellipse cx="152" cy="162" rx="18" ry="6" fill="rgba(22,55,54,0.24)"/>' +
+        ball(152,134,18,'#b4463d','a-bob') +
+        '<text x="178" y="114" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="#fff">WALL</text>',
+        "Closer to viewer, ahead of wall"
       ); } },
     { id:"beside", word:"beside / next to", cat:"place", mini:"at the side of",
       rule:"Use when two objects sit closely side by side.",
       cmp:"Don't mix up 'beside' (next to) with 'besides' (in addition to).", cmpId:"near",
       ex:["Sit **beside** the window.","The lamp is **next to** my bed.","He walked **beside** his dog."],
       svg: function(){ return svg(
-        box(106,82,78,74,'#c8d8d6','#1f4b4a') + ball(216,119,18,'#b4463d','a-sway') +
-        '<text x="192" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">side by side</text>',
-        "Right next to the side"
+        isoBlock(96,88,68,38,68,false) +
+        '<ellipse cx="222" cy="152" rx="18" ry="6" fill="rgba(22,55,54,0.22)"/>' +
+        ball(222,126,18,'#b4463d','a-sway') +
+        '<text x="180" y="58" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">side by side</text>',
+        "Right beside the 3D block"
       ); } },
     { id:"near", word:"near", cat:"place", mini:"close distance away",
       rule:"Use when something is a short distance away (closer than 'far', not necessarily touching).",
       cmp:"'next to' means immediately adjacent with nothing between.", cmpId:"beside",
       ex:["We live **near** the station.","Don't stand **near** the edge.","A café **near** the river."],
       svg: function(){ return svg(
-        box(82,82,66,70,'#c8d8d6','#1f4b4a') +
-        '<line x1="154" y1="117" x2="226" y2="117" stroke="#b8822a" stroke-dasharray="5 5" stroke-width="2.2"/>' +
-        '<text x="190" y="106" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b8822a">short gap</text>' +
-        ball(248,117,17,'#b4463d','a-bob'),
+        isoBlock(72,92,56,34,62,false) +
+        '<line x1="164" y1="126" x2="226" y2="126" stroke="#b8822a" stroke-dasharray="5 5" stroke-width="2.2"/>' +
+        '<text x="195" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b8822a">short gap</text>' +
+        '<ellipse cx="250" cy="152" rx="18" ry="6" fill="rgba(22,55,54,0.22)"/>' +
+        ball(250,126,17,'#b4463d','a-bob'),
         "Close by with a small gap"
       ); } },
     { id:"opposite", word:"opposite", cat:"place", mini:"directly facing across",
@@ -595,20 +804,22 @@
       cmp:"'next to' is side-by-side; 'opposite' faces across a gap.", cmpId:"between",
       ex:["The bank is **opposite** the park.","She sat **opposite** me at dinner.","Two doors **opposite** each other."],
       svg: function(){ return svg(
-        '<rect x="150" y="34" width="60" height="148" fill="rgba(31,75,74,0.08)" stroke="#c8c2b4" stroke-dasharray="6 5"/>' +
-        box(68,84,64,58,'#c8d8d6','#1f4b4a') + box(228,84,64,58,'#f2dfb8','#b8822a') +
-        '<line x1="138" y1="113" x2="222" y2="113" stroke="#b4463d" stroke-width="2.2" marker-end="url(#arrR)"/>',
-        "Facing across a road or table"
+        '<polygon points="150,40 210,40 232,172 128,172" fill="rgba(31,75,74,0.08)" stroke="#b8b0a0" stroke-dasharray="6 5"/>' +
+        isoBlock(60,90,54,30,58,false) +
+        isoBlock(232,90,54,30,58,true) +
+        '<line x1="138" y1="118" x2="222" y2="118" stroke="#b4463d" stroke-width="2.4" marker-end="url(#arrR)"/>',
+        "Facing across a 3D road"
       ); } },
     { id:"outside", word:"outside", cat:"place", mini:"beyond the boundary",
       rule:"Use when something is positioned beyond the outer walls or border of an enclosed space.",
       cmp:"Opposite of 'inside / in'.", cmpId:"in-place",
       ex:["Kids played **outside** the house.","Wait **outside** the office.","Leave boots **outside**."],
       svg: function(){ return svg(
-        openBox(90,74,98,82) +
-        ball(250,130,17,'#b4463d','a-bob') +
-        '<text x="250" y="96" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">exterior</text>',
-        "Beyond the enclosed boundary"
+        glassBack(86,86,80,40,70) + glassFront(86,86,80,40,70) +
+        '<ellipse cx="252" cy="152" rx="18" ry="6" fill="rgba(22,55,54,0.22)"/>' +
+        ball(252,126,17,'#b4463d','a-bob') +
+        '<text x="252" y="88" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">outside box</text>',
+        "Outside the 3D container"
       ); } },
 
     /* ===== MOVEMENT & DIRECTION (12) ===== */
@@ -617,71 +828,79 @@
       cmp:"'in' shows static location; 'into' shows entering movement.", cmpId:"in-place",
       ex:["She jumped **into** the pool.","Walk **into** the room.","Pour tea **into** the cup."],
       svg: function(){ return svg(
-        openBox(146,84,96,76) +
-        '<path d="M114,56 Q160,44 194,108" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
-        ball(192,102,14,'#b4463d','a-into'),
-        "Entering an enclosed space"
+        glassBack(148,88,82,42,72) +
+        '<path d="M112,56 Q162,42 198,112" fill="none" stroke="#b4463d" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(196,108,14,'#b4463d','a-into') +
+        glassFront(148,88,82,42,72),
+        "Entering inside a 3D box"
       ); } },
     { id:"out-of", word:"out of", cat:"move", mini:"moving from in → out",
       rule:"Use when something exits from inside a container, room, or area to the outside.",
       cmp:"Opposite of 'into'.", cmpId:"into",
       ex:["He ran **out of** the building.","Take a pen **out of** the bag.","Get **out of** the car."],
       svg: function(){ return svg(
-        openBox(112,84,96,76) +
-        '<path d="M164,118 Q206,54 252,58" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
-        ball(162,102,14,'#b4463d','a-outof'),
-        "Exiting from inside to outside"
+        glassBack(110,88,82,42,72) +
+        ball(160,108,14,'#b4463d','a-outof') +
+        glassFront(110,88,82,42,72) +
+        '<path d="M164,114 Q212,48 258,56" fill="none" stroke="#b4463d" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arrR)"/>',
+        "Exiting out of a 3D box"
       ); } },
     { id:"onto", word:"onto", cat:"move", mini:"moving onto a surface",
       rule:"Use with motion verbs to show movement ending on top of a surface.",
       cmp:"'on' shows already resting there; 'onto' shows the jump or climb up.", cmpId:"on-place",
       ex:["The cat leaped **onto** the roof.","Step **onto** the stage.","Put it **onto** the tray."],
       svg: function(){ return svg(
-        box(156,118,128,32,'#dfd7c5','#1f4b4a') +
-        '<path d="M84,142 Q128,46 206,102" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
-        ball(180,98,14,'#b4463d','a-onto'),
-        "Landing onto a top surface"
+        isoBlock(154,122,118,40,26,true) +
+        '<path d="M76,144 Q124,42 206,102" fill="none" stroke="#b4463d" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(184,104,14,'#b4463d','a-onto'),
+        "Hopping onto a 3D platform"
       ); } },
     { id:"off", word:"off", cat:"move", mini:"moving away from surface",
       rule:"Use when something leaves, slips, or detaches from a surface.",
       cmp:"Opposite of 'onto'.", cmpId:"onto",
       ex:["The book fell **off** the shelf.","Get **off** the train here.","Take your feet **off** the chair."],
       svg: function(){ return svg(
-        box(76,112,130,28,'#dfd7c5','#1f4b4a') +
-        '<path d="M138,94 Q212,88 262,152" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        isoBlock(72,114,124,38,24,true) +
+        '<path d="M140,94 Q212,86 264,154" fill="none" stroke="#b4463d" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
         ball(168,94,14,'#b4463d','a-off'),
-        "Leaving or slipping from a surface"
+        "Sliding off a 3D surface"
       ); } },
     { id:"through", word:"through", cat:"move", mini:"inside one side → out other",
       rule:"Use for movement passing INSIDE a 3D space (tunnel, forest, pipe, doorway, crowd).",
       cmp:"'across' crosses a flat 2D surface; 'through' passes inside a volume.", cmpId:"across",
       ex:["The train sped **through** the tunnel.","Light shone **through** the window.","We hiked **through** the woods."],
       svg: function(){ return svg(
-        '<rect x="128" y="64" width="104" height="84" rx="18" fill="rgba(31,75,74,0.16)" stroke="#1f4b4a" stroke-width="2.4"/>' +
-        ball(180,106,13,'#b4463d','a-through') +
-        '<rect x="148" y="64" width="64" height="84" fill="rgba(31,75,74,0.28)"/>' +
-        '<line x1="60" y1="106" x2="300" y2="106" stroke="#b4463d" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrR)"/>',
-        "Passing inside a 3D opening"
+        // Far rim + dark inner bore
+        '<ellipse cx="222" cy="108" rx="22" ry="42" fill="#173837"/>' +
+        '<rect x="138" y="66" width="84" height="84" fill="url(#tunnelDark)"/>' +
+        // Moving 3D sphere glides inside the tunnel!
+        ball(180,108,14,'#b4463d','a-through') +
+        // Outer shaded cylindrical shell (semi-transparent cutaway so you see inside!)
+        '<path d="M138,66 L222,66 A22,42 0 0 1 222,150 L138,150 A22,42 0 0 0 138,66 Z" fill="url(#tunnelBody)" opacity="0.62" stroke="#1f4b4a" stroke-width="2"/>' +
+        // Front glowing oval opening
+        '<ellipse cx="138" cy="108" rx="22" ry="42" fill="none" stroke="#1f4b4a" stroke-width="2.6"/>' +
+        '<line x1="56" y1="108" x2="306" y2="108" stroke="#b4463d" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrR)"/>',
+        "Passing inside a 3D tunnel"
       ); } },
     { id:"across", word:"across", cat:"move", mini:"over a flat surface",
       rule:"Use for going from one side to the opposite side of a flat 2D area (road, bridge, field, river).",
       cmp:"'through' moves inside a tunnel/forest; 'across' stays on top.", cmpId:"through",
       ex:["Walk **across** the bridge.","She swam **across** the lake.","He dashed **across** the street."],
       svg: function(){ return svg(
-        '<rect x="92" y="114" width="176" height="44" rx="6" fill="#cfe2e0" stroke="#1f4b4a" stroke-width="2"/>' +
-        '<line x1="56" y1="102" x2="304" y2="102" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
-        ball(180,96,14,'#b4463d','a-right'),
-        "Crossing edge to edge on top"
+        isoBlock(78,124,180,46,20,false) +
+        '<line x1="62" y1="104" x2="298" y2="104" stroke="#b4463d" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(180,104,14,'#b4463d','a-right'),
+        "Crossing over a 3D flat bridge"
       ); } },
     { id:"over", word:"over", cat:"move", mini:"arching above & across",
       rule:"Use when something arches or moves higher directly across an obstacle.",
       cmp:"'above' describes still height; 'over' highlights crossing/covering.", cmpId:"above",
       ex:["The dog jumped **over** the fence.","A plane flew **over** the city.","Throw the ball **over** the wall."],
       svg: function(){ return svg(
-        box(156,102,48,66,'#dfd7c5','#1f4b4a') +
-        '<path d="M68,140 Q180,22 292,140" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
-        ball(180,114,13,'#b4463d','a-over'),
-        "Arcing up and over an obstacle"
+        isoBlock(148,108,42,32,58,true) +
+        '<path d="M64,144 Q176,18 292,144" fill="none" stroke="#b4463d" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(178,118,14,'#b4463d','a-over'),
+        "Arcing over a 3D wall"
       ); } },
     { id:"along", word:"along", cat:"move", mini:"parallel beside a line",
       rule:"Use for movement following the length of a path, road, river, coast, or line.",
@@ -698,10 +917,17 @@
       cmp:"Opposite of going straight 'through' the middle.", cmpId:"through",
       ex:["Earth moves **around** the Sun.","Walk **around** the pond.","Turn **around** the corner."],
       svg: function(){ return svg(
-        '<circle cx="180" cy="104" r="56" fill="none" stroke="#b4463d" stroke-dasharray="6 5" stroke-width="2"/>' +
-        '<circle cx="180" cy="104" r="24" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2.2"/>' +
-        '<g class="a-orbit"><circle cx="236" cy="104" r="11" fill="#b4463d" stroke="#fff" stroke-width="2"/></g>',
-        "Circling outside an object"
+        // Back half of 3D orbit ring
+        '<path d="M112,116 A68,28 0 0 1 248,116" fill="none" stroke="#b4463d" stroke-dasharray="5 4" stroke-width="2"/>' +
+        // Central 3D pillar
+        '<ellipse cx="180" cy="144" rx="26" ry="10" fill="rgba(22,55,54,0.22)"/>' +
+        '<rect x="156" y="76" width="48" height="68" fill="url(#cubeLeft)" stroke="#1f4b4a" stroke-width="1.8"/>' +
+        '<ellipse cx="180" cy="76" rx="24" ry="9" fill="url(#cubeTop)" stroke="#1f4b4a" stroke-width="1.8"/>' +
+        '<ellipse cx="180" cy="144" rx="24" ry="9" fill="url(#cubeRight)" stroke="#1f4b4a" stroke-width="1.6"/>' +
+        // Front half of 3D orbit ring
+        '<path d="M248,116 A68,28 0 0 1 112,116" fill="none" stroke="#b4463d" stroke-width="2.4"/>' +
+        '<g class="a-orbit3d"><circle cx="0" cy="0" r="12" fill="url(#sphRed)" filter="url(#drop3d)"/></g>',
+        "Orbiting around a 3D pillar"
       ); } },
     { id:"toward", word:"toward(s)", cat:"move", mini:"moving closer to target",
       rule:"Use to show direction headed closer to a person, place, or goal (you may not reach it yet).",
@@ -718,28 +944,34 @@
       cmp:"Opposite of 'toward(s)'.", cmpId:"toward",
       ex:["Step **away from** the fire.","Birds flew **away from** the noise.","He drifted **away from** town."],
       svg: function(){ return svg(
-        box(58,74,56,74,'#c8d8d6','#1f4b4a') +
-        '<line x1="278" y1="111" x2="128" y2="111" stroke="#b4463d" stroke-width="2.4" marker-end="url(#arrR)" transform="scale(-1,1) translate(-406,0)"/>' +
-        ball(185,111,13,'#b4463d','a-left'),
-        "Increasing distance from origin"
+        isoBlock(54,84,48,30,66,false) +
+        '<line x1="138" y1="114" x2="288" y2="114" stroke="#b4463d" stroke-width="2.4" marker-end="url(#arrR)"/>' +
+        ball(204,114,13,'#b4463d','a-right'),
+        "Moving away from the 3D block"
       ); } },
     { id:"up", word:"up", cat:"move", mini:"from lower → higher",
       rule:"Use for movement rising from a lower position to a higher one (stairs, hills, trees).",
       cmp:"Opposite of 'down'.", cmpId:"down",
       ex:["He climbed **up** the stairs.","Smoke rose **up** the chimney.","Drive **up** the steep hill."],
       svg: function(){ return svg(
-        '<path d="M58,166 H120 V132 H178 V98 H236 V64 H296" fill="none" stroke="#1f4b4a" stroke-width="3.2"/>' +
-        ball(180,104,12,'#b4463d','a-up'),
-        "Ascending lower to higher"
+        isoBlock(66,144,44,28,22,true) +
+        isoBlock(110,118,44,28,48,true) +
+        isoBlock(154,92,44,28,74,true) +
+        isoBlock(198,66,44,28,100,true) +
+        ball(172,102,13,'#b4463d','a-up'),
+        "Climbing up 3D stairs"
       ); } },
     { id:"down", word:"down", cat:"move", mini:"from higher → lower",
       rule:"Use for movement descending from a higher position to a lower one.",
       cmp:"Opposite of 'up'.", cmpId:"up",
       ex:["She walked **down** the stairs.","Rain rolled **down** the glass.","Ski **down** the slope."],
       svg: function(){ return svg(
-        '<path d="M58,166 H120 V132 H178 V98 H236 V64 H296" fill="none" stroke="#1f4b4a" stroke-width="3.2"/>' +
-        ball(180,104,12,'#b4463d','a-down'),
-        "Descending higher to lower"
+        isoBlock(66,144,44,28,22,true) +
+        isoBlock(110,118,44,28,48,true) +
+        isoBlock(154,92,44,28,74,true) +
+        isoBlock(198,66,44,28,100,true) +
+        ball(172,102,13,'#b4463d','a-down'),
+        "Walking down 3D stairs"
       ); } },
 
     /* ===== TIME (10) ===== */
@@ -982,7 +1214,7 @@
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
   function fmtEx(s){
-    return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/\*(.+?)\*/g, '<em>$1</em>');
   }
 
   function buildLists(){
@@ -1036,6 +1268,16 @@
     listCol.querySelectorAll(".prep-item").forEach(function(b){
       b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false");
     });
+    var oldDeep = document.getElementById("atDeepJump");
+    if (oldDeep) oldDeep.remove();
+    if (item.id === "at-place") {
+      var dl = document.createElement("a");
+      dl.id = "atDeepJump";
+      dl.className = "at-deep-link";
+      dl.href = "#at-deep-dive";
+      dl.textContent = "Why 'at' is tricky (with/without context) ↓";
+      cmpJumpBtn.parentNode.appendChild(dl);
+    }
     if (scrollStage) stageCard.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 
@@ -1136,6 +1378,87 @@
     else qi++;
     renderQuiz();
   });
+
+
+  /* ===== Deep Dive: AT (With vs Without Context) Interactive Switcher ===== */
+  var AT_MODES = {
+    home: {
+      tag: "Without Context",
+      title: "“I am at home.”",
+      body: "<p>You <strong>don’t</strong> need to say which room you are in! The glowing zone treats the <strong>entire house, balcony, and garden</strong> as one place.</p><p>Watch the 3D sphere move between rooms and the yard — <strong>every single spot</strong> still counts as <strong>at home</strong>.</p>",
+      svg: function(){ return '<svg viewBox="0 0 360 220">' + defs() +
+        '<ellipse cx="180" cy="134" rx="126" ry="54" fill="rgba(180,70,61,0.11)" stroke="#b4463d" stroke-width="2" stroke-dasharray="6 5" class="a-halo"/>' +
+        isoBlock(112,102,106,46,44,false) +
+        '<polygon points="104,102 166,62 252,102 218,102 166,78 112,102" fill="url(#woodFront)" stroke="#7b592c" stroke-width="2" stroke-linejoin="round"/>' +
+        '<polygon points="166,62 252,102 222,120 144,82" fill="url(#woodTop)" opacity="0.92" stroke="#7b592c" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<rect x="150" y="122" width="18" height="24" rx="2" fill="#b8822a"/>' +
+        '<rect x="184" y="116" width="18" height="14" rx="2" fill="#e8f3f1" stroke="#1f4b4a" stroke-width="1.3"/>' +
+        '<text x="90" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1f4b4a">yard</text>' +
+        '<text x="234" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1f4b4a">porch</text>' +
+        '<g class="a-roam-home"><circle cx="0" cy="0" r="10" fill="url(#sphRed)" stroke="#fff" stroke-width="2"/></g>' +
+        '<text x="180" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#b4463d">No room needed — anywhere here = AT HOME</text>' +
+      '</svg>'; }
+    },
+    theatre: {
+      tag: "Map Pin / Activity",
+      title: "“I am at the theatre.”",
+      body: "<p>Use <strong>at</strong> to give the <strong>venue as one dot on the map</strong> — or to focus on the <strong>activity</strong> (going to watch a play).</p><p>You might be standing outside on the steps, grabbing popcorn in the lobby, or seated in the hall — all of it is <strong>at the theatre</strong>.</p>",
+      svg: function(){ return '<svg viewBox="0 0 360 220">' + defs() +
+        '<ellipse cx="180" cy="134" rx="126" ry="52" fill="rgba(184,130,42,0.13)" stroke="#b8822a" stroke-width="2" stroke-dasharray="6 5" class="a-halo"/>' +
+        isoBlock(96,86,136,42,60,false) +
+        '<rect x="116" y="72" width="96" height="22" rx="4" fill="#b4463d"/>' +
+        '<text x="164" y="87" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="#fff">THEATRE</text>' +
+        '<rect x="148" y="114" width="32" height="32" rx="3" fill="#e3a73e" opacity="0.88"/>' +
+        '<text x="108" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1f4b4a">steps</text>' +
+        '<text x="162" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1f4b4a">lobby</text>' +
+        '<text x="230" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1f4b4a">hall</text>' +
+        '<g class="a-roam-th"><circle cx="0" cy="0" r="10" fill="url(#sphGold)" stroke="#fff" stroke-width="2"/></g>' +
+        '<text x="180" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#b8822a">Whole venue = 1 map pin / outing</text>' +
+      '</svg>'; }
+    },
+    inside: {
+      tag: "With Specific Context → IN",
+      title: "“I’m IN the theatre, Row C.”",
+      body: "<p>Now the context zooms <strong>inside the physical walls</strong>! You’re telling someone you have already passed the lobby and are <strong>inside the enclosed room</strong>.</p><p>Notice the glass walls surround the 3D sphere completely — that’s when English switches from <strong>at</strong> to <strong>in</strong>.</p>",
+      svg: function(){ return '<svg viewBox="0 0 360 220">' + defs() +
+        glassBack(100,72,130,44,82) +
+        '<rect x="130" y="116" width="90" height="10" rx="3" fill="#b4463d" opacity="0.65"/>' +
+        '<rect x="130" y="132" width="90" height="10" rx="3" fill="#b4463d" opacity="0.85"/>' +
+        '<text x="175" y="102" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#1f4b4a">ROW C · SEAT 12</text>' +
+        ball(174,112,13,'#1f4b4a','a-bob') +
+        glassFront(100,72,130,44,82) +
+        '<text x="180" y="36" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">Zoomed INSIDE the walls = IN</text>' +
+      '</svg>'; }
+    },
+    point: {
+      tag: "Exact Point",
+      title: "“Wait at the door.”",
+      body: "<p>The simplest case of <strong>at</strong>: one sharp point in space (doorway, bus stop, corner, desk edge) — or one sharp point in time (<em>at 6:30 pm</em>).</p><p>There is no “inside” a bus stop or a clock minute, so English points right to it with <strong>at</strong>.</p>",
+      svg: function(){ return '<svg viewBox="0 0 360 220">' + defs() +
+        '<polygon points="40,148 180,92 320,148 180,192" fill="rgba(31,75,74,0.09)" stroke="#b8b0a0" stroke-width="1.6"/>' +
+        '<line x1="76" y1="134" x2="284" y2="156" stroke="#c0b7a6" stroke-width="4"/>' +
+        '<line x1="180" y1="92" x2="180" y2="192" stroke="#c0b7a6" stroke-width="4"/>' +
+        '<circle cx="180" cy="144" r="14" fill="none" stroke="#b4463d" stroke-width="2.5" class="a-ring"/>' +
+        ball(180,136,12,'#b4463d','a-bob') +
+        '<text x="180" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#b4463d">One exact coordinate = AT</text>' +
+      '</svg>'; }
+    }
+  };
+  var atBox = document.getElementById("atAnimBox");
+  var atCard = document.getElementById("atExplainCard");
+  function renderAtMode(m){
+    var d = AT_MODES[m];
+    if (!d || !atBox || !atCard) return;
+    atBox.innerHTML = d.svg();
+    atCard.innerHTML = '<span class="at-pill-tag">' + d.tag + '</span><h3>' + d.title + '</h3>' + d.body;
+    document.querySelectorAll("[data-at-mode]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.atMode === m ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-at-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ renderAtMode(b.dataset.atMode); });
+  });
+  renderAtMode("home");
 
   buildLists();
   selectPrep("in-place", false);

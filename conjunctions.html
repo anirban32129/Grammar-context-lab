@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/conjunctions.html" />
+<title>Conjunctions Guide — Animated Logic Bridges, Stories &amp; Quiz</title>
+<meta name="description" content="Master 31 English conjunctions (FANBOYS coordinating, subordinating, and correlative pairs) with live animated logic diagrams showing when and why each is used, mini-stories, comma rules, contrast tips, and a quiz." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="Conjunctions Guide — Animated Logic Bridges, Stories &amp; Quiz" />
+<meta property="og:description" content="See how coordinating, subordinating, and correlative conjunctions join ideas with live animated diagrams, mini-stories, and comma rules." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Conjunctions Guide — Animated Logic Bridges &amp; Stories" />
+<meta name="twitter:description" content="31 conjunctions explained with animations, mini-stories, comma rules, and a quiz." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.64); --ink:#232320; --ink-soft:#4b4940;
+    --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a; --pen-red:#b4463d;
+    --c-coord:#1f4b4a; --c-sub:#8a4f9e; --c-corr:#b8822a;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.7);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.13), inset 0 1px 0 rgba(255,255,255,0.55);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.58;min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(138,79,158,0.22), transparent 44%),
+      radial-gradient(circle at 88% 12%, rgba(227,167,62,0.32), transparent 44%),
+      radial-gradient(circle at 26% 86%, rgba(31,75,74,0.24), transparent 48%),
+      linear-gradient(135deg, #ece8dc 0%, #e1ece9 48%, #f3e4cd 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.62);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:30}
+  .header-inner{max-width:1160px;margin:0 auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;color:#fff;font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;letter-spacing:.04em}
+  @keyframes brandShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  nav a{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);text-decoration:none;margin-left:14px;white-space:nowrap}
+  nav a:hover, nav a[aria-current="page"]{color:var(--teal-deep);font-weight:500}
+
+  main{max-width:1160px;margin:0 auto;padding:34px 24px 84px}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6c3f80;margin:0 0 10px;font-weight:500}
+  h1{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);max-width:65ch;font-size:18px;margin:0 0 22px}
+
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+  .filters{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:var(--glass-border);background:rgba(255,255,255,0.5);color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;font-family:var(--font-mono);font-size:12px;transition:all .14s ease;white-space:nowrap}
+  .chip:hover{background:rgba(255,255,255,0.85);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--chip-c, var(--teal));border-color:var(--chip-c, var(--teal));color:#fff}
+  .search-input{
+    width:230px;padding:8px 13px;border-radius:999px;border:var(--glass-border);
+    background:rgba(255,255,255,0.68);font-family:var(--font-mono);font-size:12.5px;color:var(--ink);outline:none;
+  }
+  .search-input:focus{border-color:var(--c-sub);background:#fff}
+
+  .studio{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,0.98fr);gap:22px;align-items:start}
+  .list-col{display:flex;flex-direction:column;gap:16px}
+  .cat-panel{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-top:4px solid var(--c, var(--teal));
+    border-radius:18px;padding:16px 18px 18px;box-shadow:var(--glass-shadow);
+  }
+  .cat-panel[hidden]{display:none}
+  .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px}
+  .cat-head h2{font-family:var(--font-display);font-size:21px;margin:0;color:var(--ink)}
+  .cat-count{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--c, var(--teal));font-weight:600}
+  .cat-desc{font-size:13.5px;color:var(--ink-soft);margin:-4px 0 12px}
+
+  .conj-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+  .conj-item{
+    text-align:left;border:1px solid rgba(35,35,32,0.12);background:rgba(255,255,255,0.64);
+    border-radius:12px;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;
+    transition:all .14s ease;color:var(--ink);font-family:var(--font-body);
+  }
+  .conj-item:hover{background:#fff;border-color:var(--c, var(--teal));transform:translateY(-1px)}
+  .conj-item[hidden]{display:none}
+  .conj-item[aria-pressed="true"]{background:var(--c, var(--teal));border-color:var(--c, var(--teal));color:#fff;box-shadow:0 6px 18px rgba(31,75,74,0.2)}
+  .conj-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .conj-word{font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.15}
+  .conj-mini{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);line-height:1.3}
+  .conj-item[aria-pressed="true"] .conj-mini{color:rgba(255,255,255,0.9)}
+
+  /* Right sticky stage */
+  .stage-col{position:sticky;top:78px}
+  .stage-card{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-top:4px solid var(--sc, var(--c-coord));
+    border-radius:20px;padding:20px 22px 22px;box-shadow:0 14px 40px rgba(31,75,74,0.15), inset 0 1px 0 rgba(255,255,255,0.65);
+    display:flex;flex-direction:column;gap:13px;
+  }
+  .stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .stage-badge{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:var(--sc, var(--teal));color:#fff;font-weight:500}
+  .mini-btn{font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.75);color:var(--ink);cursor:pointer}
+  .mini-btn:hover{border-color:var(--sc, var(--teal));background:#fff}
+
+  .stage-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .stage-title{font-family:var(--font-display);font-size:31px;line-height:1.05;margin:0;color:var(--sc, var(--teal-deep))}
+  .stage-short{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+
+  .anim-frame{
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(31,75,74,0.16);
+    background:linear-gradient(180deg,#fdfbf6 0%,#f3eee3 100%);
+    background-image:radial-gradient(rgba(31,75,74,0.09) 1px,transparent 1px);
+    background-size:16px 16px;aspect-ratio:18 / 10;
+  }
+  .anim-frame svg{width:100%;height:100%;display:block}
+  .anim-frame.is-paused *{animation-play-state:paused !important}
+  .anim-cap{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    font-family:var(--font-mono);font-size:10.5px;background:rgba(255,255,255,0.92);
+    border:1px solid rgba(31,75,74,0.15);color:var(--teal-deep);padding:2px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  .info-block{background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.85);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.5}
+  .info-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--sc, var(--teal-deep));font-weight:600;display:block;margin-bottom:3px}
+  .story-box{
+    background:rgba(227,167,62,0.11);border-left:3.5px solid var(--mustard-deep);
+    border-radius:11px;padding:10px 13px;font-size:14.5px;line-height:1.52;font-style:italic;
+  }
+  .story-box b{font-style:normal;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--mustard-deep);display:block;margin-bottom:3px}
+  .comma-box{
+    background:rgba(138,79,158,0.09);border-left:3px solid var(--c-sub);
+    border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.46;
+  }
+  .comma-box b{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--c-sub);display:block;margin-bottom:2px}
+  .cmp-jump{
+    display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+    font-family:var(--font-mono);font-size:11px;padding:2px 9px;border-radius:999px;
+    border:1px solid rgba(180,70,61,0.35);background:rgba(255,255,255,0.85);color:var(--pen-red);cursor:pointer;
+  }
+  .cmp-jump:hover{background:#fff;border-color:var(--pen-red)}
+  .hl{box-shadow:inset 0 -3px 0 0 var(--sc, var(--mustard));font-weight:600;font-style:normal;padding:0 1px;border-radius:2px}
+  .practice-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 16px;border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;
+    font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  }
+  .practice-cta:hover{background:var(--teal-deep)}
+
+  /* FANBOYS grid + Quiz */
+  .section-box{
+    margin-top:34px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-radius:20px;padding:24px;box-shadow:var(--glass-shadow);
+  }
+  .section-box h2{font-family:var(--font-display);font-size:25px;margin:0 0 6px}
+  .section-sub{color:var(--ink-soft);font-size:15px;margin:0 0 16px}
+  .fanboys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+  .fb-card{
+    border:1px solid rgba(31,75,74,0.16);background:rgba(255,255,255,0.72);border-radius:14px;
+    padding:12px 10px;text-align:center;cursor:pointer;transition:all .14s ease;
+  }
+  .fb-card:hover{transform:translateY(-2px);border-color:var(--teal);background:#fff}
+  .fb-letter{font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--teal);line-height:1}
+  .fb-word{font-family:var(--font-mono);font-size:12.5px;font-weight:600;margin:4px 0 2px;color:var(--ink)}
+  .fb-job{font-size:12px;color:var(--ink-soft);line-height:1.3}
+
+  .quiz-q{font-size:18.5px;margin:0 0 12px;font-weight:600}
+  .quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}
+  .q-opt{padding:10px 14px;border-radius:12px;border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.74);font-family:var(--font-mono);font-size:13px;color:var(--ink);cursor:pointer}
+  .q-opt:hover:not(:disabled){border-color:var(--teal);background:#fff}
+  .q-opt.is-right{background:#1f4b4a;border-color:#1f4b4a;color:#fff}
+  .q-opt.is-wrong{background:#b4463d;border-color:#b4463d;color:#fff}
+  .quiz-fb{margin:12px 0 0;font-size:14.5px;color:var(--ink-soft);min-height:22px}
+  .quiz-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .quiz-score{font-family:var(--font-mono);font-size:12px;color:var(--teal-deep)}
+
+  /* Animations */
+  @keyframes pulseNode{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+  @keyframes slideRight{0%,100%{transform:translateX(-6px)}50%{transform:translateX(8px)}}
+  @keyframes travelDot{0%{transform:translateX(-92px)}100%{transform:translateX(92px)}}
+  @keyframes uturnBounce{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+  @keyframes forkToggle{0%,45%{opacity:1}55%,100%{opacity:.28}}
+  @keyframes forkToggle2{0%,45%{opacity:.28}55%,100%{opacity:1}}
+  @keyframes glowLine{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:18}}
+  .a-pulse{transform-box:fill-box;transform-origin:center;animation:pulseNode 2.2s ease-in-out infinite}
+  .a-slide{animation:slideRight 2.2s ease-in-out infinite}
+  .a-travel{animation:travelDot 2.5s linear infinite}
+  .a-twist{animation:uturnBounce 2.0s ease-in-out infinite}
+  .a-fork1{animation:forkToggle 2.8s ease-in-out infinite}
+  .a-fork2{animation:forkToggle2 2.8s ease-in-out infinite}
+  .a-dash{stroke-dasharray:8 5;animation:glowLine 1.8s linear infinite}
+
+  .empty-state{padding:18px;text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+  .empty-state[hidden]{display:none}
+  footer{max-width:1160px;margin:0 auto;padding:24px 24px 50px;border-top:var(--glass-border);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--teal-deep);text-decoration:none;margin-right:14px}
+  @media (prefers-reduced-motion:reduce){.anim-frame *{animation:none !important}}
+  @media (max-width:920px){.studio{grid-template-columns:1fr}.stage-col{position:static;order:-1}}
+  @media (max-width:600px){main{padding:24px 14px 64px}.header-inner{padding:12px 14px}nav a{margin-left:9px;font-size:11.5px}.conj-list{grid-template-columns:1fr 1fr}.stage-title{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">EN</span>
+      <span class="brand-name">Grammar Context Lab</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Lessons</a>
+      <a href="parts-of-speech.html">Parts of Speech</a>
+      <a href="prepositions.html">Prepositions</a>
+      <a href="conjunctions.html" aria-current="page">Conjunctions</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Visual Grammar Guide · Animated Logic &amp; Mini-Stories</p>
+  <h1>Conjunctions — Connecting Ideas</h1>
+  <p class="lede">Conjunctions are the bridges of English. Tap any conjunction below to watch an animated logic diagram showing <strong>when and why</strong> it is used, its comma rule, and a vivid mini-story example.</p>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter conjunction type">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All (31)</button>
+      <button type="button" class="chip" data-filter="coord" style="--chip-c:var(--c-coord)" aria-pressed="false">FANBOYS (7)</button>
+      <button type="button" class="chip" data-filter="sub" style="--chip-c:var(--c-sub)" aria-pressed="false">Subordinating (17)</button>
+      <button type="button" class="chip" data-filter="corr" style="--chip-c:var(--c-corr)" aria-pressed="false">Correlative Pairs (7)</button>
+    </div>
+    <input type="search" id="conjSearch" class="search-input" placeholder="Search conjunctions…" aria-label="Search conjunctions" />
+  </div>
+
+  <div class="studio">
+    <div class="list-col" id="listCol"></div>
+
+    <aside class="stage-col" aria-live="polite">
+      <div class="stage-card" id="stageCard">
+        <div class="stage-top">
+          <span class="stage-badge" id="stageBadge">Coordinating (FANBOYS)</span>
+          <button type="button" class="mini-btn" id="toggleAnimBtn">⏸ Pause</button>
+        </div>
+
+        <div class="stage-title-row">
+          <h2 class="stage-title" id="stageTitle">and</h2>
+          <span class="stage-short" id="stageShort">adds an equal idea</span>
+        </div>
+
+        <div class="anim-frame" id="animFrame"></div>
+
+        <div class="info-block">
+          <span class="info-lbl">When &amp; why to use it</span>
+          <div id="stageRule"></div>
+        </div>
+
+        <div class="story-box">
+          <b>Mini-story in context</b>
+          <div id="stageStory"></div>
+        </div>
+
+        <div class="comma-box">
+          <b>Comma rule &amp; contrast</b>
+          <div id="stageComma"></div>
+          <button type="button" class="cmp-jump" id="cmpJumpBtn" hidden></button>
+        </div>
+
+        <a class="practice-cta" id="practiceLink" href="tools.html">Practice conjunctions in stories &rarr;</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="empty-state" id="emptyState" hidden>No conjunctions matched your search. Clear the search box to see all 31.</div>
+
+  <section class="section-box" aria-label="FANBOYS quick cheat sheet">
+    <h2>Remember FANBOYS (The 7 Coordinating Conjunctions)</h2>
+    <p class="section-sub">Click any letter to jump straight to its live animation and mini-story above.</p>
+    <div class="fanboys-grid" id="fanboysGrid"></div>
+  </section>
+
+  <section class="section-box" aria-label="Conjunction quick quiz">
+    <h2>Quick Check Quiz</h2>
+    <p class="section-sub">Choose the conjunction that expresses the right logic in each sentence.</p>
+    <p class="quiz-q" id="quizQ"></p>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <p class="quiz-fb" id="quizFb"></p>
+    <div class="quiz-foot">
+      <span class="quiz-score" id="quizScore">Score: 0 / 0</span>
+      <button type="button" class="mini-btn" id="quizNextBtn">Next question &rarr;</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Lessons</a>
+    <a href="parts-of-speech.html">Parts of Speech</a>
+    <a href="prepositions.html">Prepositions</a>
+    <a href="sitemap.html">Sitemap</a>
+  </div>
+  <div>English Grammar Context Lab &middot; mathintphys.com</div>
+</footer>
+
+<script>
+(function(){
+  var CATS = {
+    coord: { label:"Coordinating (FANBOYS)", color:"#1f4b4a", desc:"Join TWO equal words, phrases, or full independent sentences." },
+    sub:   { label:"Subordinating", color:"#8a4f9e", desc:"Attach a dependent clause (reason, time, contrast, or condition) to a main clause." },
+    corr:  { label:"Correlative Pairs", color:"#b8822a", desc:"Work in balanced pairs — both halves stay parallel inside the sentence." }
+  };
+
+  /* Crisp animated logic diagrams (viewBox 0 0 360 200) */
+  function defs(){
+    return '<defs>' +
+      '<marker id="aT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4b4a"/></marker>' +
+      '<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8a4f9e"/></marker>' +
+      '<marker id="aR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b4463d"/></marker>' +
+      '<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b8822a"/></marker>' +
+    '</defs>';
+  }
+  function card(x,y,w,h,lbl,sub,fill,stroke,cls){
+    return '<g class="'+(cls||'')+'">' +
+      '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2"/>' +
+      '<text x="'+(x+w/2)+'" y="'+(y+(sub?h*0.42:h*0.54))+'" text-anchor="middle" font-family="Fraunces,serif" font-size="14" font-weight="600" fill="'+stroke+'">'+lbl+'</text>' +
+      (sub ? '<text x="'+(x+w/2)+'" y="'+(y+h*0.72)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#4b4940">'+sub+'</text>' : '') +
+    '</g>';
+  }
+  function badge(cx,cy,txt,bg){
+    var w = Math.max(46, txt.length*7.8 + 18);
+    return '<rect x="'+(cx-w/2)+'" y="'+(cy-14)+'" width="'+w+'" height="28" rx="14" fill="'+bg+'" stroke="#fff" stroke-width="2"/>' +
+           '<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#fff">'+txt+'</text>';
+  }
+  function wrap(inner, cap){
+    return '<svg viewBox="0 0 360 200" role="img" aria-label="'+cap+'">'+defs()+inner+'</svg><span class="anim-cap">'+cap+'</span>';
+  }
+  function diagEqual(op, aL, aS, bL, bS, col, cap){
+    return wrap(
+      card(22,64,116,66,aL,aS,'rgba(255,255,255,0.9)',col,'a-pulse') +
+      card(222,64,116,66,bL,bS,'rgba(255,255,255,0.9)',col,'a-pulse') +
+      '<line x1="138" y1="97" x2="222" y2="97" stroke="'+col+'" stroke-width="2.6" class="a-dash"/>' +
+      badge(180,97,op,col),
+      cap
+    );
+  }
+  function diagCause(aL, aS, bL, bS, op, col, rev, cap){
+    var line = rev
+      ? '<line x1="220" y1="97" x2="144" y2="97" stroke="'+col+'" stroke-width="3" marker-end="url(#aP)" class="a-dash"/>'
+      : '<line x1="140" y1="97" x2="216" y2="97" stroke="'+col+'" stroke-width="3" marker-end="url(#aT)" class="a-dash"/>';
+    return wrap(
+      card(22,64,116,66,aL,aS,'rgba(255,255,255,0.9)',rev?'#1f4b4a':'#8a4f9e','') +
+      card(222,64,116,66,bL,bS,'rgba(255,255,255,0.9)',rev?'#8a4f9e':'#1f4b4a','') +
+      line + badge(180,52,op,col),
+      cap
+    );
+  }
+  function diagTwist(op, aL, aS, bL, bS, col, cap){
+    return wrap(
+      card(22,74,116,62,aL,aS,'rgba(255,255,255,0.9)','#1f4b4a','') +
+      card(222,74,116,62,bL,bS,'rgba(255,255,255,0.9)','#b4463d','') +
+      '<path d="M138,94 Q180,26 218,90" fill="none" stroke="'+col+'" stroke-width="2.8" marker-end="url(#aR)" class="a-dash"/>' +
+      '<circle cx="180" cy="60" r="8" fill="'+col+'" class="a-twist"/>' +
+      badge(180,148,op,col),
+      cap
+    );
+  }
+  function diagChoice(op, aL, bL, col, cap){
+    return wrap(
+      card(22,68,94,58,'Start','choice','#e8f0ef','#1f4b4a','') +
+      '<path d="M116,97 Q162,97 196,56" fill="none" stroke="'+col+'" stroke-width="2.6" marker-end="url(#aT)"/>' +
+      '<path d="M116,97 Q162,97 196,138" fill="none" stroke="'+col+'" stroke-width="2.6" marker-end="url(#aM)"/>' +
+      card(202,26,130,50,aL,'option A','rgba(31,75,74,0.12)','#1f4b4a','a-fork1') +
+      card(202,114,130,50,bL,'option B','rgba(184,130,42,0.16)','#b8822a','a-fork2') +
+      badge(146,97,op,col),
+      cap
+    );
+  }
+  function diagTime(op, cap, pos){
+    var x = pos === 'before' ? 116 : (pos === 'after' ? 244 : 180);
+    return wrap(
+      '<line x1="36" y1="108" x2="324" y2="108" stroke="#4b4940" stroke-width="3" marker-end="url(#aM)"/>' +
+      '<line x1="180" y1="54" x2="180" y2="132" stroke="#8a4f9e" stroke-width="3"/>' +
+      '<text x="180" y="44" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#8a4f9e">EVENT</text>' +
+      (pos === 'span'
+        ? '<rect x="86" y="88" width="188" height="20" rx="8" fill="rgba(138,79,158,0.28)" stroke="#8a4f9e" stroke-width="2" class="a-pulse"/>'
+        : '<circle cx="'+x+'" cy="108" r="12" fill="#b4463d" stroke="#fff" stroke-width="2" class="a-slide"/>') +
+      badge(180,150,op,'#8a4f9e'),
+      cap
+    );
+  }
+  function diagPair(p1, p2, aL, bL, col, cap){
+    return wrap(
+      badge(86,44,p1,col) + badge(266,44,p2,col) +
+      card(26,72,120,66,aL,'part 1','rgba(255,255,255,0.92)',col,'a-pulse') +
+      card(206,72,120,66,bL,'part 2','rgba(255,255,255,0.92)',col,'a-pulse') +
+      '<line x1="146" y1="105" x2="206" y2="105" stroke="'+col+'" stroke-width="2.6" class="a-dash"/>' +
+      '<text x="176" y="156" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4b4940">keep both parts parallel</text>',
+      cap
+    );
+  }
+
+  var DATA = [
+    /* ===== 7 COORDINATING (FANBOYS) ===== */
+    { id:"for", word:"for", cat:"coord", mini:"because (literary)",
+      rule:"Gives a reason for the statement just made — slightly formal or poetic synonym for 'because'.",
+      story:"Maya turned off the porch lamp **for** the night sky was finally clear enough to spot Saturn.",
+      comma:"Put a comma BEFORE 'for' when joining two full sentences. Don't confuse with the preposition 'for' ('a gift for you').", cmpId:"because",
+      svg: function(){ return diagCause("Result","statement","Reason","why?", "FOR", "#1f4b4a", true, "Backward arrow: explains why"); } },
+    { id:"and", word:"and", cat:"coord", mini:"adds equal idea",
+      rule:"Combines two similar, positive, or sequential ideas of equal importance.",
+      story:"Arjun packed his sketchbook **and** walked down to the harbor, **and** the gulls followed him all the way to the pier.",
+      comma:"Comma before 'and' ONLY when it links two complete sentences (Subject + Verb on both sides).", cmpId:"both-and",
+      svg: function(){ return diagEqual("AND","Idea A","equal","Idea B","added", "#1f4b4a", "Adds two equal ideas together"); } },
+    { id:"nor", word:"nor", cat:"coord", mini:"adds negative idea",
+      rule:"Joins a second negative idea to a first negative clause — and triggers inverted word order (auxiliary before subject)!",
+      story:"He didn't answer my call, **nor** did he reply to my message that evening.",
+      comma:"Always use a comma before 'nor' between clauses; remember the flip: 'nor did he…' (NOT 'nor he did').", cmpId:"neither-nor",
+      svg: function(){ return diagEqual("NOR","Not A","negative","Not B","also no", "#b4463d", "Two negatives joined together"); } },
+    { id:"but", word:"but", cat:"coord", mini:"direct contrast",
+      rule:"Shows a direct contrast or exception between two equal ideas.",
+      story:"The train looked old **but** it crossed the valley smoothly, right on time.",
+      comma:"Comma before 'but' when linking two complete sentences. No comma before a short phrase.", cmpId:"yet",
+      svg: function(){ return diagTwist("BUT","Expected","Idea A","Contrast","Idea B", "#b4463d", "Clean contrast between two sides"); } },
+    { id:"or", word:"or", cat:"coord", mini:"choice / alternative",
+      rule:"Offers a choice, option, or alternative consequence.",
+      story:"Take the narrow lane **or** we'll miss the last ferry to the island.",
+      comma:"Comma before 'or' between two full clauses; no comma for simple two-item choices ('tea or coffee').", cmpId:"either-or",
+      svg: function(){ return diagChoice("OR","Path A","Path B","#1f4b4a", "Switch between two alternatives"); } },
+    { id:"yet", word:"yet", cat:"coord", mini:"surprising twist",
+      rule:"Stronger than 'but' — expresses a surprising contradiction despite what came before.",
+      story:"Riya practiced only two days, **yet** she played the entire concerto without a single slip.",
+      comma:"Comma before 'yet' between full clauses. Don't mix up with the time adverb 'yet' ('not done yet').", cmpId:"but",
+      svg: function(){ return diagTwist("YET","Fact A","surprising","Still B!","twist", "#b4463d", "Stronger surprise than 'but'"); } },
+    { id:"so", word:"so", cat:"coord", mini:"cause → result",
+      rule:"Points forward from a cause/situation to its logical result or consequence.",
+      story:"The wind blew out the candles, **so** Grandpa struck a match and began telling ghost stories in the dark.",
+      comma:"Comma before 'so' between two independent sentences. Compare with 'because' (reverses the order!).", cmpId:"because",
+      svg: function(){ return diagCause("Cause","happened","Result","outcome", "SO", "#1f4b4a", false, "Forward domino: cause → effect"); } },
+
+    /* ===== 16 SUBORDINATING ===== */
+    { id:"because", word:"because", cat:"sub", mini:"gives clear reason",
+      rule:"Introduces the direct reason or cause inside a dependent clause (Subject + Verb).",
+      story:"The picnic moved indoors **because** dark clouds rolled in right after noon.",
+      comma:"No comma when 'because' is in the middle. Use a comma when starting the sentence ('Because it rained, we stayed in.').", cmpId:"so",
+      svg: function(){ return diagCause("Effect","main clause","Reason","because…", "BECAUSE", "#8a4f9e", true, "Explains the direct cause"); } },
+    { id:"since", word:"since", cat:"sub", mini:"reason OR start time",
+      rule:"Two jobs: (1) 'starting from that time' (with perfect tenses), or (2) 'seeing that / because' (known reason).",
+      story:"**Since** the ferry leaves at six, we ordered breakfast early — we haven't missed one **since** we moved here.",
+      comma:"Comma after a leading 'since' clause; no comma when it ends the sentence.", cmpId:"because",
+      svg: function(){ return diagTime("SINCE","From start point OR known reason","after"); } },
+    { id:"as", word:"as", cat:"sub", mini:"while / because",
+      rule:"Means either 'at the same time as' (simultaneous) or 'because' (soft, background reason).",
+      story:"**As** the sun dipped below the ridge, lanterns flickered on along the lane.",
+      comma:"Put a comma after a leading 'as' clause.", cmpId:"while",
+      svg: function(){ return diagTime("AS","Happens together OR soft reason","span"); } },
+    { id:"so-that", word:"so that", cat:"sub", mini:"purpose / goal",
+      rule:"Explains the intended purpose or goal behind an action (often paired with can/could/will/would).",
+      story:"She saved a window seat **so that** her brother could watch the mountains pass.",
+      comma:"Usually no comma before 'so that' when it follows the main clause.", cmpId:"so",
+      svg: function(){ return diagCause("Action","step 1","Goal","purpose", "SO THAT", "#8a4f9e", false, "Action aimed at a goal"); } },
+    { id:"although", word:"although", cat:"sub", mini:"contrast (clause)",
+      rule:"Introduces a surprising contrast before a FULL clause (Subject + Verb). Never follow 'although' with 'but' in the same sentence!",
+      story:"**Although** the suitcase felt terribly heavy, Leo dragged it up four flights without complaining.",
+      comma:"Comma after the 'although' clause at the start. Compare with preposition 'in spite of / despite' (+ noun).", cmpId:"even-though",
+      svg: function(){ return diagTwist("ALTHOUGH","Obstacle","still true","Result","happened", "#8a4f9e", "Concession despite obstacle"); } },
+    { id:"though", word:"though", cat:"sub", mini:"casual 'although'",
+      rule:"Same meaning as 'although', slightly warmer and more conversational — can even sit at the end of a sentence!",
+      story:"The hike was muddy. We loved the waterfall at the top, **though**.",
+      comma:"Comma before trailing 'though' or after a leading 'though' clause.", cmpId:"although",
+      svg: function(){ return diagTwist("THOUGH","Expectation","but…","Reality","still!", "#8a4f9e", "Conversational contrast"); } },
+    { id:"even-though", word:"even though", cat:"sub", mini:"stronger 'although'",
+      rule:"Emphasizes a BIGGER, more dramatic contrast than plain 'although'.",
+      story:"**Even though** the power went out across the whole block, everyone kept laughing by candlelight.",
+      comma:"Same comma rule as 'although' — never add 'but' afterward.", cmpId:"even-if",
+      svg: function(){ return diagTwist("EVEN THOUGH","BIG fact","real!","Outcome","shocking", "#8a4f9e", "Real fact + big surprise"); } },
+    { id:"whereas", word:"whereas", cat:"sub", mini:"side-by-side contrast",
+      rule:"Contrasts two facts directly like a split screen (formal/writing favorite).",
+      story:"My brother thrives in noisy cafés, **whereas** I need absolute silence to read.",
+      comma:"Always place a comma BEFORE 'whereas'.", cmpId:"while",
+      svg: function(){ return diagEqual("WHEREAS","Fact A","side 1","Fact B","opposite", "#8a4f9e", "Split-screen comparison"); } },
+    { id:"while", word:"while", cat:"sub", mini:"same time OR contrast",
+      rule:"Shows (1) two actions happening simultaneously, or (2) a gentle contrast between two things.",
+      story:"**While** rain tapped against the glass, Noor sketched the harbor from memory.",
+      comma:"Comma after leading 'while' clause; comma before 'while' when showing contrast.", cmpId:"whereas",
+      svg: function(){ return diagTime("WHILE","Ongoing parallel span","span"); } },
+    { id:"when", word:"when", cat:"sub", mini:"at the time that",
+      rule:"Connects a main action to a specific moment or trigger event on the timeline.",
+      story:"**When** the bell struck noon, every baker stepped outside for a mug of hot tea.",
+      comma:"Comma after leading 'when' clause; no comma when it comes second.", cmpId:"as-soon-as",
+      svg: function(){ return diagTime("WHEN","Triggered at exact event","span"); } },
+    { id:"before", word:"before", cat:"sub", mini:"earlier than clause",
+      rule:"Shows the main action finishes earlier than the event in the 'before' clause.",
+      story:"Check the weather map **before** you pack the tent.",
+      comma:"Comma if 'before' starts the sentence.", cmpId:"after",
+      svg: function(){ return diagTime("BEFORE","Happens prior to marker","before"); } },
+    { id:"after", word:"after", cat:"sub", mini:"later than clause",
+      rule:"Shows the main action happens later than the event in the 'after' clause.",
+      story:"**After** the curtain fell, the whole crowd stood up cheering for five minutes.",
+      comma:"Comma if 'after' starts the sentence.", cmpId:"before",
+      svg: function(){ return diagTime("AFTER","Happens following marker","after"); } },
+    { id:"until", word:"until", cat:"sub", mini:"up to the moment",
+      rule:"Keeps an action or state going nonstop right up to the moment the second clause happens.",
+      story:"Wait under the awning **until** the lightning clears past the ridge.",
+      comma:"Usually no comma when 'until' is in the middle.", cmpId:"when",
+      svg: function(){ return diagTime("UNTIL","Continues nonstop to limit","before"); } },
+    { id:"as-soon-as", word:"as soon as", cat:"sub", mini:"immediately when",
+      rule:"Shows zero delay — the second action triggers the very instant the first finishes.",
+      story:"**As soon as** the light turned green, the bicycles surged ahead down the avenue.",
+      comma:"Use a comma after a leading 'as soon as' clause. Use present tense for future meaning (NOT 'will').", cmpId:"when",
+      svg: function(){ return diagCause("Event A","finishes","Event B","instant!", "AS SOON AS", "#8a4f9e", false, "Zero-delay instant trigger"); } },
+    { id:"if", word:"if", cat:"sub", mini:"open condition",
+      rule:"Introduces a condition that must be true for the result to happen (real or imaginary).",
+      story:"**If** the museum stays open late, we'll tour the astronomy wing after dinner.",
+      comma:"Comma after a leading 'if' clause; no comma when it comes after the main clause.", cmpId:"unless",
+      svg: function(){ return diagChoice("IF","Condition ✓","Otherwise…","#8a4f9e", "Gate opens only when condition holds"); } },
+    { id:"unless", word:"unless", cat:"sub", mini:"if NOT (exception)",
+      rule:"Means 'except if' / 'if NOT' — do NOT add another 'not' right inside the 'unless' clause!",
+      story:"The boat won't leave **unless** the wind drops below twenty knots.",
+      comma:"'Unless you hurry' = 'If you do not hurry'. Watch out for double negatives!", cmpId:"if",
+      svg: function(){ return diagTwist("UNLESS","Result","except if","Condition","IF NOT", "#b4463d", "Exception gate: if NOT"); } },
+    { id:"even-if", word:"even if", cat:"sub", mini:"no matter whether",
+      rule:"Shows the main outcome stays true NO MATTER what hypothetical condition happens (unlike 'even though', which describes a real fact).",
+      story:"We are still going to climb the lookout tower **even if** it starts to drizzle.",
+      comma:"Compare: 'even though it rained' (actually rained) vs 'even if it rains' (hypothetical).", cmpId:"even-though",
+      svg: function(){ return diagTwist("EVEN IF","Condition","maybe!","Same result","still!", "#8a4f9e", "Result holds even hypothetically"); } },
+
+    /* ===== 7 CORRELATIVE PAIRS ===== */
+    { id:"both-and", word:"both … and", cat:"corr", mini:"includes TWO together",
+      rule:"Emphasizes that BOTH equal items apply together — always takes a plural verb when joining subjects!",
+      story:"**Both** the director **and** the actors smiled when the final applause echoed through the hall.",
+      comma:"No comma between 'both' and 'and'. Keep both halves matching (noun + noun, verb + verb).", cmpId:"neither-nor",
+      svg: function(){ return diagPair("BOTH","AND","Item 1","Item 2","#b8822a", "Both items included together"); } },
+    { id:"either-or", word:"either … or", cat:"corr", mini:"one of two choices",
+      rule:"Forces a clear choice between two options (verb agrees with the NEARER subject).",
+      story:"You can take **either** the morning express **or** the slow coastal train — pick whichever fits your mood.",
+      comma:"No comma between 'either' and 'or'. Keep grammatical forms parallel.", cmpId:"neither-nor",
+      svg: function(){ return diagPair("EITHER","OR","Option A","Option B","#b8822a", "Choose one of two"); } },
+    { id:"neither-nor", word:"neither … nor", cat:"corr", mini:"excludes BOTH",
+      rule:"Rejects both options cleanly (never use another negative like 'don't' beside 'neither…nor').",
+      story:"**Neither** the map **nor** the compass gave away where the old footpath vanished.",
+      comma:"Verb agrees with the noun closest to the verb ('Neither the boys nor Aria is here.').", cmpId:"either-or",
+      svg: function(){ return diagPair("NEITHER","NOR","Not A","Not B","#b4463d", "Both options ruled out"); } },
+    { id:"not-only", word:"not only … but also", cat:"corr", mini:"adds big surprise bonus",
+      rule:"Highlights that a first impressive fact is topped by an even bigger second one.",
+      story:"She **not only** repaired the broken telescope **but also** taught the whole club how to align it.",
+      comma:"Keep structure strictly parallel after 'not only' and 'but also'.", cmpId:"both-and",
+      svg: function(){ return diagPair("NOT ONLY","BUT ALSO","Fact 1","Bonus 2!","#b8822a", "Fact 1 + bigger bonus fact 2"); } },
+    { id:"whether-or", word:"whether … or", cat:"corr", mini:"two possibilities",
+      rule:"Introduces two alternatives or an outcome that stays true regardless of which happens.",
+      story:"**Whether** it rains **or** shines tomorrow, the neighborhood fair opens at nine sharp.",
+      comma:"Use 'whether' (not 'if') after prepositions or when followed immediately by 'or not'.", cmpId:"if",
+      svg: function(){ return diagPair("WHETHER","OR","Case A","Case B","#b8822a", "Outcome covers both possibilities"); } },
+    { id:"so-that-corr", word:"so … that", cat:"corr", mini:"degree → result (adj/adv)",
+      rule:"Place an ADJECTIVE or ADVERB between 'so' and 'that' to show dramatic cause and effect.",
+      story:"The alley grew **so** quiet **that** we could hear the lighthouse foghorn miles away.",
+      comma:"No comma before 'that'. Use 'such + noun + that' instead when a noun sits in the middle.", cmpId:"such-that",
+      svg: function(){ return diagPair("SO + adj","THAT…","High degree","Dramatic result","#b8822a", "Extreme degree causes result"); } },
+    { id:"such-that", word:"such … that", cat:"corr", mini:"degree → result (noun)",
+      rule:"Place a NOUN phrase (often 'a/an + adj + noun') between 'such' and 'that'.",
+      story:"It was **such** a sudden storm **that** everyone ran laughing under the station roof.",
+      comma:"Compare: 'so sudden that…' (adjective) vs 'such a sudden storm that…' (noun phrase).", cmpId:"so-that-corr",
+      svg: function(){ return diagPair("SUCH + noun","THAT…","Big noun","Dramatic result","#b8822a", "Strong noun phrase causes result"); } }
+  ];
+
+  // Dynamic counts
+  var counts = { coord:0, sub:0, corr:0 };
+  DATA.forEach(function(d){ counts[d.cat]++; });
+  document.querySelector('[data-filter="all"]').textContent = "All (" + DATA.length + ")";
+  document.querySelector('[data-filter="coord"]').textContent = "FANBOYS (" + counts.coord + ")";
+  document.querySelector('[data-filter="sub"]').textContent = "Subordinating (" + counts.sub + ")";
+  document.querySelector('[data-filter="corr"]').textContent = "Correlative Pairs (" + counts.corr + ")";
+
+  var listCol = document.getElementById("listCol");
+  var stageCard = document.getElementById("stageCard");
+  var stageBadge = document.getElementById("stageBadge");
+  var stageTitle = document.getElementById("stageTitle");
+  var stageShort = document.getElementById("stageShort");
+  var animFrame = document.getElementById("animFrame");
+  var stageRule = document.getElementById("stageRule");
+  var stageStory = document.getElementById("stageStory");
+  var stageComma = document.getElementById("stageComma");
+  var cmpJumpBtn = document.getElementById("cmpJumpBtn");
+  var toggleAnimBtn = document.getElementById("toggleAnimBtn");
+  var searchEl = document.getElementById("conjSearch");
+  var emptyState = document.getElementById("emptyState");
+  var practiceLink = document.getElementById("practiceLink");
+
+  var activeId = "and", activeFilter = "all", paused = false;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function fmt(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'); }
+
+  function buildLists(){
+    var html = "";
+    ["coord","sub","corr"].forEach(function(cat){
+      var meta = CATS[cat];
+      var items = DATA.filter(function(d){ return d.cat === cat; });
+      html += '<section class="cat-panel" data-cat="'+cat+'" style="--c:'+meta.color+'">' +
+        '<div class="cat-head"><h2>'+meta.label+'</h2><span class="cat-count">'+items.length+' items</span></div>' +
+        '<p class="cat-desc">'+meta.desc+'</p><div class="conj-list">' +
+        items.map(function(d){
+          return '<button type="button" class="conj-item" data-id="'+d.id+'" data-cat="'+cat+'" data-search="'+esc((d.word+" "+d.mini+" "+d.rule).toLowerCase())+'" aria-pressed="'+(d.id===activeId)+'">' +
+            '<span class="conj-top"><span class="conj-word">'+esc(d.word)+'</span><span>&rsaquo;</span></span>' +
+            '<span class="conj-mini">'+esc(d.mini)+'</span></button>';
+        }).join("") + '</div></section>';
+    });
+    listCol.innerHTML = html;
+    listCol.querySelectorAll(".conj-item").forEach(function(b){
+      b.addEventListener("click", function(){ selectConj(b.dataset.id, window.innerWidth <= 920); });
+    });
+  }
+
+  function selectConj(id, scrollStage){
+    var item = DATA.find(function(d){ return d.id === id; });
+    if (!item) return;
+    activeId = id;
+    var meta = CATS[item.cat];
+    stageCard.style.setProperty("--sc", meta.color);
+    stageBadge.textContent = meta.label;
+    stageTitle.textContent = item.word;
+    stageShort.textContent = item.mini;
+    animFrame.innerHTML = item.svg();
+    stageRule.textContent = item.rule;
+    stageStory.innerHTML = fmt(item.story);
+    stageComma.textContent = item.comma;
+
+    var target = DATA.find(function(d){ return d.id === item.cmpId; });
+    if (target) {
+      cmpJumpBtn.hidden = false;
+      cmpJumpBtn.textContent = "Compare with '" + target.word + "' →";
+      cmpJumpBtn.onclick = function(){ selectConj(target.id, false); };
+    } else cmpJumpBtn.hidden = true;
+
+    listCol.querySelectorAll(".conj-item").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false");
+    });
+    if (scrollStage) stageCard.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  function buildFanboys(){
+    var items = [
+      ["F","for","Reason (formal)"],
+      ["A","and","Adds equal idea"],
+      ["N","nor","Adds negative"],
+      ["B","but","Direct contrast"],
+      ["O","or","Choice / option"],
+      ["Y","yet","Surprising twist"],
+      ["S","so","Logical result"]
+    ];
+    var grid = document.getElementById("fanboysGrid");
+    grid.innerHTML = items.map(function(x){
+      return '<button type="button" class="fb-card" data-fb="'+x[1]+'">' +
+        '<div class="fb-letter">'+x[0]+'</div><div class="fb-word">'+x[1]+'</div><div class="fb-job">'+x[2]+'</div></button>';
+    }).join("");
+    grid.querySelectorAll("[data-fb]").forEach(function(b){
+      b.addEventListener("click", function(){ selectConj(b.dataset.fb, true); });
+    });
+  }
+
+  function applyFilters(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    var any = false;
+    listCol.querySelectorAll(".cat-panel").forEach(function(panel){
+      var catOk = activeFilter === "all" || panel.dataset.cat === activeFilter;
+      var vis = 0;
+      panel.querySelectorAll(".conj-item").forEach(function(btn){
+        var show = catOk && (!q || btn.dataset.search.indexOf(q) !== -1);
+        btn.hidden = !show; if (show) vis++;
+      });
+      panel.hidden = vis === 0; if (vis > 0) any = true;
+    });
+    emptyState.hidden = any;
+  }
+
+  document.querySelectorAll(".chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      activeFilter = ch.dataset.filter;
+      document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c===ch ? "true":"false"); });
+      applyFilters();
+    });
+  });
+  searchEl.addEventListener("input", applyFilters);
+  toggleAnimBtn.addEventListener("click", function(){
+    paused = !paused;
+    animFrame.classList.toggle("is-paused", paused);
+    toggleAnimBtn.textContent = paused ? "▶ Play" : "⏸ Pause";
+  });
+  practiceLink.addEventListener("click", function(){
+    try { localStorage.setItem("egcl.focus", JSON.stringify(["conjunction"])); localStorage.removeItem("egcl.subtypes"); } catch(e){}
+  });
+
+  var QUIZ = [
+    { q: "The ferry won't sail ____ the storm passes.", opts:["unless","for","and","both"], ans:"unless", why:"'unless' means 'except if / if not' — the storm must pass first." },
+    { q: "She didn't complain, ____ did she ask for help.", opts:["so","nor","yet","but"], ans:"nor", why:"'nor' joins a second negative clause and flips word order ('did she')." },
+    { q: "____ it was freezing outside, the children built a snowman.", opts:["Because","Although","Unless","So"], ans:"Although", why:"'Although' introduces a surprising contrast before a full clause." },
+    { q: "The wind knocked down the branch, ____ traffic slowed to a crawl.", opts:["because","although","so","nor"], ans:"so", why:"'so' points forward from cause → logical result." },
+    { q: "He was ____ tired ____ he fell asleep on the bus.", opts:["such … that","so … that","either … or","both … and"], ans:"so … that", why:"Use 'so + adjective + that' (not 'such') when an adjective sits between them." },
+    { q: "My sister prefers jazz, ____ I love classical piano.", opts:["for","unless","whereas","until"], ans:"whereas", why:"'whereas' creates a clean side-by-side contrast between two facts." }
+  ];
+  var qi = 0, score = 0, answered = 0;
+  var qEl = document.getElementById("quizQ"), qOpts = document.getElementById("quizOpts"), qFb = document.getElementById("quizFb"), qScore = document.getElementById("quizScore"), qNext = document.getElementById("quizNextBtn");
+  function renderQuiz(){
+    var cur = QUIZ[qi];
+    qEl.textContent = (qi+1) + ". " + cur.q; qFb.textContent = "";
+    qOpts.innerHTML = cur.opts.map(function(o){ return '<button type="button" class="q-opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>'; }).join("");
+    qOpts.querySelectorAll(".q-opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        answered++; var ok = b.dataset.opt === cur.ans; if (ok) score++;
+        qOpts.querySelectorAll(".q-opt").forEach(function(x){
+          x.disabled = true;
+          if (x.dataset.opt === cur.ans) x.classList.add("is-right");
+          else if (x === b && !ok) x.classList.add("is-wrong");
+        });
+        qFb.textContent = (ok ? "✓ Correct! " : "✗ Not quite — ") + cur.why;
+        qScore.textContent = "Score: " + score + " / " + answered;
+      });
+    });
+    qNext.textContent = qi === QUIZ.length - 1 ? "Restart quiz ↻" : "Next question →";
+  }
+  qNext.addEventListener("click", function(){
+    if (qi === QUIZ.length - 1) { qi = 0; score = 0; answered = 0; qScore.textContent = "Score: 0 / 0"; }
+    else qi++;
+    renderQuiz();
+  });
+
+  buildLists();
+  buildFanboys();
+  selectConj("and", false);
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
