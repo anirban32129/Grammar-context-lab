@@ -213,7 +213,347 @@
 
 <script>
 
-const LESSON = {"id": "paragraph-002", "title": "The Meeting That Almost Didn't Happen", "level": "intermediate", "topics": ["tense and aspect", "conjunctions", "clauses"], "description": "Explore tense, aspect, and clause structure through a short workplace story.", "paragraphs": [{"id": "p1", "text": "Although she had been waiting for an hour, Priya stayed calm because she knew the delay was not her fault.", "annotations": [{"id": "b1", "start": 0, "end": 8, "display": "Although", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing a contrast between two clauses.", "contextExplanation": "\"Although\" signals that what follows (a long wait) will contrast with what comes in the main clause (staying calm) \u2014 normally waiting would cause frustration, but here it didn't.", "rule": "Subordinating conjunctions like \"although,\" \"because,\" and \"since\" attach a dependent clause to a main clause and signal the logical relationship between them.", "compare": "Compare with \"but,\" a coordinating conjunction, which would join two independent clauses instead: \"She had been waiting for an hour, but she stayed calm.\"", "examples": ["Although it rained, they went for a walk.", "Although he is tired, he keeps working."]}, {"id": "b2", "start": 9, "end": 29, "display": "she had been waiting", "category": "verb phrase", "subtype": "past perfect continuous", "shortDefinition": "A verb phrase describing an action that continued up to a point in the past.", "contextExplanation": "This shows Priya's waiting started before and continued up until another past moment (implied: until the meeting started or someone arrived).", "rule": "Past perfect continuous = had + been + verb-ing, used for a duration of action leading up to a past reference point.", "compare": "Compare with the simple past \"she waited,\" which would just state the fact without emphasizing duration leading up to a later moment.", "examples": ["He had been working for hours when the call came.", "They had been driving all night before they stopped."]}, {"id": "b3", "start": 30, "end": 41, "display": "for an hour", "category": "prepositional phrase", "subtype": "adverbial, duration", "shortDefinition": "A phrase telling us how long the waiting lasted.", "contextExplanation": "\"For an hour\" measures the duration of the waiting described just before it, answering the question \"how long?\"", "rule": "\"For\" + a length of time expresses duration; \"since\" + a point in time expresses a starting point instead.", "compare": "Compare with \"since noon,\" which would name the starting point of the wait rather than its length.", "examples": ["We talked for two hours.", "She has lived here for six years."]}, {"id": "b4", "start": 43, "end": 48, "display": "Priya", "category": "noun", "subtype": "proper noun", "shortDefinition": "A proper noun naming a specific person.", "contextExplanation": "\"Priya\" names the subject of the main clause \u2014 the person who stayed calm.", "rule": "Proper nouns name specific people, places, or things and are always capitalized.", "compare": "Compare with the pronoun \"she,\" used earlier in the sentence to refer to the same person before her name is given.", "examples": ["Tokyo is a large city.", "Marcus finished the report early."]}, {"id": "b5", "start": 49, "end": 60, "display": "stayed calm", "category": "verb phrase", "subtype": "simple past + adjective complement", "shortDefinition": "A linking construction showing Priya's resulting state.", "contextExplanation": "\"Stayed\" here acts like a linking verb connecting Priya to a description of her state \u2014 calm \u2014 rather than describing physical movement.", "rule": "Verbs like \"stay,\" \"remain,\" and \"seem\" can link a subject to an adjective describing its condition.", "compare": "Compare with \"stayed at the office,\" where \"stayed\" would instead describe a physical location, not a state.", "examples": ["He remained silent during the meeting.", "The soup stayed warm for an hour."]}, {"id": "b6", "start": 61, "end": 68, "display": "because", "category": "conjunction", "subtype": "subordinating conjunction", "shortDefinition": "A conjunction introducing a reason.", "contextExplanation": "\"Because\" connects Priya's calmness to its cause: her knowledge that the delay wasn't her fault.", "rule": "\"Because\" introduces a dependent clause that explains the cause of the action or state in the main clause.", "compare": "Compare with \"so,\" which would reverse the logical direction: \"The delay was not her fault, so she stayed calm.\"", "examples": ["He left early because he felt sick.", "We stayed inside because it was raining."]}, {"id": "b7", "start": 69, "end": 105, "display": "she knew the delay was not her fault", "category": "clause", "subtype": "subordinate (noun) clause containing a subordinate clause", "shortDefinition": "A clause reporting what Priya knew.", "contextExplanation": "This whole clause functions as the reason within the \"because\" clause; inside it, \"the delay was not her fault\" is itself a clause acting as the object of \"knew.\"", "rule": "A clause introduced by a reporting verb like \"know,\" \"think,\" or \"believe\" often contains its own embedded clause functioning as its object.", "compare": "Compare with a simpler version, \"she knew the truth,\" where the object is a noun phrase instead of an embedded clause.", "examples": ["I think it will rain today.", "She believes he is telling the truth."]}]}], "length": "short", "genre": "everyday"};
+const LESSON = {
+  "id": "paragraph-002",
+  "title": "The Meeting That Almost Didn't Happen",
+  "level": "intermediate",
+  "topics": [
+    "tense and aspect",
+    "conjunctions",
+    "clauses"
+  ],
+  "description": "Explore tense, aspect, and clause structure through a short workplace story.",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Although she had been waiting for an hour, Priya stayed calm because she knew the delay was not her fault.",
+      "annotations": [
+        {
+          "id": "a1",
+          "start": 0,
+          "end": 8,
+          "display": "Although",
+          "category": "conjunction",
+          "subtype": "subordinating conjunction",
+          "shortDefinition": "A conjunction introducing a contrast between two clauses.",
+          "contextExplanation": "\"Although\" signals that what follows (a long wait) will contrast with what comes in the main clause (staying calm) — normally waiting would cause frustration, but here it didn't.",
+          "rule": "Subordinating conjunctions like \"although,\" \"because,\" and \"since\" attach a dependent clause to a main clause and signal the logical relationship between them.",
+          "compare": "Compare with \"but,\" a coordinating conjunction, which would join two independent clauses instead: \"She had been waiting for an hour, but she stayed calm.\"",
+          "examples": [
+            "Although it rained, they went for a walk.",
+            "Although he is tired, he keeps working."
+          ]
+        },
+        {
+          "display": "she",
+          "category": "pronoun",
+          "subtype": "personal pronoun, subject",
+          "shortDefinition": "Third-person singular female subject pronoun.",
+          "contextExplanation": "Acts as the subject of 'had been waiting', referring forward to Priya (cataphoric reference).",
+          "rule": "Use subject pronouns (she, he, they) before a verb.",
+          "compare": "Compare with 'her' (object/possessive).",
+          "examples": [
+            "She arrived early.",
+            "After she called, we left."
+          ],
+          "start": 9,
+          "end": 12,
+          "id": "a2"
+        },
+        {
+          "display": "had",
+          "category": "verb",
+          "subtype": "auxiliary verb (past perfect)",
+          "shortDefinition": "Past-tense auxiliary forming the past perfect continuous.",
+          "contextExplanation": "Pairs with 'been waiting' to mark an action already ongoing before 'stayed calm'.",
+          "rule": "Past perfect continuous uses 'had + been + verb-ing'.",
+          "compare": "Compare with 'has been waiting' (present perfect continuous).",
+          "examples": [
+            "She had been reading for hours.",
+            "They had left before noon."
+          ],
+          "start": 13,
+          "end": 16,
+          "id": "a3"
+        },
+        {
+          "display": "been",
+          "category": "verb",
+          "subtype": "auxiliary verb (past participle of be)",
+          "shortDefinition": "Past participle of 'be', used in continuous perfect tenses.",
+          "contextExplanation": "Links 'had' and 'waiting' to build the past perfect continuous 'had been waiting'.",
+          "rule": "Always place 'been' directly after 'have/has/had' in perfect continuous forms.",
+          "compare": "Compare with 'being' (used in continuous passives).",
+          "examples": [
+            "He had been working all day.",
+            "We have been waiting since six."
+          ],
+          "start": 17,
+          "end": 21,
+          "id": "a4"
+        },
+        {
+          "display": "waiting",
+          "category": "verb",
+          "subtype": "main verb, present participle (-ing)",
+          "shortDefinition": "Present participle showing continuous, ongoing action.",
+          "contextExplanation": "Completes 'had been waiting', stressing the length of Priya's wait before staying calm.",
+          "rule": "Use '-ing' after 'been' to emphasize ongoing duration.",
+          "compare": "Compare with simple past perfect 'had waited'.",
+          "examples": [
+            "She kept waiting outside.",
+            "They were waiting for the bus."
+          ],
+          "start": 22,
+          "end": 29,
+          "id": "a5"
+        },
+        {
+          "display": "for",
+          "category": "preposition",
+          "subtype": "preposition of duration",
+          "shortDefinition": "Preposition introducing how long an action lasted.",
+          "contextExplanation": "Introduces the duration phrase 'for an hour' modifying 'had been waiting'.",
+          "rule": "Use 'for' with a length of time; use 'since' with a starting point.",
+          "compare": "Compare with 'since five o'clock'.",
+          "examples": [
+            "I studied for two hours.",
+            "He lived there for years."
+          ],
+          "start": 30,
+          "end": 33,
+          "id": "a6"
+        },
+        {
+          "display": "an",
+          "category": "article",
+          "subtype": "indefinite article",
+          "shortDefinition": "Indefinite article used before vowel sounds.",
+          "contextExplanation": "Used before 'hour' because the 'h' is silent and the word starts with an /aʊ/ vowel sound.",
+          "rule": "Choose 'a' vs 'an' by sound, not spelling.",
+          "compare": "Compare with 'a hotel' (voiced /h/) vs 'an hour' (silent h).",
+          "examples": [
+            "Give me an hour.",
+            "She ate an apple."
+          ],
+          "start": 34,
+          "end": 36,
+          "id": "a7"
+        },
+        {
+          "display": "hour",
+          "category": "noun",
+          "subtype": "common noun, singular countable",
+          "shortDefinition": "Countable time noun equal to sixty minutes.",
+          "contextExplanation": "Object of 'for', giving the exact length of Priya's wait.",
+          "rule": "Singular countable nouns need a determiner like 'an' or 'the'.",
+          "compare": "Compare with plural 'for hours'.",
+          "examples": [
+            "The trip took an hour.",
+            "Wait half an hour."
+          ],
+          "start": 37,
+          "end": 41,
+          "id": "a8"
+        },
+        {
+          "id": "a9",
+          "start": 43,
+          "end": 48,
+          "display": "Priya",
+          "category": "noun",
+          "subtype": "proper noun",
+          "shortDefinition": "A proper noun naming a specific person.",
+          "contextExplanation": "\"Priya\" names the subject of the main clause — the person who stayed calm.",
+          "rule": "Proper nouns name specific people, places, or things and are always capitalized.",
+          "compare": "Compare with the pronoun \"she,\" used earlier in the sentence to refer to the same person before her name is given.",
+          "examples": [
+            "Tokyo is a large city.",
+            "Marcus finished the report early."
+          ]
+        },
+        {
+          "display": "stayed",
+          "category": "verb",
+          "subtype": "linking verb, simple past",
+          "shortDefinition": "Simple past linking verb meaning 'remained in a state'.",
+          "contextExplanation": "Connects the subject 'Priya' to the adjective complement 'calm' in the main clause.",
+          "rule": "Linking verbs (stay, remain, seem, look) take adjectives, not adverbs.",
+          "compare": "Compare with action verb 'stayed home'.",
+          "examples": [
+            "He stayed quiet during the film.",
+            "Please stay calm."
+          ],
+          "start": 49,
+          "end": 55,
+          "id": "a10"
+        },
+        {
+          "display": "calm",
+          "category": "adjective",
+          "subtype": "predicate adjective (complement)",
+          "shortDefinition": "Adjective describing a relaxed, unagitated state.",
+          "contextExplanation": "Follows linking verb 'stayed' to describe Priya's mood despite waiting an hour.",
+          "rule": "Use an adjective (calm), not an adverb (calmly), after a linking verb.",
+          "compare": "Compare with 'waited calmly' (adverb modifying action verb 'waited').",
+          "examples": [
+            "The sea was calm.",
+            "Try to remain calm."
+          ],
+          "start": 56,
+          "end": 60,
+          "id": "a11"
+        },
+        {
+          "id": "a12",
+          "start": 61,
+          "end": 68,
+          "display": "because",
+          "category": "conjunction",
+          "subtype": "subordinating conjunction",
+          "shortDefinition": "A conjunction introducing a reason.",
+          "contextExplanation": "\"Because\" connects Priya's calmness to its cause: her knowledge that the delay wasn't her fault.",
+          "rule": "\"Because\" introduces a dependent clause that explains the cause of the action or state in the main clause.",
+          "compare": "Compare with \"so,\" which would reverse the logical direction: \"The delay was not her fault, so she stayed calm.\"",
+          "examples": [
+            "He left early because he felt sick.",
+            "We stayed inside because it was raining."
+          ]
+        },
+        {
+          "display": "she",
+          "category": "pronoun",
+          "subtype": "personal pronoun, subject",
+          "shortDefinition": "Third-person singular female subject pronoun.",
+          "contextExplanation": "Subject of the subordinate clause 'she knew...', referring back to Priya.",
+          "rule": "Pronouns refer clearly to an earlier noun (antecedent).",
+          "compare": "Compare with 'Priya' repeated awkwardly.",
+          "examples": [
+            "She knew the answer.",
+            "Maya smiled because she won."
+          ],
+          "start": 69,
+          "end": 72,
+          "id": "a13"
+        },
+        {
+          "display": "knew",
+          "category": "verb",
+          "subtype": "main verb, irregular simple past",
+          "shortDefinition": "Irregular past tense of 'know' (know–knew–known).",
+          "contextExplanation": "Introduces the reported thought clause '(that) the delay was not her fault'.",
+          "rule": "Backshift mental verbs like 'know' to simple past in past-time narratives.",
+          "compare": "Compare with present 'knows'.",
+          "examples": [
+            "I knew it immediately.",
+            "She knew the way home."
+          ],
+          "start": 73,
+          "end": 77,
+          "id": "a14"
+        },
+        {
+          "display": "the",
+          "category": "article",
+          "subtype": "definite article",
+          "shortDefinition": "Definite article marking a specific, known noun.",
+          "contextExplanation": "Points to the specific delay already introduced by 'waiting for an hour'.",
+          "rule": "Use 'the' when the listener can identify the noun from context.",
+          "compare": "Compare with 'a delay' (first mention).",
+          "examples": [
+            "The delay lasted twenty minutes.",
+            "Sorry about the wait."
+          ],
+          "start": 78,
+          "end": 81,
+          "id": "a15"
+        },
+        {
+          "display": "delay",
+          "category": "noun",
+          "subtype": "common noun, singular",
+          "shortDefinition": "Noun meaning a period of waiting or lateness.",
+          "contextExplanation": "Subject of the embedded clause 'the delay was not her fault'.",
+          "rule": "Subjects come before the verb in declarative clauses.",
+          "compare": "Compare with verb 'to delay' ('storms delayed the flight').",
+          "examples": [
+            "The delay frustrated everyone.",
+            "We expect a short delay."
+          ],
+          "start": 82,
+          "end": 87,
+          "id": "a16"
+        },
+        {
+          "display": "was",
+          "category": "verb",
+          "subtype": "linking verb, simple past (be)",
+          "shortDefinition": "Singular simple past form of 'be'.",
+          "contextExplanation": "Links 'the delay' to the negated complement 'not her fault'.",
+          "rule": "Use 'was' with singular subjects ('the delay').",
+          "compare": "Compare with plural 'were' ('the delays were short').",
+          "examples": [
+            "It was a mistake.",
+            "That was not my idea."
+          ],
+          "start": 88,
+          "end": 91,
+          "id": "a17"
+        },
+        {
+          "display": "not",
+          "category": "adverb",
+          "subtype": "negation adverb",
+          "shortDefinition": "Adverb making a verb or clause negative.",
+          "contextExplanation": "Negates 'was', showing Priya did not cause the delay.",
+          "rule": "Place 'not' directly after 'be' or an auxiliary verb.",
+          "compare": "Compare with contraction 'wasn't' (informal).",
+          "examples": [
+            "He is not ready.",
+            "It was not expensive."
+          ],
+          "start": 92,
+          "end": 95,
+          "id": "a18"
+        },
+        {
+          "display": "her",
+          "category": "pronoun",
+          "subtype": "possessive determiner",
+          "shortDefinition": "Third-person singular female possessive determiner.",
+          "contextExplanation": "Shows ownership/responsibility tied to Priya before the noun 'fault'.",
+          "rule": "Possessive determiners (my, your, her) sit directly before a noun.",
+          "compare": "Compare with standalone possessive pronoun 'hers'.",
+          "examples": [
+            "It was her turn.",
+            "She brought her bag."
+          ],
+          "start": 96,
+          "end": 99,
+          "id": "a19"
+        },
+        {
+          "display": "fault",
+          "category": "noun",
+          "subtype": "common noun, singular uncountable/abstract",
+          "shortDefinition": "Abstract noun meaning blame or responsibility for a problem.",
+          "contextExplanation": "Completes the predicate 'was not her fault' inside the 'because' clause.",
+          "rule": "Abstract nouns name ideas or qualities rather than physical objects.",
+          "compare": "Compare with 'blame' or 'mistake'.",
+          "examples": [
+            "It wasn't your fault.",
+            "He accepted fault for the error."
+          ],
+          "start": 100,
+          "end": 105,
+          "id": "a20"
+        }
+      ]
+    }
+  ],
+  "length": "short",
+  "genre": "everyday"
+};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {

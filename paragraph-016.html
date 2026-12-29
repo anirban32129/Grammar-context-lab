@@ -212,7 +212,380 @@
 <footer>This lesson page is fully self-contained — its data, styling, and logic all live in this one file. Part-of-speech focus is saved in your browser and carries over between lessons.</footer>
 
 <script>
-const LESSON = {"id": "paragraph-016", "title": "She Never Mentioned the Delay", "level": "advanced", "length": "short", "genre": "everyday", "topics": ["reported speech", "backshift", "modal verbs", "passive voice"], "description": "An original passage on reported speech — how tenses and modals shift backward when reporting what someone said, including a backshifted passive.", "paragraphs": [{"id": "p1", "text": "Priya told me she would arrive by six, though she never mentioned that her train had already been delayed for an hour.", "annotations": [{"start": 0, "end": 5, "display": "Priya", "category": "noun", "subtype": "proper noun", "shortDefinition": "A proper noun naming a specific person.", "contextExplanation": "\"Priya\" is the subject of \"told,\" the person who gave an arrival estimate that turned out to be inaccurate.", "rule": "Proper nouns naming specific people are always capitalized.", "compare": "Compare with \"she,\" a pronoun that replaces \"Priya\" later in the sentence once she's already been introduced.", "examples": ["Priya called earlier today.", "Priya explained the delay."], "id": "a1"}, {"id": "q1", "start": 6, "end": 10, "display": "told", "category": "verb", "subtype": "reporting verb", "shortDefinition": "A verb introducing someone's reported words rather than quoting them directly.", "contextExplanation": "\"Told\" signals that what follows is a report of what Priya said, not her exact original words in quotation marks.", "rule": "\"Tell\" is a reporting verb that takes a direct object (the listener) before the reported clause: \"told me,\" \"told him,\" never just \"told that...\" without a listener.", "compare": "Compare with \"said,\" another common reporting verb that does NOT take a direct listener object: \"said that she would arrive,\" never \"said me that.\"", "examples": ["He told us the meeting was cancelled.", "She told her boss she needed more time."]}, {"start": 11, "end": 13, "display": "me", "category": "pronoun", "subtype": "personal pronoun, object", "shortDefinition": "An object pronoun referring to the speaker.", "contextExplanation": "\"Told me\" shows the speaker as the receiver of Priya's message about her arrival time.", "rule": "Object pronouns like \"me\" receive the action of a verb, unlike subject pronouns such as \"I.\"", "compare": "Compare with \"I,\" the subject form, which would be used if the speaker performed rather than received the action.", "examples": ["She told me the news.", "He gave me his number."], "id": "a2"}, {"start": 14, "end": 17, "display": "she", "category": "pronoun", "subtype": "personal pronoun, subject", "shortDefinition": "A personal pronoun referring back to Priya, now as the subject of a new clause.", "contextExplanation": "\"She would arrive\" refers back to Priya, introducing the actual content of what she said.", "rule": "Subject pronouns like \"she\" perform the action of the verb and refer back to a previously mentioned noun.", "compare": "Compare with repeating \"Priya,\" which \"she\" replaces here for smoother, less repetitive prose.", "examples": ["He said he would call.", "She promised she would help."], "id": "a3"}, {"id": "q2", "start": 18, "end": 30, "display": "would arrive", "category": "verb", "subtype": "backshifted modal (will → would)", "shortDefinition": "The reported-speech form of \"will arrive,\" shifted one step into the past.", "contextExplanation": "Priya's original words were likely \"I will arrive by six.\" Reporting them later shifts \"will\" back to \"would,\" matching the past-tense reporting verb \"told.\"", "rule": "In reported speech, when the reporting verb is in the past tense, modal verbs typically shift back one step: will → would, can → could, may → might.", "compare": "Compare with the original direct quote: \"I will arrive by six,\" which uses \"will\" before it gets backshifted into \"would\" for the report.", "examples": ["He said he would call later. (direct: \"I will call later.\")", "They told us they could help. (direct: \"We can help.\")"]}, {"start": 31, "end": 33, "display": "by", "category": "preposition", "subtype": "time (deadline)", "shortDefinition": "A preposition marking the point by which something happens.", "contextExplanation": "\"By six\" tells us the deadline Priya expected to meet — arriving no later than six o'clock.", "rule": "\"By\" + a time expression shows the deadline or point by which something occurs.", "compare": "Compare with \"at six,\" which would specify an exact arrival moment rather than a deadline not to be exceeded.", "examples": ["Finish the report by Friday.", "She promised to call by noon."], "id": "a4"}, {"start": 34, "end": 37, "display": "six", "category": "noun", "subtype": "number used as noun (time)", "shortDefinition": "A number word here referring to six o'clock.", "contextExplanation": "\"Six\" is the object of \"by,\" naming the specific hour Priya expected to arrive.", "rule": "Numbers can function as nouns when referring to a specific clock time, with \"o'clock\" often omitted informally.", "compare": "Compare with \"six o'clock,\" the fuller, more formal version of the same time reference.", "examples": ["Dinner is at six.", "She wakes up before six."], "id": "a5"}, {"id": "q3", "start": 39, "end": 45, "display": "though", "category": "conjunction", "subtype": "subordinating conjunction, contrast", "shortDefinition": "A conjunction introducing a fact that contrasts with what came before.", "contextExplanation": "\"Though\" signals a contrast between Priya's confident promise and the detail she left out — the delay she never brought up.", "rule": "\"Though\" functions like \"although\" but can sit more flexibly in a sentence, including at the start of a contrasting clause mid-sentence.", "compare": "Compare with \"but,\" a coordinating conjunction that could replace \"though\" here with a slightly more casual, blunter tone.", "examples": ["He apologized, though it was clearly too late.", "The plan worked, though not without complications."]}, {"start": 46, "end": 49, "display": "she", "category": "pronoun", "subtype": "personal pronoun, subject", "shortDefinition": "A personal pronoun referring back to Priya, now performing a second action.", "contextExplanation": "\"She never mentioned\" continues to refer to Priya, now describing what she failed to say.", "rule": "A pronoun can be repeated across clauses in one sentence when it keeps referring to the same person.", "compare": "Compare with the earlier \"she\" in this sentence, which referred to the same person performing a different action.", "examples": ["He apologized, but he never explained why.", "She smiled, but she never answered."], "id": "a6"}, {"start": 50, "end": 55, "display": "never", "category": "adverb", "subtype": "adverb of frequency (negative)", "shortDefinition": "An adverb meaning \"at no time,\" negating the verb it modifies.", "contextExplanation": "\"Never mentioned\" emphasizes that Priya completely failed to bring up the delay, not just forgot briefly.", "rule": "Adverbs of frequency like \"never\" usually appear before the main verb, though after \"be\" in simple tenses.", "compare": "Compare with \"barely mentioned,\" which would suggest she said something brief rather than nothing at all.", "examples": ["He never apologized.", "She never returned the call."], "id": "a7"}, {"id": "q4", "start": 56, "end": 65, "display": "mentioned", "category": "verb", "subtype": "reporting verb (negated)", "shortDefinition": "A reporting verb here negated by \"never,\" describing an omission.", "contextExplanation": "\"Never mentioned\" tells us this piece of information was left out entirely — not just reported differently, but never brought up at all.", "rule": "Reporting verbs like \"mention,\" \"admit,\" and \"explain\" can be negated to describe information a speaker deliberately or accidentally left out.", "compare": "Compare with \"denied,\" which would imply she was directly asked and refused to confirm it, rather than simply never bringing it up.", "examples": ["He never mentioned he'd already seen the movie.", "She didn't mention the cost until later."]}, {"id": "q5", "start": 66, "end": 70, "display": "that", "category": "conjunction", "subtype": "subordinating conjunction, noun clause", "shortDefinition": "A conjunction introducing the reported content as a noun clause.", "contextExplanation": "\"That\" introduces the specific fact Priya left out — the exact content of what she didn't mention.", "rule": "\"That\" commonly introduces a noun clause functioning as the object of a reporting verb, and can often be dropped in casual speech without changing the meaning.", "compare": "Compare with dropping it entirely: \"never mentioned her train had already been delayed,\" which means the same thing in a slightly less formal register.", "examples": ["She said that she was tired.", "I heard that the store closed early."]}, {"start": 71, "end": 74, "display": "her", "category": "pronoun", "subtype": "possessive determiner", "shortDefinition": "A possessive form of \"she,\" showing the train belongs to or is associated with Priya.", "contextExplanation": "\"Her train\" refers back to Priya, showing whose train had actually been delayed.", "rule": "Possessive determiners like \"her\" show ownership or association and appear directly before the noun they modify.", "compare": "Compare with \"his train,\" which would instead indicate a male character's mode of transport.", "examples": ["She missed her train.", "He checked his train's schedule."], "id": "a8"}, {"start": 75, "end": 80, "display": "train", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming the mode of transport Priya was using.", "contextExplanation": "\"Train\" is the subject of the clause explaining the real, unmentioned reason for the delay.", "rule": "Common nouns name general classes of things; here \"train\" is made specific by the possessive \"her.\"", "compare": "Compare with \"flight,\" a different mode of transport that would change the setting of this story.", "examples": ["The train arrived late.", "She waited for the train."], "id": "a9"}, {"id": "q6", "start": 81, "end": 105, "display": "had already been delayed", "category": "verb", "subtype": "backshifted past perfect passive", "shortDefinition": "A passive verb phrase shifted back into the past perfect for reported speech.", "contextExplanation": "The original fact was likely \"the train has already been delayed\" — in the reported version, \"has been\" shifts back to \"had been,\" matching the backward shift rule for reported speech.", "rule": "When backshifting reported speech, present perfect (\"has been delayed\") shifts to past perfect (\"had been delayed\") — and this shift applies to passive verb phrases exactly the same way it applies to active ones.", "compare": "Compare with the original, unshifted quote: \"My train has already been delayed,\" which uses the present perfect passive before backshifting into the report.", "examples": ["She said the package had already been sent. (direct: \"It has already been sent.\")", "He mentioned the tickets had been sold out. (direct: \"They have been sold out.\")"]}, {"start": 106, "end": 109, "display": "for", "category": "preposition", "subtype": "duration", "shortDefinition": "A preposition showing the length of time something lasted.", "contextExplanation": "\"Delayed for an hour\" tells us how long the train's delay lasted, information Priya never shared.", "rule": "\"For\" + a length of time expresses duration (delayed for an hour, waited for two days).", "compare": "Compare with \"since noon,\" which would mark a starting point rather than a total duration.", "examples": ["We waited for an hour.", "She studied for three hours."], "id": "a10"}, {"start": 110, "end": 112, "display": "an", "category": "article", "subtype": "indefinite article", "shortDefinition": "The indefinite article, used before a vowel sound.", "contextExplanation": "\"An hour\" specifies the exact length of the delay Priya kept to herself.", "rule": "Use \"an\" before a vowel sound and \"a\" before a consonant sound (based on pronunciation, not spelling).", "compare": "Compare with \"a delay,\" which would use \"a\" instead since \"delay\" starts with a consonant sound.", "examples": ["Wait an hour before eating.", "She read for an hour."], "id": "a11"}, {"start": 113, "end": 117, "display": "hour", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming a unit of time equal to sixty minutes.", "contextExplanation": "\"Hour\" is the object of \"for,\" naming the unit of time that measures how long the train delay lasted.", "rule": "Common nouns name general classes of things; here \"hour\" is made specific by the article \"an.\"", "compare": "Compare with \"minute,\" a much shorter unit that would describe a far less significant delay.", "examples": ["The meeting lasted an hour.", "She waited nearly an hour."], "id": "a12"}]}]};
+const LESSON = {
+  "id": "paragraph-016",
+  "title": "She Never Mentioned the Delay",
+  "level": "advanced",
+  "length": "short",
+  "genre": "everyday",
+  "topics": [
+    "reported speech",
+    "backshift",
+    "modal verbs",
+    "passive voice"
+  ],
+  "description": "An original passage on reported speech — how tenses and modals shift backward when reporting what someone said, including a backshifted passive.",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Priya told me she would arrive by six, though she never mentioned that her train had already been delayed for an hour.",
+      "annotations": [
+        {
+          "start": 0,
+          "end": 5,
+          "display": "Priya",
+          "category": "noun",
+          "subtype": "proper noun",
+          "shortDefinition": "A proper noun naming a specific person.",
+          "contextExplanation": "\"Priya\" is the subject of \"told,\" the person who gave an arrival estimate that turned out to be inaccurate.",
+          "rule": "Proper nouns naming specific people are always capitalized.",
+          "compare": "Compare with \"she,\" a pronoun that replaces \"Priya\" later in the sentence once she's already been introduced.",
+          "examples": [
+            "Priya called earlier today.",
+            "Priya explained the delay."
+          ],
+          "id": "a1"
+        },
+        {
+          "id": "a2",
+          "start": 6,
+          "end": 10,
+          "display": "told",
+          "category": "verb",
+          "subtype": "reporting verb",
+          "shortDefinition": "A verb introducing someone's reported words rather than quoting them directly.",
+          "contextExplanation": "\"Told\" signals that what follows is a report of what Priya said, not her exact original words in quotation marks.",
+          "rule": "\"Tell\" is a reporting verb that takes a direct object (the listener) before the reported clause: \"told me,\" \"told him,\" never just \"told that...\" without a listener.",
+          "compare": "Compare with \"said,\" another common reporting verb that does NOT take a direct listener object: \"said that she would arrive,\" never \"said me that.\"",
+          "examples": [
+            "He told us the meeting was cancelled.",
+            "She told her boss she needed more time."
+          ]
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "display": "me",
+          "category": "pronoun",
+          "subtype": "personal pronoun, object",
+          "shortDefinition": "An object pronoun referring to the speaker.",
+          "contextExplanation": "\"Told me\" shows the speaker as the receiver of Priya's message about her arrival time.",
+          "rule": "Object pronouns like \"me\" receive the action of a verb, unlike subject pronouns such as \"I.\"",
+          "compare": "Compare with \"I,\" the subject form, which would be used if the speaker performed rather than received the action.",
+          "examples": [
+            "She told me the news.",
+            "He gave me his number."
+          ],
+          "id": "a3"
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "display": "she",
+          "category": "pronoun",
+          "subtype": "personal pronoun, subject",
+          "shortDefinition": "A personal pronoun referring back to Priya, now as the subject of a new clause.",
+          "contextExplanation": "\"She would arrive\" refers back to Priya, introducing the actual content of what she said.",
+          "rule": "Subject pronouns like \"she\" perform the action of the verb and refer back to a previously mentioned noun.",
+          "compare": "Compare with repeating \"Priya,\" which \"she\" replaces here for smoother, less repetitive prose.",
+          "examples": [
+            "He said he would call.",
+            "She promised she would help."
+          ],
+          "id": "a4"
+        },
+        {
+          "display": "would",
+          "category": "verb",
+          "subtype": "modal auxiliary verb (backshifted 'will')",
+          "shortDefinition": "Past-tense modal backshifted from direct-speech 'will'.",
+          "contextExplanation": "Reports Priya's original words: 'I will arrive by six.'",
+          "rule": "In reported speech after 'told me', 'will' shifts back to 'would'.",
+          "compare": "Compare with direct quote: '\"I will arrive by six.\"'.",
+          "examples": [
+            "He said he would call.",
+            "She promised she would try."
+          ],
+          "start": 18,
+          "end": 23,
+          "id": "a5"
+        },
+        {
+          "display": "arrive",
+          "category": "verb",
+          "subtype": "main verb, bare infinitive",
+          "shortDefinition": "Base verb meaning 'reach a destination'.",
+          "contextExplanation": "Follows modal 'would', completing the reported plan.",
+          "rule": "Always use base form after modals.",
+          "compare": "Compare with noun 'arrival'.",
+          "examples": [
+            "When will you arrive?",
+            "They arrive tomorrow."
+          ],
+          "start": 24,
+          "end": 30,
+          "id": "a6"
+        },
+        {
+          "start": 31,
+          "end": 33,
+          "display": "by",
+          "category": "preposition",
+          "subtype": "time (deadline)",
+          "shortDefinition": "A preposition marking the point by which something happens.",
+          "contextExplanation": "\"By six\" tells us the deadline Priya expected to meet — arriving no later than six o'clock.",
+          "rule": "\"By\" + a time expression shows the deadline or point by which something occurs.",
+          "compare": "Compare with \"at six,\" which would specify an exact arrival moment rather than a deadline not to be exceeded.",
+          "examples": [
+            "Finish the report by Friday.",
+            "She promised to call by noon."
+          ],
+          "id": "a7"
+        },
+        {
+          "start": 34,
+          "end": 37,
+          "display": "six",
+          "category": "noun",
+          "subtype": "number used as noun (time)",
+          "shortDefinition": "A number word here referring to six o'clock.",
+          "contextExplanation": "\"Six\" is the object of \"by,\" naming the specific hour Priya expected to arrive.",
+          "rule": "Numbers can function as nouns when referring to a specific clock time, with \"o'clock\" often omitted informally.",
+          "compare": "Compare with \"six o'clock,\" the fuller, more formal version of the same time reference.",
+          "examples": [
+            "Dinner is at six.",
+            "She wakes up before six."
+          ],
+          "id": "a8"
+        },
+        {
+          "id": "a9",
+          "start": 39,
+          "end": 45,
+          "display": "though",
+          "category": "conjunction",
+          "subtype": "subordinating conjunction, contrast",
+          "shortDefinition": "A conjunction introducing a fact that contrasts with what came before.",
+          "contextExplanation": "\"Though\" signals a contrast between Priya's confident promise and the detail she left out — the delay she never brought up.",
+          "rule": "\"Though\" functions like \"although\" but can sit more flexibly in a sentence, including at the start of a contrasting clause mid-sentence.",
+          "compare": "Compare with \"but,\" a coordinating conjunction that could replace \"though\" here with a slightly more casual, blunter tone.",
+          "examples": [
+            "He apologized, though it was clearly too late.",
+            "The plan worked, though not without complications."
+          ]
+        },
+        {
+          "start": 46,
+          "end": 49,
+          "display": "she",
+          "category": "pronoun",
+          "subtype": "personal pronoun, subject",
+          "shortDefinition": "A personal pronoun referring back to Priya, now performing a second action.",
+          "contextExplanation": "\"She never mentioned\" continues to refer to Priya, now describing what she failed to say.",
+          "rule": "A pronoun can be repeated across clauses in one sentence when it keeps referring to the same person.",
+          "compare": "Compare with the earlier \"she\" in this sentence, which referred to the same person performing a different action.",
+          "examples": [
+            "He apologized, but he never explained why.",
+            "She smiled, but she never answered."
+          ],
+          "id": "a10"
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "display": "never",
+          "category": "adverb",
+          "subtype": "adverb of frequency (negative)",
+          "shortDefinition": "An adverb meaning \"at no time,\" negating the verb it modifies.",
+          "contextExplanation": "\"Never mentioned\" emphasizes that Priya completely failed to bring up the delay, not just forgot briefly.",
+          "rule": "Adverbs of frequency like \"never\" usually appear before the main verb, though after \"be\" in simple tenses.",
+          "compare": "Compare with \"barely mentioned,\" which would suggest she said something brief rather than nothing at all.",
+          "examples": [
+            "He never apologized.",
+            "She never returned the call."
+          ],
+          "id": "a11"
+        },
+        {
+          "id": "a12",
+          "start": 56,
+          "end": 65,
+          "display": "mentioned",
+          "category": "verb",
+          "subtype": "reporting verb (negated)",
+          "shortDefinition": "A reporting verb here negated by \"never,\" describing an omission.",
+          "contextExplanation": "\"Never mentioned\" tells us this piece of information was left out entirely — not just reported differently, but never brought up at all.",
+          "rule": "Reporting verbs like \"mention,\" \"admit,\" and \"explain\" can be negated to describe information a speaker deliberately or accidentally left out.",
+          "compare": "Compare with \"denied,\" which would imply she was directly asked and refused to confirm it, rather than simply never bringing it up.",
+          "examples": [
+            "He never mentioned he'd already seen the movie.",
+            "She didn't mention the cost until later."
+          ]
+        },
+        {
+          "id": "a13",
+          "start": 66,
+          "end": 70,
+          "display": "that",
+          "category": "conjunction",
+          "subtype": "subordinating conjunction, noun clause",
+          "shortDefinition": "A conjunction introducing the reported content as a noun clause.",
+          "contextExplanation": "\"That\" introduces the specific fact Priya left out — the exact content of what she didn't mention.",
+          "rule": "\"That\" commonly introduces a noun clause functioning as the object of a reporting verb, and can often be dropped in casual speech without changing the meaning.",
+          "compare": "Compare with dropping it entirely: \"never mentioned her train had already been delayed,\" which means the same thing in a slightly less formal register.",
+          "examples": [
+            "She said that she was tired.",
+            "I heard that the store closed early."
+          ]
+        },
+        {
+          "start": 71,
+          "end": 74,
+          "display": "her",
+          "category": "pronoun",
+          "subtype": "possessive determiner",
+          "shortDefinition": "A possessive form of \"she,\" showing the train belongs to or is associated with Priya.",
+          "contextExplanation": "\"Her train\" refers back to Priya, showing whose train had actually been delayed.",
+          "rule": "Possessive determiners like \"her\" show ownership or association and appear directly before the noun they modify.",
+          "compare": "Compare with \"his train,\" which would instead indicate a male character's mode of transport.",
+          "examples": [
+            "She missed her train.",
+            "He checked his train's schedule."
+          ],
+          "id": "a14"
+        },
+        {
+          "start": 75,
+          "end": 80,
+          "display": "train",
+          "category": "noun",
+          "subtype": "common noun, singular",
+          "shortDefinition": "A common noun naming the mode of transport Priya was using.",
+          "contextExplanation": "\"Train\" is the subject of the clause explaining the real, unmentioned reason for the delay.",
+          "rule": "Common nouns name general classes of things; here \"train\" is made specific by the possessive \"her.\"",
+          "compare": "Compare with \"flight,\" a different mode of transport that would change the setting of this story.",
+          "examples": [
+            "The train arrived late.",
+            "She waited for the train."
+          ],
+          "id": "a15"
+        },
+        {
+          "display": "had",
+          "category": "verb",
+          "subtype": "auxiliary verb (backshifted past perfect)",
+          "shortDefinition": "Past-tense auxiliary forming 'had already been delayed'.",
+          "contextExplanation": "Shows the train delay happened EVEN EARLIER than Priya's message.",
+          "rule": "Past-tense reporting verbs push earlier events into past perfect ('had + V3').",
+          "compare": "Compare with present perfect 'has been delayed'.",
+          "examples": [
+            "He said it had started.",
+            "I saw she had left."
+          ],
+          "start": 81,
+          "end": 84,
+          "id": "a16"
+        },
+        {
+          "display": "already",
+          "category": "adverb",
+          "subtype": "adverb of time",
+          "shortDefinition": "Adverb meaning 'by that earlier time / sooner than expected'.",
+          "contextExplanation": "Sits inside the auxiliary stack to stress the delay began beforehand.",
+          "rule": "Place 'already' between the first auxiliary ('had') and the next ('been').",
+          "compare": "Compare with 'yet' (used in negatives/questions).",
+          "examples": [
+            "She had already finished.",
+            "The show has already begun."
+          ],
+          "start": 85,
+          "end": 92,
+          "id": "a17"
+        },
+        {
+          "display": "been",
+          "category": "verb",
+          "subtype": "auxiliary verb (passive marker)",
+          "shortDefinition": "Past participle of 'be' marking passive voice.",
+          "contextExplanation": "Connects 'had already' to 'delayed'.",
+          "rule": "Passive past perfect requires 'had + been + past participle'.",
+          "compare": "Compare with active 'had already delayed'.",
+          "examples": [
+            "The flight had been canceled.",
+            "It has been fixed."
+          ],
+          "start": 93,
+          "end": 97,
+          "id": "a18"
+        },
+        {
+          "display": "delayed",
+          "category": "verb",
+          "subtype": "main verb, past participle (passive)",
+          "shortDefinition": "Past participle meaning 'made late or held back'.",
+          "contextExplanation": "Completes the passive verb phrase describing the train.",
+          "rule": "Use past participle after 'been' for passive voice.",
+          "compare": "Compare with noun 'a delay'.",
+          "examples": [
+            "My bus was delayed.",
+            "Shipments were delayed."
+          ],
+          "start": 98,
+          "end": 105,
+          "id": "a19"
+        },
+        {
+          "start": 106,
+          "end": 109,
+          "display": "for",
+          "category": "preposition",
+          "subtype": "duration",
+          "shortDefinition": "A preposition showing the length of time something lasted.",
+          "contextExplanation": "\"Delayed for an hour\" tells us how long the train's delay lasted, information Priya never shared.",
+          "rule": "\"For\" + a length of time expresses duration (delayed for an hour, waited for two days).",
+          "compare": "Compare with \"since noon,\" which would mark a starting point rather than a total duration.",
+          "examples": [
+            "We waited for an hour.",
+            "She studied for three hours."
+          ],
+          "id": "a20"
+        },
+        {
+          "start": 110,
+          "end": 112,
+          "display": "an",
+          "category": "article",
+          "subtype": "indefinite article",
+          "shortDefinition": "The indefinite article, used before a vowel sound.",
+          "contextExplanation": "\"An hour\" specifies the exact length of the delay Priya kept to herself.",
+          "rule": "Use \"an\" before a vowel sound and \"a\" before a consonant sound (based on pronunciation, not spelling).",
+          "compare": "Compare with \"a delay,\" which would use \"a\" instead since \"delay\" starts with a consonant sound.",
+          "examples": [
+            "Wait an hour before eating.",
+            "She read for an hour."
+          ],
+          "id": "a21"
+        },
+        {
+          "start": 113,
+          "end": 117,
+          "display": "hour",
+          "category": "noun",
+          "subtype": "common noun, singular",
+          "shortDefinition": "A common noun naming a unit of time equal to sixty minutes.",
+          "contextExplanation": "\"Hour\" is the object of \"for,\" naming the unit of time that measures how long the train delay lasted.",
+          "rule": "Common nouns name general classes of things; here \"hour\" is made specific by the article \"an.\"",
+          "compare": "Compare with \"minute,\" a much shorter unit that would describe a far less significant delay.",
+          "examples": [
+            "The meeting lasted an hour.",
+            "She waited nearly an hour."
+          ],
+          "id": "a22"
+        }
+      ]
+    }
+  ]
+};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {

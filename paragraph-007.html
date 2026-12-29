@@ -213,7 +213,283 @@
 
 <script>
 
-const LESSON = {"id": "paragraph-007", "title": "If the Factory Had Installed Better Filters", "level": "advanced", "topics": ["conditionals", "passive voice", "modal verbs"], "description": "Talk about an unreal past with the third conditional, and see how it combines with the passive voice.", "paragraphs": [{"id": "p1", "text": "If the factory had installed better filters, the river would not have been polluted for decades.", "annotations": [{"id": "g1", "start": 0, "end": 2, "display": "If", "category": "conjunction", "subtype": "subordinating conjunction, conditional", "shortDefinition": "A conjunction introducing a hypothetical condition.", "contextExplanation": "\"If\" opens a conditional clause describing something that did not actually happen — the factory never installed better filters.", "rule": "\"If\" introduces the condition clause in a conditional sentence; the tense used after it signals whether the condition is real, unlikely, or (as here) impossible because it's already in the past.", "compare": "Compare with a first conditional use like \"If it rains, we'll stay in,\" which describes a real future possibility rather than an unreal past.", "examples": ["If she had studied, she would have passed.", "If we had left earlier, we wouldn't have missed the train."]}, {"start": 3, "end": 6, "display": "the", "category": "article", "subtype": "definite article", "shortDefinition": "The definite article. It marks a noun as specific or already known.", "contextExplanation": "\"The factory\" refers to one particular, already-identified factory relevant to this story about pollution.", "rule": "Use \"the\" when the referent can be identified from shared knowledge, prior mention, or context.", "compare": "Compare with \"a factory,\" which would leave the identity of the factory unspecified.", "examples": ["The government passed a new law.", "The company issued a statement."], "id": "a1"}, {"start": 7, "end": 14, "display": "factory", "category": "noun", "subtype": "common noun, singular", "shortDefinition": "A common noun naming a building where goods are manufactured.", "contextExplanation": "\"Factory\" is the subject of the hypothetical clause — the entity that, in this imagined past, would have installed better filters.", "rule": "Common nouns name general classes of things; here \"factory\" is the head noun of the conditional clause's subject.", "compare": "Compare with \"plant\" or \"mill,\" near-synonyms that could describe a similar industrial site.", "examples": ["The factory produced steel parts.", "Workers left the factory at dusk."], "id": "a2"}, {"id": "g2", "start": 15, "end": 28, "display": "had installed", "category": "verb", "subtype": "past perfect", "shortDefinition": "The past perfect tense, used in the \"if\" clause of a third conditional.", "contextExplanation": "\"Had installed\" describes an action that, in reality, never happened — the third conditional always uses the past perfect in its if-clause to talk about an impossible past.", "rule": "Third conditional structure: If + past perfect, ... would have + past participle. It's used for hypothetical situations in the past that did not occur.", "compare": "Compare with the simple past \"installed,\" which would describe something that actually happened, not a hypothetical.", "examples": ["If he had known, he would have called.", "If they had left earlier, they would have caught the flight."]}, {"id": "g3", "start": 29, "end": 43, "display": "better filters", "category": "noun phrase", "subtype": "noun phrase, direct object", "shortDefinition": "The thing that, hypothetically, would have been installed.", "contextExplanation": "\"Better filters\" is the object of \"had installed\" — the specific upgrade that, in this imagined past, never took place.", "rule": "A comparative adjective (\"better\") can modify a noun directly, just like any other adjective.", "compare": "Compare with \"the filters,\" which would refer to specific, already-known filters rather than an unspecified better version.", "examples": ["We need better tools for this job.", "She found a better solution."]}, {"id": "g4", "start": 45, "end": 54, "display": "the river", "category": "noun phrase", "subtype": "noun phrase, subject", "shortDefinition": "The subject of the main clause — the thing affected by pollution.", "contextExplanation": "\"The river\" is what the whole second half of the sentence is about — the entity that, in reality, did get polluted.", "rule": "\"The\" is used because this is a specific, already-identified river relevant to the factory in question.", "compare": "Compare with \"a river,\" which would introduce an unspecified river instead of a known, particular one.", "examples": ["The lake froze over in winter.", "The bridge was closed for repairs."]}, {"id": "g5", "start": 55, "end": 83, "display": "would not have been polluted", "category": "verb phrase", "subtype": "third conditional result, passive", "shortDefinition": "The result clause of a third conditional, combined with the passive voice.", "contextExplanation": "This phrase states what would (hypothetically) not have happened to the river, and uses the passive voice because the focus is on the river, not on whoever or whatever polluted it.", "rule": "Third conditional result clause = would (not) have + past participle. When the result clause describes something happening to its subject rather than being done by it, this combines with the passive: would have been + past participle.", "compare": "Compare with the active version \"the factory would not have polluted the river,\" which would put the factory first as the one performing the action, instead of keeping focus on the river.", "examples": ["The building would not have been damaged if the storm had missed the city.", "The deal would have been finalized by now."]}, {"id": "g6", "start": 84, "end": 95, "display": "for decades", "category": "prepositional phrase", "subtype": "adverbial, duration", "shortDefinition": "A phrase expressing how long the (hypothetically avoided) pollution would have lasted.", "contextExplanation": "\"For decades\" tells us the scale of the real, ongoing pollution this sentence contrasts with the imagined alternative.", "rule": "\"For\" + a length of time expresses duration, answering the question \"for how long?\"", "compare": "Compare with \"since the 1980s,\" which would mark a starting point instead of a duration.", "examples": ["The dispute continued for years.", "She worked there for decades."]}]}], "length": "short", "genre": "science"};
+const LESSON = {
+  "id": "paragraph-007",
+  "title": "If the Factory Had Installed Better Filters",
+  "level": "advanced",
+  "topics": [
+    "conditionals",
+    "passive voice",
+    "modal verbs"
+  ],
+  "description": "Talk about an unreal past with the third conditional, and see how it combines with the passive voice.",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "If the factory had installed better filters, the river would not have been polluted for decades.",
+      "annotations": [
+        {
+          "id": "a1",
+          "start": 0,
+          "end": 2,
+          "display": "If",
+          "category": "conjunction",
+          "subtype": "subordinating conjunction, conditional",
+          "shortDefinition": "A conjunction introducing a hypothetical condition.",
+          "contextExplanation": "\"If\" opens a conditional clause describing something that did not actually happen — the factory never installed better filters.",
+          "rule": "\"If\" introduces the condition clause in a conditional sentence; the tense used after it signals whether the condition is real, unlikely, or (as here) impossible because it's already in the past.",
+          "compare": "Compare with a first conditional use like \"If it rains, we'll stay in,\" which describes a real future possibility rather than an unreal past.",
+          "examples": [
+            "If she had studied, she would have passed.",
+            "If we had left earlier, we wouldn't have missed the train."
+          ]
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "display": "the",
+          "category": "article",
+          "subtype": "definite article",
+          "shortDefinition": "The definite article. It marks a noun as specific or already known.",
+          "contextExplanation": "\"The factory\" refers to one particular, already-identified factory relevant to this story about pollution.",
+          "rule": "Use \"the\" when the referent can be identified from shared knowledge, prior mention, or context.",
+          "compare": "Compare with \"a factory,\" which would leave the identity of the factory unspecified.",
+          "examples": [
+            "The government passed a new law.",
+            "The company issued a statement."
+          ],
+          "id": "a2"
+        },
+        {
+          "start": 7,
+          "end": 14,
+          "display": "factory",
+          "category": "noun",
+          "subtype": "common noun, singular",
+          "shortDefinition": "A common noun naming a building where goods are manufactured.",
+          "contextExplanation": "\"Factory\" is the subject of the hypothetical clause — the entity that, in this imagined past, would have installed better filters.",
+          "rule": "Common nouns name general classes of things; here \"factory\" is the head noun of the conditional clause's subject.",
+          "compare": "Compare with \"plant\" or \"mill,\" near-synonyms that could describe a similar industrial site.",
+          "examples": [
+            "The factory produced steel parts.",
+            "Workers left the factory at dusk."
+          ],
+          "id": "a3"
+        },
+        {
+          "display": "had",
+          "category": "verb",
+          "subtype": "auxiliary verb (past perfect / 3rd conditional)",
+          "shortDefinition": "Past-tense auxiliary forming the past perfect in the 'if' clause.",
+          "contextExplanation": "Pairs with 'installed' to imagine a past condition that did NOT happen.",
+          "rule": "Third conditional 'if' clauses use 'If + had + past participle'.",
+          "compare": "Compare with second conditional 'If they installed...'.",
+          "examples": [
+            "If I had studied, I would have passed.",
+            "Had she left early, she'd be here."
+          ],
+          "start": 15,
+          "end": 18,
+          "id": "a4"
+        },
+        {
+          "display": "installed",
+          "category": "verb",
+          "subtype": "main verb, past participle",
+          "shortDefinition": "Past participle of 'install' meaning 'put equipment in place'.",
+          "contextExplanation": "Describes the unreal past action that could have protected the river.",
+          "rule": "Regular past participles end in '-ed'.",
+          "compare": "Compare with simple past 'installed' without 'had'.",
+          "examples": [
+            "They installed solar panels.",
+            "Software was installed."
+          ],
+          "start": 19,
+          "end": 28,
+          "id": "a5"
+        },
+        {
+          "display": "better",
+          "category": "adjective",
+          "subtype": "comparative adjective (irregular)",
+          "shortDefinition": "Irregular comparative form of 'good' (good–better–best).",
+          "contextExplanation": "Modifies 'filters', pointing to higher-quality filtration than actually existed.",
+          "rule": "Irregular comparatives do not use 'more' (never 'more better').",
+          "compare": "Compare with adverb 'better' ('she sings better').",
+          "examples": [
+            "We need a better plan.",
+            "Better tools save time."
+          ],
+          "start": 29,
+          "end": 35,
+          "id": "a6"
+        },
+        {
+          "display": "filters",
+          "category": "noun",
+          "subtype": "common noun, plural countable",
+          "shortDefinition": "Plural noun naming devices that remove impurities.",
+          "contextExplanation": "Direct object of 'had installed'.",
+          "rule": "Plural countable nouns can appear without 'the' when speaking generally.",
+          "compare": "Compare with singular 'a better filter'.",
+          "examples": [
+            "Clean the air filters.",
+            "Water filters remove grit."
+          ],
+          "start": 36,
+          "end": 43,
+          "id": "a7"
+        },
+        {
+          "display": "the",
+          "category": "article",
+          "subtype": "definite article",
+          "shortDefinition": "Definite article marking a specific known noun.",
+          "contextExplanation": "Points to the specific river near the factory.",
+          "rule": "Use 'the' when context identifies the noun.",
+          "compare": "Compare with 'a river'.",
+          "examples": [
+            "The river ran clear.",
+            "Cross the river."
+          ],
+          "start": 45,
+          "end": 48,
+          "id": "a8"
+        },
+        {
+          "display": "river",
+          "category": "noun",
+          "subtype": "common noun, singular countable",
+          "shortDefinition": "Concrete noun naming a large natural stream of water.",
+          "contextExplanation": "Subject of the passive result clause 'would not have been polluted'.",
+          "rule": "In passive clauses, the affected thing becomes the grammatical subject.",
+          "compare": "Compare with active 'Pollution harmed the river'.",
+          "examples": [
+            "Fish live in the river.",
+            "The river flooded last spring."
+          ],
+          "start": 49,
+          "end": 54,
+          "id": "a9"
+        },
+        {
+          "display": "would",
+          "category": "verb",
+          "subtype": "modal auxiliary verb (conditional)",
+          "shortDefinition": "Modal verb expressing an imagined or hypothetical result.",
+          "contextExplanation": "Signals the third conditional consequence clause.",
+          "rule": "Third conditional result clauses use 'would (not) + have + past participle'.",
+          "compare": "Compare with real future 'will'.",
+          "examples": [
+            "She would have helped.",
+            "I would go if invited."
+          ],
+          "start": 55,
+          "end": 60,
+          "id": "a10"
+        },
+        {
+          "display": "not",
+          "category": "adverb",
+          "subtype": "negation adverb",
+          "shortDefinition": "Adverb negating the modal verb phrase.",
+          "contextExplanation": "Flips the imagined result to say the river would have stayed clean.",
+          "rule": "Place 'not' directly after the first auxiliary ('would not have been').",
+          "compare": "Compare with contraction 'wouldn't'.",
+          "examples": [
+            "We would not have waited.",
+            "He did not agree."
+          ],
+          "start": 61,
+          "end": 64,
+          "id": "a11"
+        },
+        {
+          "display": "have",
+          "category": "verb",
+          "subtype": "auxiliary verb (perfect modal)",
+          "shortDefinition": "Infinitive auxiliary building the perfect modal 'would have'.",
+          "contextExplanation": "Links 'would not' to 'been polluted' to place the result in the past.",
+          "rule": "Always use base 'have' after modals (never 'would of' or 'would had').",
+          "compare": "Compare with 'would be polluted' (present/future unreal).",
+          "examples": [
+            "They must have left.",
+            "You could have called."
+          ],
+          "start": 65,
+          "end": 69,
+          "id": "a12"
+        },
+        {
+          "display": "been",
+          "category": "verb",
+          "subtype": "auxiliary verb (passive marker)",
+          "shortDefinition": "Past participle of 'be', marking passive voice.",
+          "contextExplanation": "Connects 'have' and 'polluted' to form the passive perfect result.",
+          "rule": "Use 'been' before a past participle to show passive action.",
+          "compare": "Compare with active 'would not have polluted'.",
+          "examples": [
+            "The work would have been finished.",
+            "She has been invited."
+          ],
+          "start": 70,
+          "end": 74,
+          "id": "a13"
+        },
+        {
+          "display": "polluted",
+          "category": "verb",
+          "subtype": "main verb, past participle (passive)",
+          "shortDefinition": "Past participle meaning 'contaminated with harmful waste'.",
+          "contextExplanation": "Completes the verb phrase 'would not have been polluted'.",
+          "rule": "Past participles form both passive voice and perfect tenses.",
+          "compare": "Compare with noun 'pollution'.",
+          "examples": [
+            "The lake was polluted.",
+            "Factories polluted the air."
+          ],
+          "start": 75,
+          "end": 83,
+          "id": "a14"
+        },
+        {
+          "display": "for",
+          "category": "preposition",
+          "subtype": "preposition of duration",
+          "shortDefinition": "Preposition introducing how long a state lasted.",
+          "contextExplanation": "Begins the duration phrase 'for decades'.",
+          "rule": "Use 'for' with a span of time.",
+          "compare": "Compare with 'since the 1990s'.",
+          "examples": [
+            "It lasted for weeks.",
+            "She taught for decades."
+          ],
+          "start": 84,
+          "end": 87,
+          "id": "a15"
+        },
+        {
+          "display": "decades",
+          "category": "noun",
+          "subtype": "common noun, plural countable",
+          "shortDefinition": "Plural noun meaning multiple ten-year periods.",
+          "contextExplanation": "Object of 'for', emphasizing long-term environmental damage.",
+          "rule": "Plural nouns without numbers stress indefinite large quantities.",
+          "compare": "Compare with 'a decade' (10 years).",
+          "examples": [
+            "Cities grow over decades.",
+            "They waited decades."
+          ],
+          "start": 88,
+          "end": 95,
+          "id": "a16"
+        }
+      ]
+    }
+  ],
+  "length": "short",
+  "genre": "science"
+};
 
 // ---- Category -> CSS color variable ----
 const CATVAR = {
