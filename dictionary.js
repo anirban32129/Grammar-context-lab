@@ -478,6 +478,206 @@
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Grammar Explanation Translator (Bengali বাংলা + Hindi हिन्दी)
+     Automatically adds inline বাংলা & हिन्दी translations for every
+     .note-sec explanation inside #note across all 29 story lessons!
+     --------------------------------------------------------------------- */
+  var SENT_CACHE_PREFIX = "egcl.sxl.v1.";
+  var POS_GLOSS = {
+    "noun": {
+      bn: "বিশেষ্য (Noun) — ব্যক্তি, বস্তু, স্থান বা ধারণার নাম।",
+      hi: "संज्ञा (Noun) — किसी व्यक्ति, वस्तु, स्थान या भाव का नाम।"
+    },
+    "verb": {
+      bn: "ক্রিয়া (Verb) — কোনো কাজ, অবস্থা বা ঘটনা বোঝায়।",
+      hi: "क्रिया (Verb) — किसी काम, अवस्था या घटना को दर्शाती है।"
+    },
+    "adjective": {
+      bn: "বিশেষণ (Adjective) — Noun-এর দোষ, গুণ, সংখ্যা বা অবস্থা বর্ণনা করে।",
+      hi: "विशेषण (Adjective) — संज्ञा (Noun) के गुण, संख्या या अवस्था का वर्णन करता है।"
+    },
+    "adverb": {
+      bn: "ক্রিয়াবিশেষণ (Adverb) — কাজ কখন, কোথায় বা কীভাবে হচ্ছে তা বোঝায়।",
+      hi: "क्रिया-विशेषण (Adverb) — काम कब, कहाँ या कैसे हुआ, यह बताता है।"
+    },
+    "pronoun": {
+      bn: "সর্বনাম (Pronoun) — Noun-এর পরিবর্তে বসে (যেমন he, she, it, they)।",
+      hi: "सर्वनाम (Pronoun) — संज्ञा के स्थान पर आता है (जैसे he, she, it, they)।"
+    },
+    "preposition": {
+      bn: "পদান্বয়ী অব্যয় (Preposition) — স্থান, সময় বা সম্পর্ক বোঝায় (at, in, on, under)।",
+      hi: "संबंधबोधक अव्यय (Preposition) — स्थान, समय या संबंध दर्शाता है (at, in, on, under)।"
+    },
+    "conjunction": {
+      bn: "সংযোজক অব্যয় (Conjunction) — দুটি শব্দ বা বাক্য জোড়ে (and, but, because, although)।",
+      hi: "समुच्चयबोधक अव्यय (Conjunction) — दो शब्दों या वाक्यों को जोड़ता है (and, but, because, although)।"
+    },
+    "determiner": {
+      bn: "নির্দেশক (Determiner) — Noun-এর আগে বসে পরিমাণ বা নির্দিষ্টতা বোঝায় (a, an, the, this)।",
+      hi: "निर्धारक (Determiner) — संज्ञा से पहले आकर निश्चितता या मात्रा बताता है (a, an, the, this)।"
+    },
+    "article": {
+      bn: "আর্টিকেল (Article) — a, an, the দিয়ে নির্দিষ্ট বা অনির্দিষ্ট Noun বোঝায়।",
+      hi: "आर्टिकल (Article) — a, an, the द्वारा निश्चित या अनिश्चित संज्ञा बताता है।"
+    },
+    "interjection": {
+      bn: "আবেগসূচক অব্যয় (Interjection) — হঠাৎ আনন্দ, বিস্ময় বা অনুভূতি প্রকাশ করে।",
+      hi: "विस्मयादिबोधक (Interjection) — अचानक ख़ुशी, आश्चर्य या भावना व्यक्त करता है।"
+    }
+  };
+
+  function injectExpStyles() {
+    if (document.getElementById("egcl-exp-style")) return;
+    var css = [
+      ".egcl-exp-tr{margin-top:12px;padding:11px 12px;border-radius:12px;",
+      "background:rgba(255,255,255,0.78);border:1px solid rgba(31,75,74,0.16);}",
+      ".egcl-exp-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}",
+      ".egcl-exp-title{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#163736;font-weight:600;}",
+      ".egcl-exp-card{padding:8px 10px;border-radius:9px;margin-top:7px;font-size:13.5px;line-height:1.55;}",
+      ".egcl-exp-card.bn{background:rgba(15,118,110,0.08);border-left:3.5px solid #0f766e;}",
+      ".egcl-exp-card.hi{background:rgba(180,83,9,0.08);border-left:3.5px solid #b45309;}",
+      ".egcl-exp-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;}",
+      ".egcl-exp-pill{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:999px;}",
+      ".egcl-exp-card.bn .egcl-exp-pill{background:rgba(15,118,110,0.16);color:#0f5c56;}",
+      ".egcl-exp-card.hi .egcl-exp-pill{background:rgba(180,83,9,0.16);color:#92400e;}",
+      ".egcl-exp-line{margin:3px 0 0;color:#232320;}",
+      ".egcl-exp-line strong{font-weight:700;}",
+      ".egcl-exp-status{font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:10.5px;color:#4b4940;margin:4px 0 0;}"
+    ].join("");
+    var st = document.createElement("style");
+    st.id = "egcl-exp-style";
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function sentCacheKey(lang, text) {
+    var h = 5381, s = lang + "|" + text;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return SENT_CACHE_PREFIX + lang + "." + (h >>> 0).toString(36);
+  }
+  function getSentCache(lang, text) {
+    try { return localStorage.getItem(sentCacheKey(lang, text)) || ""; } catch (e) { return ""; }
+  }
+  function setSentCache(lang, text, val) {
+    try { if (val) localStorage.setItem(sentCacheKey(lang, text), val); } catch (e) {}
+  }
+
+  function translateSentence(text, lang) {
+    var clean = String(text || "").trim().slice(0, 480);
+    if (!clean) return Promise.resolve("");
+    var cached = getSentCache(lang, clean);
+    if (cached) return Promise.resolve(cached);
+
+    var gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(clean);
+    return fetch(gUrl)
+      .then(function (r) { if (!r.ok) throw new Error("gtx " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !Array.isArray(j[0])) throw new Error("bad gtx");
+        var out = j[0].map(function (seg) { return seg && seg[0] ? seg[0] : ""; }).join("").trim();
+        if (!out) throw new Error("empty gtx");
+        setSentCache(lang, clean, out);
+        return out;
+      })
+      .catch(function () {
+        var mUrl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=en|" + lang;
+        return fetch(mUrl)
+          .then(function (r) { if (!r.ok) throw new Error("mm " + r.status); return r.json(); })
+          .then(function (j) {
+            var out = j && j.responseData && j.responseData.translatedText ? String(j.responseData.translatedText).trim() : "";
+            if (!out || /MYMEMORY WARNING/i.test(out)) return "";
+            setSentCache(lang, clean, out);
+            return out;
+          })
+          .catch(function () { return ""; });
+      });
+  }
+
+  function getPosGloss(note, lang) {
+    var tags = note.querySelectorAll(".note-tags .tag");
+    for (var i = 0; i < tags.length; i++) {
+      var k = (tags[i].textContent || "").trim().toLowerCase();
+      if (POS_GLOSS[k]) return POS_GLOSS[k][lang];
+    }
+    return "";
+  }
+
+  function renderExpBlock(note) {
+    var secs = note.querySelectorAll(".note-sec");
+    if (!secs || !secs.length) return;
+    if (note.querySelector(".egcl-exp-tr")) return;
+
+    var items = [];
+    secs.forEach(function (sec) {
+      var h3 = sec.querySelector("h3");
+      var p = sec.querySelector("p");
+      if (h3 && p && (p.textContent || "").trim()) {
+        var lbl = (h3.textContent || "").trim();
+        if (/^(In short|In this sentence|Rule|Compare)$/i.test(lbl)) {
+          items.push({ label: lbl, text: (p.textContent || "").trim() });
+        }
+      }
+    });
+    if (!items.length) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "egcl-exp-tr";
+    var bnGloss = getPosGloss(note, "bn");
+    var hiGloss = getPosGloss(note, "hi");
+
+    wrap.innerHTML =
+      '<div class="egcl-exp-head">' +
+        '<span class="egcl-exp-title">Grammar Explanation · বাংলা &amp; हिन्दी</span>' +
+      '</div>' +
+      '<div class="egcl-exp-card bn">' +
+        '<div class="egcl-exp-card-top"><span class="egcl-exp-pill">বাংলা (Bengali)</span><button type="button" class="egcl-tr-speak" data-exp-speak="bn" title="Listen in Bengali">&#128266; শুনুন</button></div>' +
+        (bnGloss ? '<p class="egcl-exp-line"><strong>' + esc(bnGloss) + '</strong></p>' : '') +
+        '<div data-exp-body="bn"><p class="egcl-exp-status">অনুবাদ লোড হচ্ছে…</p></div>' +
+      '</div>' +
+      '<div class="egcl-exp-card hi">' +
+        '<div class="egcl-exp-card-top"><span class="egcl-exp-pill">हिन्दी (Hindi)</span><button type="button" class="egcl-tr-speak" data-exp-speak="hi" title="Listen in Hindi">&#128266; सुनें</button></div>' +
+        (hiGloss ? '<p class="egcl-exp-line"><strong>' + esc(hiGloss) + '</strong></p>' : '') +
+        '<div data-exp-body="hi"><p class="egcl-exp-status">अनुवाद लोड हो रहा है…</p></div>' +
+      '</div>';
+
+    var firstDict = note.querySelector(".egcl-dict");
+    if (firstDict) note.insertBefore(wrap, firstDict);
+    else note.appendChild(wrap);
+
+    var lblMap = {
+      bn: { "In short": "সংক্ষেপে", "In this sentence": "এই বাক্যে", "Rule": "নিয়ম", "Compare": "তুলনা" },
+      hi: { "In short": "संक्षेप में", "In this sentence": "इस वाक्य में", "Rule": "नियम", "Compare": "तुलना" }
+    };
+    var spokenText = { bn: bnGloss, hi: hiGloss };
+
+    ["bn", "hi"].forEach(function (lang) {
+      var bodyEl = wrap.querySelector('[data-exp-body="' + lang + '"]');
+      var speakBtn = wrap.querySelector('[data-exp-speak="' + lang + '"]');
+      Promise.all(items.map(function (it) {
+        return translateSentence(it.text, lang).then(function (tr) { return { label: it.label, tr: tr }; });
+      })).then(function (results) {
+        if (!wrap.isConnected) return;
+        var good = results.filter(function (r) { return r.tr; });
+        if (!good.length) {
+          bodyEl.innerHTML = '<p class="egcl-exp-status">' +
+            (lang === "bn" ? 'সম্পূর্ণ ব্যাখ্যার জন্য নিচে AI শিক্ষকে ট্যাপ করুন।' : 'पूरी व्याख्या के लिए नीचे AI शिक्षक पर टैप करें।') +
+            '</p>';
+          return;
+        }
+        bodyEl.innerHTML = good.map(function (r) {
+          var l = lblMap[lang][r.label] || r.label;
+          return '<p class="egcl-exp-line"><strong>' + esc(l) + ':</strong> ' + esc(r.tr) + '</p>';
+        }).join("");
+        spokenText[lang] = good.map(function (r) { return r.tr; }).join(". ");
+      });
+      if (speakBtn) {
+        speakBtn.addEventListener("click", function () {
+          if (spokenText[lang]) speakWord(spokenText[lang], "", LANG_META[lang].speech);
+        });
+      }
+    });
+  }
+
   function enhanceNotePanel() {
     var note = document.getElementById("note");
     if (!note) return;
@@ -492,18 +692,20 @@
     box.className = "egcl-dict";
     note.appendChild(box);
     runLookup(box, rawWord);
+    renderExpBlock(note);
   }
 
   function init() {
     var note = document.getElementById("note");
     if (!note) return;
     injectStyles();
+    injectExpStyles();
     var obs = new MutationObserver(enhanceNotePanel);
     obs.observe(note, { childList: true });
     enhanceNotePanel();
   }
 
-  window.EGCL_DICT = { lookup: lookup, translate: translate, speak: speakWord };
+  window.EGCL_DICT = { lookup: lookup, translate: translate, translateSentence: translateSentence, speak: speakWord };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {

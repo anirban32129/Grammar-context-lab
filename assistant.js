@@ -873,9 +873,97 @@
     handleQuery(query);
   };
 
+  /* Inline Bengali + Hindi grammar explanation translator for #stageCard
+     on prepositions.html (45 words) & conjunctions.html (31 words). */
+  var SXL_PREFIX = "egcl.sxl.v1.";
+  function sxlKey(lang, text) {
+    var h = 5381, s = lang + "|" + text;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return SXL_PREFIX + lang + "." + (h >>> 0).toString(36);
+  }
+  function liveTr(text, lang) {
+    var clean = String(text || "").trim().slice(0, 480);
+    if (!clean) return Promise.resolve("");
+    try {
+      var c = localStorage.getItem(sxlKey(lang, clean));
+      if (c) return Promise.resolve(c);
+    } catch (e) {}
+    var gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(clean);
+    return fetch(gUrl)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        var out = (j && Array.isArray(j[0])) ? j[0].map(function (seg) { return seg && seg[0] ? seg[0] : ""; }).join("").trim() : "";
+        if (!out) throw 0;
+        try { localStorage.setItem(sxlKey(lang, clean), out); } catch (e) {}
+        return out;
+      })
+      .catch(function () {
+        var mUrl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=en|" + lang;
+        return fetch(mUrl)
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (j) {
+            var out = (j && j.responseData && j.responseData.translatedText) ? String(j.responseData.translatedText).trim() : "";
+            if (!out || /MYMEMORY WARNING/i.test(out)) return "";
+            try { localStorage.setItem(sxlKey(lang, clean), out); } catch (e) {}
+            return out;
+          })
+          .catch(function () { return ""; });
+      });
+  }
+
+  function attachStageTranslator() {
+    var card = document.getElementById("stageCard");
+    var ruleEl = document.getElementById("stageRule");
+    var titleEl = document.getElementById("stageTitle");
+    if (!card || !ruleEl || !titleEl) return;
+
+    var box = document.createElement("div");
+    box.id = "egclStageTr";
+    box.style.cssText = "margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,0.78);border:1px solid rgba(31,75,74,0.14);font-size:13.5px;line-height:1.5;display:flex;flex-direction:column;gap:6px";
+    var anchor = ruleEl.parentElement && ruleEl.parentElement.parentElement === card ? ruleEl.parentElement : ruleEl;
+    anchor.insertAdjacentElement("afterend", box);
+
+    var lastKey = "";
+    function update() {
+      var title = (titleEl.textContent || "").trim();
+      var rule = (ruleEl.textContent || "").trim();
+      var sig = title + "::" + rule;
+      if (!rule || sig === lastKey) return;
+      lastKey = sig;
+
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+          '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#163736">Explanation · বাংলা &amp; हिन्दी</span>' +
+        '</div>' +
+        '<div data-st="bn" style="background:rgba(15,118,110,0.08);border-left:3px solid #0f766e;padding:6px 9px;border-radius:7px"><strong style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;color:#0f5c56">বাংলা:</strong> <span class="st-val">লোড হচ্ছে…</span></div>' +
+        '<div data-st="hi" style="background:rgba(180,83,9,0.08);border-left:3px solid #b45309;padding:6px 9px;border-radius:7px"><strong style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;color:#92400e">हिन्दी:</strong> <span class="st-val">लोड हो रहा है…</span></div>';
+
+      ["bn", "hi"].forEach(function (lang) {
+        liveTr(rule, lang).then(function (tr) {
+          if (sig !== lastKey) return;
+          var span = box.querySelector('[data-st="' + lang + '"] .st-val');
+          if (!span) return;
+          if (tr) {
+            span.textContent = tr;
+          } else {
+            span.textContent = lang === "bn"
+              ? "বিস্তারিত বাংলা ব্যাখ্যার জন্য নিচে AI শিক্ষকে ট্যাপ করুন।"
+              : "विस्तृत हिन्दी व्याख्या के लिए नीचे AI शिक्षक पर टैप करें।";
+          }
+        });
+      });
+    }
+
+    var obs = new MutationObserver(update);
+    obs.observe(ruleEl, { childList: true, subtree: true, characterData: true });
+    obs.observe(titleEl, { childList: true, subtree: true, characterData: true });
+    update();
+  }
+
   function init() {
     injectStyles();
     buildUI();
+    attachStageTranslator();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
