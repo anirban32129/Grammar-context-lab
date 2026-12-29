@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/prepositions.html" />
+<title>Prepositions Visual Guide — Animated Conditions &amp; Examples</title>
+<meta name="description" content="Learn 45 English prepositions grouped by Place, Movement, Time, and Cause/Manner — each with a custom live SVG animation showing the exact condition when to use it, contrast tips, real examples, and a quiz." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="Prepositions Visual Guide — Animated Conditions &amp; Examples" />
+<meta property="og:description" content="Tap any preposition of place, movement, time, or cause to watch a live animated diagram explaining exactly when to use it." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Prepositions Visual Guide — Animated Conditions &amp; Examples" />
+<meta name="twitter:description" content="45 prepositions with live animations, exact conditions, comparison tips, and a quiz." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.64); --ink:#232320; --ink-soft:#4b4940;
+    --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a; --pen-red:#b4463d;
+    --c-place:#1f4b4a; --c-move:#b4563d; --c-time:#b8822a; --c-cause:#6c4582;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.7);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.13), inset 0 1px 0 rgba(255,255,255,0.55);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.58;min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 14%, rgba(31,75,74,0.34), transparent 42%),
+      radial-gradient(circle at 90% 10%, rgba(227,167,62,0.34), transparent 44%),
+      radial-gradient(circle at 28% 86%, rgba(180,70,61,0.18), transparent 48%),
+      radial-gradient(circle at 88% 82%, rgba(108,69,130,0.16), transparent 44%),
+      linear-gradient(135deg, #e9e4d6 0%, #dbe7e4 46%, #f2e2c8 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.62);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:30}
+  .header-inner{max-width:1160px;margin:0 auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;color:#fff;font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;letter-spacing:.04em}
+  @keyframes brandShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  nav a{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);text-decoration:none;margin-left:16px;white-space:nowrap}
+  nav a:hover, nav a[aria-current="page"]{color:var(--teal-deep);font-weight:500}
+
+  main{max-width:1160px;margin:0 auto;padding:34px 24px 84px}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard-deep);margin:0 0 10px;font-weight:500}
+  h1{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);max-width:64ch;font-size:18px;margin:0 0 22px}
+
+  /* Toolbar: Filter chips + search */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+  .filters{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:var(--glass-border);background:rgba(255,255,255,0.48);color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;font-family:var(--font-mono);font-size:12px;transition:all .14s ease;white-space:nowrap}
+  .chip:hover{background:rgba(255,255,255,0.8);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--chip-c, var(--teal));border-color:var(--chip-c, var(--teal));color:#fff}
+  .search-wrap{position:relative;min-width:210px;flex:0 1 250px}
+  .search-input{
+    width:100%;padding:8px 13px;border-radius:999px;border:var(--glass-border);
+    background:rgba(255,255,255,0.68);font-family:var(--font-mono);font-size:12.5px;color:var(--ink);
+    outline:none;transition:border-color .14s ease,background .14s ease;
+  }
+  .search-input:focus{border-color:var(--teal);background:rgba(255,255,255,0.92)}
+
+  /* Side-by-side Interactive Studio */
+  .studio{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,0.98fr);gap:22px;align-items:start}
+
+  .list-col{display:flex;flex-direction:column;gap:16px}
+  .cat-panel{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-top:4px solid var(--c, var(--teal));
+    border-radius:18px;padding:16px 18px 18px;box-shadow:var(--glass-shadow);
+  }
+  .cat-panel[hidden]{display:none}
+  .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 11px}
+  .cat-head h2{font-family:var(--font-display);font-size:21px;margin:0;color:var(--ink)}
+  .cat-count{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--c, var(--teal));font-weight:600}
+  .cat-desc{font-size:13.5px;color:var(--ink-soft);margin:-4px 0 12px}
+
+  .prep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+  .prep-item{
+    text-align:left;border:1px solid rgba(35,35,32,0.12);background:rgba(255,255,255,0.62);
+    border-radius:12px;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;
+    transition:all .14s ease;color:var(--ink);font-family:var(--font-body);
+  }
+  .prep-item:hover{background:rgba(255,255,255,0.94);border-color:var(--c, var(--teal));transform:translateY(-1px)}
+  .prep-item[hidden]{display:none}
+  .prep-item[aria-pressed="true"]{
+    background:var(--c, var(--teal));border-color:var(--c, var(--teal));color:#fff;
+    box-shadow:0 6px 18px rgba(31,75,74,0.22);
+  }
+  .prep-item-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .prep-word{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.15}
+  .prep-chev{font-family:var(--font-mono);font-size:13px;opacity:.6}
+  .prep-mini{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);line-height:1.3}
+  .prep-item[aria-pressed="true"] .prep-mini{color:rgba(255,255,255,0.88)}
+
+  /* Right sticky live animation & explanation stage */
+  .stage-col{position:sticky;top:78px}
+  .stage-card{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-top:4px solid var(--sc, var(--teal));
+    border-radius:20px;padding:20px 22px 22px;box-shadow:0 14px 40px rgba(31,75,74,0.16), inset 0 1px 0 rgba(255,255,255,0.65);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .stage-badge{
+    font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+    padding:3px 10px;border-radius:999px;background:var(--sc, var(--teal));color:#fff;font-weight:500;
+  }
+  .stage-actions{display:flex;gap:6px}
+  .mini-btn{
+    font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:999px;
+    border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.75);color:var(--ink);
+    cursor:pointer;transition:all .14s ease;
+  }
+  .mini-btn:hover{border-color:var(--sc, var(--teal));background:#fff}
+
+  .stage-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .stage-title{font-family:var(--font-display);font-size:32px;line-height:1.05;margin:0;color:var(--sc, var(--teal-deep))}
+  .stage-short{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+
+  .anim-frame{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(31,75,74,0.16);
+    background:#fcfaf4;
+    background-image:radial-gradient(rgba(31,75,74,0.10) 1px, transparent 1px);
+    background-size:16px 16px;
+    aspect-ratio:18 / 11;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .anim-frame svg{width:100%;height:100%;display:block}
+  .anim-frame.is-paused *{animation-play-state:paused !important}
+  .anim-caption{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;
+    background:rgba(255,255,255,0.9);border:1px solid rgba(31,75,74,0.15);
+    color:var(--teal-deep);padding:2px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  .info-block{
+    background:rgba(255,255,255,0.58);border:1px solid rgba(255,255,255,0.82);
+    border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.5;
+  }
+  .info-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--sc, var(--teal-deep));font-weight:600;display:block;margin-bottom:3px}
+  .compare-box{
+    background:rgba(180,70,61,0.08);border-left:3px solid var(--pen-red);
+    border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.48;
+  }
+  .compare-box b{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--pen-red);display:block;margin-bottom:2px}
+  .cmp-jump{
+    display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+    font-family:var(--font-mono);font-size:11px;padding:2px 9px;border-radius:999px;
+    border:1px solid rgba(180,70,61,0.35);background:rgba(255,255,255,0.8);color:var(--pen-red);
+    cursor:pointer;
+  }
+  .cmp-jump:hover{background:#fff;border-color:var(--pen-red)}
+
+  .ex-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .ex-list li{
+    background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.82);
+    border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.45;
+  }
+  .hl{box-shadow:inset 0 -3px 0 0 var(--sc, var(--mustard));font-weight:600;padding:0 1px;border-radius:2px}
+
+  .practice-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 16px;border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;
+    font-family:var(--font-mono);font-size:12.5px;font-weight:500;transition:background .15s ease;
+  }
+  .practice-cta:hover{background:var(--teal-deep)}
+
+  /* AT / ON / IN Pyramid comparison */
+  .section-box{
+    margin-top:34px;background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-radius:20px;padding:24px 24px 26px;box-shadow:var(--glass-shadow);
+  }
+  .section-box h2{font-family:var(--font-display);font-size:25px;margin:0 0 6px}
+  .section-sub{color:var(--ink-soft);font-size:15px;margin:0 0 18px}
+  .pyramid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .pyr-card{background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.85);border-radius:15px;padding:16px 18px}
+  .pyr-card h3{font-family:var(--font-display);font-size:19px;margin:0 0 12px;text-align:center}
+  .pyr-tier{
+    margin:7px auto;padding:9px 12px;border-radius:11px;color:#fff;text-align:center;cursor:pointer;
+    transition:transform .14s ease,opacity .14s ease;border:none;display:block;font-family:var(--font-body);
+  }
+  .pyr-tier:hover{transform:scale(1.02);opacity:.95}
+  .pyr-tier strong{font-family:var(--font-mono);font-size:13px;letter-spacing:.05em;display:block}
+  .pyr-tier span{font-size:13px;opacity:.94}
+  .pyr-in{width:100%;background:#1f4b4a}
+  .pyr-on{width:84%;background:#b8822a}
+  .pyr-at{width:66%;background:#b4463d}
+
+  /* Quiz */
+  .quiz-q{font-size:18.5px;margin:0 0 12px;font-weight:600}
+  .quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}
+  .q-opt{
+    padding:10px 14px;border-radius:12px;border:1px solid rgba(35,35,32,0.18);
+    background:rgba(255,255,255,0.72);font-family:var(--font-mono);font-size:13px;color:var(--ink);
+    cursor:pointer;transition:all .14s ease;text-align:center;
+  }
+  .q-opt:hover:not(:disabled){border-color:var(--teal);background:#fff}
+  .q-opt.is-right{background:#1f4b4a;border-color:#1f4b4a;color:#fff}
+  .q-opt.is-wrong{background:#b4463d;border-color:#b4463d;color:#fff}
+  .quiz-fb{margin:12px 0 0;font-size:14.5px;color:var(--ink-soft);min-height:22px}
+  .quiz-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .quiz-score{font-family:var(--font-mono);font-size:12px;color:var(--teal-deep)}
+
+  /* ========= Crisp SVG Keyframe Animations ========= */
+  @keyframes bobIn{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes pulseRing{0%{r:10;opacity:.9}100%{r:34;opacity:0}}
+  @keyframes dropInto{0%,15%{transform:translate(-56px,-54px)}55%,82%{transform:translate(0,18px)}100%{transform:translate(-56px,-54px)}}
+  @keyframes popOutOf{0%,18%{transform:translate(0,18px)}58%,85%{transform:translate(58px,-54px)}100%{transform:translate(0,18px)}}
+  @keyframes hopOnto{0%,12%{transform:translate(-95px,44px)}42%{transform:translate(-25px,-42px)}68%,88%{transform:translate(22px,0)}100%{transform:translate(-95px,44px)}}
+  @keyframes slideOff{0%,15%{transform:translate(-18px,0)}52%{transform:translate(52px,0)}82%,100%{transform:translate(92px,58px)}}
+  @keyframes passThrough{0%{transform:translateX(-118px)}100%{transform:translateX(118px)}}
+  @keyframes arcOver{0%,8%{transform:translate(-98px,26px)}50%{transform:translate(0,-58px)}92%,100%{transform:translate(98px,26px)}}
+  @keyframes moveRight{0%{transform:translateX(-100px)}100%{transform:translateX(100px)}}
+  @keyframes moveLeft{0%{transform:translateX(95px)}100%{transform:translateX(-95px)}}
+  @keyframes orbitAround{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  @keyframes climbUp{0%,10%{transform:translate(-84px,48px)}30%{transform:translate(-44px,16px)}50%{transform:translate(-4px,-16px)}70%,92%{transform:translate(42px,-48px)}100%{transform:translate(-84px,48px)}}
+  @keyframes walkDown{0%,10%{transform:translate(42px,-48px)}30%{transform:translate(-4px,-16px)}50%{transform:translate(-44px,16px)}70%,92%{transform:translate(-84px,48px)}100%{transform:translate(42px,-48px)}}
+  @keyframes gentleFloat{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+  @keyframes swayX{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+  @keyframes sweepBar{0%{width:0}75%,100%{width:186px}}
+  @keyframes sweepShort{0%{width:0}75%,100%{width:110px}}
+  @keyframes drawLine{0%{stroke-dashoffset:200}70%,100%{stroke-dashoffset:0}}
+  @keyframes glowDot{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.18)}}
+  @keyframes bypassArc{0%,8%{transform:translate(-105px,0)}50%{transform:translate(0,-56px)}92%,100%{transform:translate(105px,0)}}
+  @keyframes fadeSwap{0%,40%{opacity:1}50%,90%{opacity:.3}100%{opacity:1}}
+  @keyframes handSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+  .a-bob{animation:bobIn 2.2s ease-in-out infinite}
+  .a-float{animation:gentleFloat 2.4s ease-in-out infinite}
+  .a-sway{animation:swayX 2.2s ease-in-out infinite}
+  .a-ring{animation:pulseRing 1.9s ease-out infinite}
+  .a-into{animation:dropInto 2.8s cubic-bezier(.4,0,.2,1) infinite}
+  .a-outof{animation:popOutOf 2.8s cubic-bezier(.4,0,.2,1) infinite}
+  .a-onto{animation:hopOnto 2.9s ease-in-out infinite}
+  .a-off{animation:slideOff 2.7s ease-in infinite}
+  .a-through{animation:passThrough 2.6s linear infinite}
+  .a-over{animation:arcOver 2.8s ease-in-out infinite}
+  .a-right{animation:moveRight 2.6s linear infinite}
+  .a-left{animation:moveLeft 2.6s linear infinite}
+  .a-orbit{transform-origin:180px 104px;animation:orbitAround 3.8s linear infinite}
+  .a-up{animation:climbUp 3.2s ease-in-out infinite}
+  .a-down{animation:walkDown 3.2s ease-in-out infinite}
+  .a-sweep{animation:sweepBar 2.8s ease-out infinite}
+  .a-sweepshort{animation:sweepShort 2.6s ease-out infinite}
+  .a-bypass{animation:bypassArc 3.0s ease-in-out infinite}
+  .a-glow{transform-box:fill-box;transform-origin:center;animation:glowDot 1.8s ease-in-out infinite}
+  .a-clock{transform-origin:180px 100px;animation:handSpin 6s linear infinite}
+
+  .empty-state{padding:18px;text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+  .empty-state[hidden]{display:none}
+
+  footer{max-width:1160px;margin:0 auto;padding:24px 24px 50px;border-top:var(--glass-border);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--teal-deep);text-decoration:none;margin-right:14px}
+
+  @media (prefers-reduced-motion:reduce){
+    .anim-frame *{animation:none !important}
+  }
+  @media (max-width:920px){
+    .studio{grid-template-columns:1fr}
+    .stage-col{position:static;order:-1}
+  }
+  @media (max-width:600px){
+    main{padding:24px 14px 64px}
+    .header-inner{padding:12px 14px}
+    nav a{margin-left:10px;font-size:12px}
+    .prep-list{grid-template-columns:1fr 1fr}
+    .stage-card{padding:16px}
+    .stage-title{font-size:27px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">EN</span>
+      <span class="brand-name">Grammar Context Lab</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Lessons</a>
+      <a href="parts-of-speech.html">Parts of Speech</a>
+      <a href="prepositions.html" aria-current="page">Prepositions</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Visual Grammar Guide · Animated</p>
+  <h1>Prepositions in Motion</h1>
+  <p class="lede">Pick any preposition from the grouped lists below to watch a live animated diagram beside it showing the <strong>exact condition</strong> for when to use it, common lookalikes to avoid, and real sentence examples.</p>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter preposition type">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All (45)</button>
+      <button type="button" class="chip" data-filter="place" style="--chip-c:var(--c-place)" aria-pressed="false">Place (14)</button>
+      <button type="button" class="chip" data-filter="move" style="--chip-c:var(--c-move)" aria-pressed="false">Movement (13)</button>
+      <button type="button" class="chip" data-filter="time" style="--chip-c:var(--c-time)" aria-pressed="false">Time (10)</button>
+      <button type="button" class="chip" data-filter="cause" style="--chip-c:var(--c-cause)" aria-pressed="false">Cause &amp; Manner (8)</button>
+    </div>
+    <div class="search-wrap">
+      <input type="search" id="prepSearch" class="search-input" placeholder="Search e.g. through, since…" aria-label="Search prepositions" />
+    </div>
+  </div>
+
+  <div class="studio">
+    <div class="list-col" id="listCol"></div>
+
+    <aside class="stage-col" aria-live="polite">
+      <div class="stage-card" id="stageCard">
+        <div class="stage-top">
+          <span class="stage-badge" id="stageBadge">Place &amp; Position</span>
+          <div class="stage-actions">
+            <button type="button" class="mini-btn" id="toggleAnimBtn">⏸ Pause</button>
+            <button type="button" class="mini-btn" id="replayAnimBtn">↻ Replay</button>
+          </div>
+        </div>
+
+        <div class="stage-title-row">
+          <h2 class="stage-title" id="stageTitle">in</h2>
+          <span class="stage-short" id="stageShort">inside an enclosed space</span>
+        </div>
+
+        <div class="anim-frame" id="animFrame"></div>
+
+        <div class="info-block">
+          <span class="info-lbl">When to use (condition)</span>
+          <div id="stageRule"></div>
+        </div>
+
+        <div class="compare-box">
+          <b>Don’t confuse with</b>
+          <div id="stageCompare"></div>
+          <button type="button" class="cmp-jump" id="cmpJumpBtn" hidden></button>
+        </div>
+
+        <div class="info-block" style="background:transparent;border:none;padding:0">
+          <span class="info-lbl">Examples in context</span>
+          <ul class="ex-list" id="stageExamples"></ul>
+        </div>
+
+        <a class="practice-cta" id="practiceLink" href="tools.html">Practice prepositions in stories &rarr;</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="empty-state" id="emptyState" hidden>No prepositions matched your search. Clear the search box to see all 45.</div>
+
+  <!-- AT / ON / IN Quick Comparison Pyramids -->
+  <section class="section-box" aria-label="AT ON IN Pyramid comparison">
+    <h2>The Classic AT / ON / IN Pyramid</h2>
+    <p class="section-sub">Click any layer to launch its live animation above. Broad spaces sit at the bottom; exact points sit at the tip.</p>
+    <div class="pyramid-grid">
+      <div class="pyr-card">
+        <h3>Place (Where?)</h3>
+        <button type="button" class="pyr-tier pyr-at" data-jump="at-place">
+          <strong>AT · Exact Point</strong>
+          <span>at the bus stop · at the door · at 22 Oak St</span>
+        </button>
+        <button type="button" class="pyr-tier pyr-on" data-jump="on-place">
+          <strong>ON · Surface / Line</strong>
+          <span>on the table · on the wall · on Main Street</span>
+        </button>
+        <button type="button" class="pyr-tier pyr-in" data-jump="in-place">
+          <strong>IN · Enclosed Area</strong>
+          <span>in the box · in India · in the kitchen</span>
+        </button>
+      </div>
+      <div class="pyr-card">
+        <h3>Time (When?)</h3>
+        <button type="button" class="pyr-tier pyr-at" data-jump="at-time">
+          <strong>AT · Exact Clock Time</strong>
+          <span>at 6:30 pm · at noon · at midnight</span>
+        </button>
+        <button type="button" class="pyr-tier pyr-on" data-jump="on-time">
+          <strong>ON · Days &amp; Dates</strong>
+          <span>on Monday · on July 4th · on my birthday</span>
+        </button>
+        <button type="button" class="pyr-tier pyr-in" data-jump="in-time">
+          <strong>IN · Months, Years, Seasons</strong>
+          <span>in June · in 2026 · in winter · in the morning</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Interactive Quiz -->
+  <section class="section-box" aria-label="Preposition practice quiz">
+    <h2>Quick Check Quiz</h2>
+    <p class="section-sub">Pick the right preposition for each condition — see instant feedback.</p>
+    <p class="quiz-q" id="quizQ"></p>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <p class="quiz-fb" id="quizFb"></p>
+    <div class="quiz-foot">
+      <span class="quiz-score" id="quizScore">Score: 0 / 0</span>
+      <button type="button" class="mini-btn" id="quizNextBtn">Next question &rarr;</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Lessons</a>
+    <a href="parts-of-speech.html">Parts of Speech</a>
+    <a href="sitemap.html">Sitemap</a>
+  </div>
+  <div>English Grammar Context Lab &middot; mathintphys.com</div>
+</footer>
+
+<script>
+(function(){
+  var CATS = {
+    place: { label: "Place & Position", color: "#1f4b4a", desc: "Tell where someone or something is located in space — no movement needed." },
+    move:  { label: "Movement & Direction", color: "#b4463d", desc: "Show a path, entry, exit, crossing, or direction of travel." },
+    time:  { label: "Time", color: "#b8822a", desc: "Pinpoint moments, days, spans, deadlines, and order on a timeline." },
+    cause: { label: "Cause, Manner & Agency", color: "#6c4582", desc: "Explain why, how, with what tool, by whom, or in place of what." }
+  };
+
+  /* Helper SVG primitives for clean, consistent animated scenes (viewBox 0 0 360 220) */
+  function defs(){
+    return '<defs>' +
+      '<marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b4463d"/></marker>' +
+      '<marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4b4a"/></marker>' +
+      '<marker id="arrM" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b8822a"/></marker>' +
+      '<marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6c4582"/></marker>' +
+    '</defs>';
+  }
+  function box(x,y,w,h,fill,stroke){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+(fill||'#e6dfd0')+'" stroke="'+(stroke||'#1f4b4a')+'" stroke-width="2.4"/>';
+  }
+  function ball(cx,cy,r,fill,cls){
+    return '<g class="'+(cls||'')+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'#b4463d')+'" stroke="#fff" stroke-width="2.2"/></g>';
+  }
+  function openBox(x,y,w,h){
+    return '<path d="M'+x+','+(y+20)+' L'+(x+22)+','+y+' L'+(x+w+22)+','+y+' L'+(x+w)+','+(y+20)+' Z" fill="rgba(31,75,74,0.12)" stroke="#1f4b4a" stroke-width="1.8"/>' +
+           '<rect x="'+x+'" y="'+(y+20)+'" width="'+w+'" height="'+h+'" rx="5" fill="rgba(31,75,74,0.09)" stroke="#1f4b4a" stroke-width="2.4"/>';
+  }
+  function timelineBase(y){
+    return '<line x1="36" y1="'+y+'" x2="324" y2="'+y+'" stroke="#4b4940" stroke-width="2.5" marker-end="url(#arrM)"/>' +
+           '<text x="36" y="'+(y+22)+'" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#4b4940">PAST</text>' +
+           '<text x="292" y="'+(y+22)+'" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#4b4940">NOW / →</text>';
+  }
+  function svg(inner, cap){
+    return '<svg viewBox="0 0 360 220" role="img" aria-label="'+cap+'">'+defs()+inner+'</svg><span class="anim-caption">'+cap+'</span>';
+  }
+
+  /* 45 Prepositions with unique animations & rich conditions */
+  var DATA = [
+    /* ===== PLACE & POSITION (14) ===== */
+    { id:"in-place", word:"in", cat:"place", mini:"inside enclosed space",
+      rule:"Use when something is enclosed inside walls, borders, containers, liquids, cities, or countries.",
+      cmp:"'at' marks an exact point; 'into' shows movement from outside to inside.", cmpId:"into",
+      ex:["The keys are **in** my pocket.","She lives **in** Kolkata.","There is milk **in** the glass."],
+      svg: function(){ return svg(
+        openBox(125,74,100,82) + ball(175,134,16,'#b4463d','a-bob') +
+        '<rect x="125" y="138" width="100" height="38" rx="4" fill="rgba(31,75,74,0.22)"/>',
+        "Enclosed inside a 3D space"
+      ); } },
+    { id:"on-place", word:"on", cat:"place", mini:"touching top surface",
+      rule:"Use when something rests directly on a surface (table, floor, wall, screen) or along a line/street.",
+      cmp:"'above' hovers with a gap; 'onto' shows movement ending on a surface.", cmpId:"above",
+      ex:["The mug is **on** the desk.","A photo hung **on** the wall.","The café is **on** Park Street."],
+      svg: function(){ return svg(
+        box(76,124,208,28,'#dfd7c5','#1f4b4a') +
+        '<ellipse cx="180" cy="124" rx="22" ry="5" fill="rgba(31,75,74,0.25)"/>' +
+        ball(180,104,18,'#b4463d','a-sway') +
+        '<line x1="150" y1="124" x2="210" y2="124" stroke="#e3a73e" stroke-width="3.5"/>',
+        "Contact with a flat surface"
+      ); } },
+    { id:"at-place", word:"at", cat:"place", mini:"exact point / address",
+      rule:"Use for a specific point on a map, doorway, bus stop, station, or exact street address.",
+      cmp:"'in' emphasizes being inside the building; 'at' treats it as one spot.", cmpId:"in-place",
+      ex:["Meet me **at** the bus stop.","Someone is **at** the door.","She waits **at** the corner."],
+      svg: function(){ return svg(
+        '<line x1="40" y1="124" x2="320" y2="124" stroke="#c8c2b4" stroke-width="4"/>' +
+        '<line x1="180" y1="40" x2="180" y2="182" stroke="#c8c2b4" stroke-width="4"/>' +
+        '<circle cx="180" cy="124" r="14" fill="none" stroke="#b4463d" stroke-width="2.5" class="a-ring"/>' +
+        '<circle cx="180" cy="124" r="11" fill="#b4463d" stroke="#fff" stroke-width="2.5"/>' +
+        '<text x="198" y="106" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">exact spot</text>',
+        "Pinpointing one exact location"
+      ); } },
+    { id:"under", word:"under", cat:"place", mini:"directly beneath / covered",
+      rule:"Use when something sits directly beneath (and often covered by) another object.",
+      cmp:"'below' is more general for lower height/level on a scale.", cmpId:"below",
+      ex:["The cat slept **under** the table.","She stood **under** an umbrella.","Keep shoes **under** the bed."],
+      svg: function(){ return svg(
+        '<rect x="92" y="72" width="176" height="22" rx="6" fill="#dfd7c5" stroke="#1f4b4a" stroke-width="2.4"/>' +
+        '<rect x="104" y="94" width="12" height="72" fill="#1f4b4a"/><rect x="244" y="94" width="12" height="72" fill="#1f4b4a"/>' +
+        ball(180,142,16,'#b4463d','a-sway'),
+        "Directly beneath a covering object"
+      ); } },
+    { id:"above", word:"above", cat:"place", mini:"higher, no contact",
+      rule:"Use when something is at a higher level than another object without touching it.",
+      cmp:"'over' often implies arching motion or covering directly across.", cmpId:"over",
+      ex:["A cloud drifted **above** the hill.","The clock hangs **above** the shelf.","Zero degrees is **above** freezing."],
+      svg: function(){ return svg(
+        box(130,132,100,40,'#dfd7c5','#1f4b4a') +
+        '<line x1="180" y1="88" x2="180" y2="128" stroke="#1f4b4a" stroke-dasharray="4 4" stroke-width="2"/>' +
+        ball(180,68,16,'#b8822a','a-float') +
+        '<text x="192" y="112" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">gap</text>',
+        "Higher level with clear space"
+      ); } },
+    { id:"below", word:"below", cat:"place", mini:"lower level / scale",
+      rule:"Use when something sits at a lower position or number on a vertical scale (temperatures, floors, headings).",
+      cmp:"'under' stresses being directly covered by something above.", cmpId:"under",
+      ex:["It dropped **below** zero.","Sign **below** the dotted line.","The valley lies **below** us."],
+      svg: function(){ return svg(
+        '<line x1="76" y1="90" x2="284" y2="90" stroke="#1f4b4a" stroke-dasharray="6 5" stroke-width="2.6"/>' +
+        '<text x="80" y="80" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">reference level</text>' +
+        '<line x1="180" y1="94" x2="180" y2="132" stroke="#b4463d" stroke-width="2" marker-end="url(#arrR)"/>' +
+        ball(180,152,15,'#b4463d','a-float'),
+        "Lower than a reference level"
+      ); } },
+    { id:"between", word:"between", cat:"place", mini:"middle of two things",
+      rule:"Use when something sits in the space separating two distinct objects, people, or times.",
+      cmp:"Use 'among' when surrounded by three or more items as a group.", cmpId:"among",
+      ex:["The key fell **between** two books.","I sit **between** Maya and Raj.","Open **between** 9 and 5."],
+      svg: function(){ return svg(
+        box(66,78,64,78,'#c8d8d6','#1f4b4a') + box(230,78,64,78,'#c8d8d6','#1f4b4a') +
+        ball(180,117,17,'#b4463d','a-bob') +
+        '<text x="98" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#1f4b4a">A</text>' +
+        '<text x="262" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#1f4b4a">B</text>',
+        "Separating exactly two items"
+      ); } },
+    { id:"among", word:"among", cat:"place", mini:"inside a group of 3+",
+      rule:"Use when something is surrounded by or part of a group of three or more people or things.",
+      cmp:"Use 'between' when pairing or separating two specific items.", cmpId:"between",
+      ex:["A cottage hid **among** the trees.","He stood **among** old friends.","Shared **among** four siblings."],
+      svg: function(){ return svg(
+        '<circle cx="118" cy="84" r="18" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<circle cx="180" cy="64" r="18" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<circle cx="242" cy="86" r="18" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<circle cx="132" cy="144" r="18" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<circle cx="228" cy="144" r="18" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2"/>' +
+        ball(180,116,15,'#b4463d','a-glow'),
+        "Surrounded by a group of 3+"
+      ); } },
+    { id:"behind", word:"behind", cat:"place", mini:"at the back side",
+      rule:"Use when an object is positioned farther back and partly hidden by another object.",
+      cmp:"Opposite of 'in front of'.", cmpId:"in-front-of",
+      ex:["The garden is **behind** the house.","Hide **behind** the sofa.","Wait **behind** the yellow line."],
+      svg: function(){ return svg(
+        ball(212,92,20,'#b4463d','a-sway') +
+        box(118,74,98,84,'rgba(218,229,227,0.92)','#1f4b4a') +
+        '<text x="167" y="120" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">FRONT</text>',
+        "Hidden at the rear side"
+      ); } },
+    { id:"in-front-of", word:"in front of", cat:"place", mini:"directly ahead of",
+      rule:"Use when someone or something faces or stands ahead of another object (closer to the viewer).",
+      cmp:"Opposite of 'behind'; note 'in front of' is always 3 separate words.", cmpId:"behind",
+      ex:["She parked **in front of** the shop.","Sit **in front of** the board.","He smiled **in front of** us."],
+      svg: function(){ return svg(
+        box(144,68,96,86,'#c8d8d6','#1f4b4a') +
+        '<text x="192" y="106" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">WALL</text>' +
+        ball(146,132,19,'#b4463d','a-bob'),
+        "Closer side, facing ahead"
+      ); } },
+    { id:"beside", word:"beside / next to", cat:"place", mini:"at the side of",
+      rule:"Use when two objects sit closely side by side.",
+      cmp:"Don't mix up 'beside' (next to) with 'besides' (in addition to).", cmpId:"near",
+      ex:["Sit **beside** the window.","The lamp is **next to** my bed.","He walked **beside** his dog."],
+      svg: function(){ return svg(
+        box(106,82,78,74,'#c8d8d6','#1f4b4a') + ball(216,119,18,'#b4463d','a-sway') +
+        '<text x="192" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1f4b4a">side by side</text>',
+        "Right next to the side"
+      ); } },
+    { id:"near", word:"near", cat:"place", mini:"close distance away",
+      rule:"Use when something is a short distance away (closer than 'far', not necessarily touching).",
+      cmp:"'next to' means immediately adjacent with nothing between.", cmpId:"beside",
+      ex:["We live **near** the station.","Don't stand **near** the edge.","A café **near** the river."],
+      svg: function(){ return svg(
+        box(82,82,66,70,'#c8d8d6','#1f4b4a') +
+        '<line x1="154" y1="117" x2="226" y2="117" stroke="#b8822a" stroke-dasharray="5 5" stroke-width="2.2"/>' +
+        '<text x="190" y="106" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b8822a">short gap</text>' +
+        ball(248,117,17,'#b4463d','a-bob'),
+        "Close by with a small gap"
+      ); } },
+    { id:"opposite", word:"opposite", cat:"place", mini:"directly facing across",
+      rule:"Use when two objects face each other across a street, table, or room.",
+      cmp:"'next to' is side-by-side; 'opposite' faces across a gap.", cmpId:"between",
+      ex:["The bank is **opposite** the park.","She sat **opposite** me at dinner.","Two doors **opposite** each other."],
+      svg: function(){ return svg(
+        '<rect x="150" y="34" width="60" height="148" fill="rgba(31,75,74,0.08)" stroke="#c8c2b4" stroke-dasharray="6 5"/>' +
+        box(68,84,64,58,'#c8d8d6','#1f4b4a') + box(228,84,64,58,'#f2dfb8','#b8822a') +
+        '<line x1="138" y1="113" x2="222" y2="113" stroke="#b4463d" stroke-width="2.2" marker-end="url(#arrR)"/>',
+        "Facing across a road or table"
+      ); } },
+    { id:"outside", word:"outside", cat:"place", mini:"beyond the boundary",
+      rule:"Use when something is positioned beyond the outer walls or border of an enclosed space.",
+      cmp:"Opposite of 'inside / in'.", cmpId:"in-place",
+      ex:["Kids played **outside** the house.","Wait **outside** the office.","Leave boots **outside**."],
+      svg: function(){ return svg(
+        openBox(90,74,98,82) +
+        ball(250,130,17,'#b4463d','a-bob') +
+        '<text x="250" y="96" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">exterior</text>',
+        "Beyond the enclosed boundary"
+      ); } },
+
+    /* ===== MOVEMENT & DIRECTION (12) ===== */
+    { id:"into", word:"into", cat:"move", mini:"moving from out → in",
+      rule:"Use with action verbs to show entry from the outside into an enclosed space.",
+      cmp:"'in' shows static location; 'into' shows entering movement.", cmpId:"in-place",
+      ex:["She jumped **into** the pool.","Walk **into** the room.","Pour tea **into** the cup."],
+      svg: function(){ return svg(
+        openBox(146,84,96,76) +
+        '<path d="M114,56 Q160,44 194,108" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(192,102,14,'#b4463d','a-into'),
+        "Entering an enclosed space"
+      ); } },
+    { id:"out-of", word:"out of", cat:"move", mini:"moving from in → out",
+      rule:"Use when something exits from inside a container, room, or area to the outside.",
+      cmp:"Opposite of 'into'.", cmpId:"into",
+      ex:["He ran **out of** the building.","Take a pen **out of** the bag.","Get **out of** the car."],
+      svg: function(){ return svg(
+        openBox(112,84,96,76) +
+        '<path d="M164,118 Q206,54 252,58" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(162,102,14,'#b4463d','a-outof'),
+        "Exiting from inside to outside"
+      ); } },
+    { id:"onto", word:"onto", cat:"move", mini:"moving onto a surface",
+      rule:"Use with motion verbs to show movement ending on top of a surface.",
+      cmp:"'on' shows already resting there; 'onto' shows the jump or climb up.", cmpId:"on-place",
+      ex:["The cat leaped **onto** the roof.","Step **onto** the stage.","Put it **onto** the tray."],
+      svg: function(){ return svg(
+        box(156,118,128,32,'#dfd7c5','#1f4b4a') +
+        '<path d="M84,142 Q128,46 206,102" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(180,98,14,'#b4463d','a-onto'),
+        "Landing onto a top surface"
+      ); } },
+    { id:"off", word:"off", cat:"move", mini:"moving away from surface",
+      rule:"Use when something leaves, slips, or detaches from a surface.",
+      cmp:"Opposite of 'onto'.", cmpId:"onto",
+      ex:["The book fell **off** the shelf.","Get **off** the train here.","Take your feet **off** the chair."],
+      svg: function(){ return svg(
+        box(76,112,130,28,'#dfd7c5','#1f4b4a') +
+        '<path d="M138,94 Q212,88 262,152" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(168,94,14,'#b4463d','a-off'),
+        "Leaving or slipping from a surface"
+      ); } },
+    { id:"through", word:"through", cat:"move", mini:"inside one side → out other",
+      rule:"Use for movement passing INSIDE a 3D space (tunnel, forest, pipe, doorway, crowd).",
+      cmp:"'across' crosses a flat 2D surface; 'through' passes inside a volume.", cmpId:"across",
+      ex:["The train sped **through** the tunnel.","Light shone **through** the window.","We hiked **through** the woods."],
+      svg: function(){ return svg(
+        '<rect x="128" y="64" width="104" height="84" rx="18" fill="rgba(31,75,74,0.16)" stroke="#1f4b4a" stroke-width="2.4"/>' +
+        ball(180,106,13,'#b4463d','a-through') +
+        '<rect x="148" y="64" width="64" height="84" fill="rgba(31,75,74,0.28)"/>' +
+        '<line x1="60" y1="106" x2="300" y2="106" stroke="#b4463d" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrR)"/>',
+        "Passing inside a 3D opening"
+      ); } },
+    { id:"across", word:"across", cat:"move", mini:"over a flat surface",
+      rule:"Use for going from one side to the opposite side of a flat 2D area (road, bridge, field, river).",
+      cmp:"'through' moves inside a tunnel/forest; 'across' stays on top.", cmpId:"through",
+      ex:["Walk **across** the bridge.","She swam **across** the lake.","He dashed **across** the street."],
+      svg: function(){ return svg(
+        '<rect x="92" y="114" width="176" height="44" rx="6" fill="#cfe2e0" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<line x1="56" y1="102" x2="304" y2="102" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(180,96,14,'#b4463d','a-right'),
+        "Crossing edge to edge on top"
+      ); } },
+    { id:"over", word:"over", cat:"move", mini:"arching above & across",
+      rule:"Use when something arches or moves higher directly across an obstacle.",
+      cmp:"'above' describes still height; 'over' highlights crossing/covering.", cmpId:"above",
+      ex:["The dog jumped **over** the fence.","A plane flew **over** the city.","Throw the ball **over** the wall."],
+      svg: function(){ return svg(
+        box(156,102,48,66,'#dfd7c5','#1f4b4a') +
+        '<path d="M68,140 Q180,22 292,140" fill="none" stroke="#b4463d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrR)"/>' +
+        ball(180,114,13,'#b4463d','a-over'),
+        "Arcing up and over an obstacle"
+      ); } },
+    { id:"along", word:"along", cat:"move", mini:"parallel beside a line",
+      rule:"Use for movement following the length of a path, road, river, coast, or line.",
+      cmp:"'across' crosses from side to side; 'along' follows the length.", cmpId:"across",
+      ex:["We strolled **along** the beach.","Trees grew **along** the road.","Run **along** the path."],
+      svg: function(){ return svg(
+        '<rect x="40" y="114" width="280" height="24" rx="8" fill="#dfd7c5" stroke="#1f4b4a" stroke-width="2"/>' +
+        '<line x1="56" y1="126" x2="304" y2="126" stroke="#b8822a" stroke-dasharray="10 8" stroke-width="2.4"/>' +
+        ball(180,94,13,'#b4463d','a-right'),
+        "Following the length of a path"
+      ); } },
+    { id:"around", word:"around", cat:"move", mini:"curving in a circle",
+      rule:"Use for circular movement encircling an obstacle or turning a corner.",
+      cmp:"Opposite of going straight 'through' the middle.", cmpId:"through",
+      ex:["Earth moves **around** the Sun.","Walk **around** the pond.","Turn **around** the corner."],
+      svg: function(){ return svg(
+        '<circle cx="180" cy="104" r="56" fill="none" stroke="#b4463d" stroke-dasharray="6 5" stroke-width="2"/>' +
+        '<circle cx="180" cy="104" r="24" fill="#c8d8d6" stroke="#1f4b4a" stroke-width="2.2"/>' +
+        '<g class="a-orbit"><circle cx="236" cy="104" r="11" fill="#b4463d" stroke="#fff" stroke-width="2"/></g>',
+        "Circling outside an object"
+      ); } },
+    { id:"toward", word:"toward(s)", cat:"move", mini:"moving closer to target",
+      rule:"Use to show direction headed closer to a person, place, or goal (you may not reach it yet).",
+      cmp:"'to' implies reaching the destination; 'toward' stresses direction.", cmpId:"away-from",
+      ex:["She walked **toward** the exit.","The ship sailed **towards** home.","Running **toward** the gate."],
+      svg: function(){ return svg(
+        box(248,74,56,74,'#c8d8d6','#1f4b4a') +
+        '<line x1="58" y1="111" x2="236" y2="111" stroke="#b4463d" stroke-width="2.4" marker-end="url(#arrR)"/>' +
+        ball(152,111,13,'#b4463d','a-right'),
+        "Heading closer to a destination"
+      ); } },
+    { id:"away-from", word:"away from", cat:"move", mini:"moving farther away",
+      rule:"Use when someone or something increases distance from a starting point.",
+      cmp:"Opposite of 'toward(s)'.", cmpId:"toward",
+      ex:["Step **away from** the fire.","Birds flew **away from** the noise.","He drifted **away from** town."],
+      svg: function(){ return svg(
+        box(58,74,56,74,'#c8d8d6','#1f4b4a') +
+        '<line x1="278" y1="111" x2="128" y2="111" stroke="#b4463d" stroke-width="2.4" marker-end="url(#arrR)" transform="scale(-1,1) translate(-406,0)"/>' +
+        ball(185,111,13,'#b4463d','a-left'),
+        "Increasing distance from origin"
+      ); } },
+    { id:"up", word:"up", cat:"move", mini:"from lower → higher",
+      rule:"Use for movement rising from a lower position to a higher one (stairs, hills, trees).",
+      cmp:"Opposite of 'down'.", cmpId:"down",
+      ex:["He climbed **up** the stairs.","Smoke rose **up** the chimney.","Drive **up** the steep hill."],
+      svg: function(){ return svg(
+        '<path d="M58,166 H120 V132 H178 V98 H236 V64 H296" fill="none" stroke="#1f4b4a" stroke-width="3.2"/>' +
+        ball(180,104,12,'#b4463d','a-up'),
+        "Ascending lower to higher"
+      ); } },
+    { id:"down", word:"down", cat:"move", mini:"from higher → lower",
+      rule:"Use for movement descending from a higher position to a lower one.",
+      cmp:"Opposite of 'up'.", cmpId:"up",
+      ex:["She walked **down** the stairs.","Rain rolled **down** the glass.","Ski **down** the slope."],
+      svg: function(){ return svg(
+        '<path d="M58,166 H120 V132 H178 V98 H236 V64 H296" fill="none" stroke="#1f4b4a" stroke-width="3.2"/>' +
+        ball(180,104,12,'#b4463d','a-down'),
+        "Descending higher to lower"
+      ); } },
+
+    /* ===== TIME (10) ===== */
+    { id:"at-time", word:"at", cat:"time", mini:"exact clock moment",
+      rule:"Use for exact clock times and fixed points like noon, midnight, dawn, and night.",
+      cmp:"Use 'on' for days/dates and 'in' for months/years.", cmpId:"on-time",
+      ex:["The train leaves **at** 6:30.","We meet **at** noon.","Stars shine **at** night."],
+      svg: function(){ return svg(
+        '<circle cx="180" cy="100" r="56" fill="#fff" stroke="#b8822a" stroke-width="3"/>' +
+        '<line x1="180" y1="100" x2="180" y2="62" stroke="#1f4b4a" stroke-width="4" stroke-linecap="round"/>' +
+        '<line x1="180" y1="100" x2="180" y2="52" stroke="#b4463d" stroke-width="2.4" stroke-linecap="round" class="a-clock"/>' +
+        '<circle cx="180" cy="100" r="5" fill="#b4463d"/>',
+        "One exact moment on the clock"
+      ); } },
+    { id:"on-time", word:"on", cat:"time", mini:"days & calendar dates",
+      rule:"Use with specific days of the week, exact calendar dates, and named single days.",
+      cmp:"Use 'at' for clock times and 'in' for entire months or years.", cmpId:"in-time",
+      ex:["See you **on** Monday.","My birthday is **on** June 12.","We rest **on** Sundays."],
+      svg: function(){ return svg(
+        box(106,42,148,124,'#fff','#b8822a') +
+        '<rect x="106" y="42" width="148" height="32" rx="8" fill="#b8822a"/>' +
+        '<text x="180" y="63" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#fff">JUNE</text>' +
+        '<rect x="158" y="96" width="44" height="40" rx="8" fill="#b4463d" class="a-glow"/>' +
+        '<text x="180" y="121" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="600" fill="#fff">12</text>',
+        "One specific day or date"
+      ); } },
+    { id:"in-time", word:"in", cat:"time", mini:"months, years & seasons",
+      rule:"Use for longer spans: months, seasons, years, centuries, and parts of the day (except 'at night').",
+      cmp:"Use 'on' for a single day/date; 'at' for an exact time.", cmpId:"at-time",
+      ex:["School starts **in** September.","She was born **in** 2012.","We read **in** the evening."],
+      svg: function(){ return svg(
+        timelineBase(116) +
+        '<rect x="92" y="88" width="168" height="22" rx="8" fill="rgba(31,75,74,0.28)" stroke="#1f4b4a" stroke-width="2" class="a-glow"/>' +
+        '<text x="176" y="76" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">month / year / season</text>',
+        "Inside a broad span of time"
+      ); } },
+    { id:"before", word:"before", cat:"time", mini:"earlier than event",
+      rule:"Use when something happens earlier than a reference time or event.",
+      cmp:"Opposite of 'after'.", cmpId:"after",
+      ex:["Wash hands **before** dinner.","Arrive **before** 9:00.","Think **before** you speak."],
+      svg: function(){ return svg(
+        timelineBase(118) +
+        '<line x1="210" y1="62" x2="210" y2="140" stroke="#1f4b4a" stroke-width="3"/>' +
+        '<text x="210" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">EVENT</text>' +
+        ball(126,102,13,'#b4463d','a-sway') +
+        '<text x="126" y="78" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">earlier</text>',
+        "Occurs earlier than a marker"
+      ); } },
+    { id:"after", word:"after", cat:"time", mini:"later than event",
+      rule:"Use when something happens later than a reference time or event.",
+      cmp:"Opposite of 'before'.", cmpId:"before",
+      ex:["Call me **after** class.","We slept **after** lunch.","**After** rain comes sun."],
+      svg: function(){ return svg(
+        timelineBase(118) +
+        '<line x1="146" y1="62" x2="146" y2="140" stroke="#1f4b4a" stroke-width="3"/>' +
+        '<text x="146" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">EVENT</text>' +
+        ball(232,102,13,'#b4463d','a-sway') +
+        '<text x="232" y="78" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">later</text>',
+        "Occurs later than a marker"
+      ); } },
+    { id:"during", word:"during", cat:"time", mini:"inside a named event",
+      rule:"Use with a noun naming an event or period to say something happened within that timeframe.",
+      cmp:"Use 'for' with a measured number ('for two hours'), NOT 'during two hours'.", cmpId:"for-time",
+      ex:["He fell asleep **during** the film.","Quiet **during** the exam.","We travel **during** summer."],
+      svg: function(){ return svg(
+        timelineBase(128) +
+        '<rect x="88" y="84" width="184" height="28" rx="8" fill="rgba(184,130,42,0.22)" stroke="#b8822a" stroke-width="2"/>' +
+        ball(180,98,10,'#b4463d','a-sway') +
+        '<text x="180" y="70" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#b8822a">during the movie</text>',
+        "Sometime inside a named event"
+      ); } },
+    { id:"for-time", word:"for", cat:"time", mini:"total length of time",
+      rule:"Use with a measured duration (two hours, three days, five years) to answer 'how long?'.",
+      cmp:"Use 'since' with a starting point ('since Monday'), NOT a length.", cmpId:"since",
+      ex:["I waited **for** an hour.","They stayed **for** six years.","Read **for** ten minutes."],
+      svg: function(){ return svg(
+        timelineBase(130) +
+        '<rect x="86" y="88" height="22" rx="7" fill="#1f4b4a" class="a-sweep"/>' +
+        '<text x="180" y="74" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">← 3 hours →</text>',
+        "Measures total duration"
+      ); } },
+    { id:"since", word:"since", cat:"time", mini:"from start point → now",
+      rule:"Use with a specific starting point (2020, Monday, 8 am) continuing up to now (perfect tenses).",
+      cmp:"Use 'for' for length ('for 5 years'); 'since' for start ('since 2021').", cmpId:"for-time",
+      ex:["It has rained **since** dawn.","I've lived here **since** 2019.","Awake **since** 6 am."],
+      svg: function(){ return svg(
+        timelineBase(130) +
+        '<circle cx="96" cy="99" r="9" fill="#b4463d"/>' +
+        '<text x="96" y="76" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">START</text>' +
+        '<rect x="96" y="92" height="14" rx="6" fill="#b4463d" class="a-sweep"/>',
+        "From one start point to now"
+      ); } },
+    { id:"until", word:"until / till", cat:"time", mini:"continues up to end",
+      rule:"Use for an ongoing action or state that continues nonstop right up to an ending limit.",
+      cmp:"'by' = finish on or before deadline; 'until' = keep doing up to the limit.", cmpId:"by-time",
+      ex:["Stay here **until** noon.","The shop is open **till** nine.","Wait **until** it stops."],
+      svg: function(){ return svg(
+        timelineBase(130) +
+        '<rect x="64" y="92" height="16" rx="6" fill="#b8822a" class="a-sweep"/>' +
+        '<line x1="252" y1="62" x2="252" y2="142" stroke="#b4463d" stroke-width="4"/>' +
+        '<text x="252" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#b4463d">STOP</text>',
+        "Continues nonstop until wall"
+      ); } },
+    { id:"by-time", word:"by", cat:"time", mini:"on or before deadline",
+      rule:"Use for a deadline — the action must finish at some point AT OR BEFORE that time.",
+      cmp:"'until' lasts up to the end; 'by' marks the latest completion moment.", cmpId:"until",
+      ex:["Finish **by** Friday.","Be home **by** 8 pm.","Send it **by** noon."],
+      svg: function(){ return svg(
+        timelineBase(130) +
+        '<line x1="264" y1="58" x2="264" y2="142" stroke="#1f4b4a" stroke-width="3.5"/>' +
+        '<polygon points="264,58 292,68 264,78" fill="#b4463d"/>' +
+        ball(192,102,12,'#1f4b4a','a-right') +
+        '<text x="192" y="76" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#1f4b4a">done ≤ flag</text>',
+        "Completed on or before deadline"
+      ); } },
+
+    /* ===== CAUSE, MANNER & AGENCY (8) ===== */
+    { id:"because-of", word:"because of", cat:"cause", mini:"reason (noun phrase)",
+      rule:"Use before a NOUN phrase to state the direct cause or reason for something.",
+      cmp:"Use 'because' (no 'of') before a full clause with a subject + verb.", cmpId:"thanks-to",
+      ex:["Delayed **because of** heavy fog.","Canceled **because of** rain.","Proud **because of** you."],
+      svg: function(){ return svg(
+        box(48,80,96,58,'#ece3f2','#6c4582') +
+        '<text x="96" y="113" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#6c4582">CAUSE</text>' +
+        '<line x1="150" y1="109" x2="210" y2="109" stroke="#6c4582" stroke-width="3" marker-end="url(#arrP)"/>' +
+        box(218,80,96,58,'#dce8e6','#1f4b4a') +
+        '<text x="266" y="113" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4b4a">EFFECT</text>',
+        "Direct cause → effect"
+      ); } },
+    { id:"thanks-to", word:"thanks to", cat:"cause", mini:"positive cause / credit",
+      rule:"Use to give credit to the helpful person or reason that made a good outcome happen.",
+      cmp:"'because of' is neutral; 'thanks to' is grateful (or playfully ironic).", cmpId:"because-of",
+      ex:["We won **thanks to** her idea.","On time **thanks to** the shortcut.","Safe **thanks to** seatbelts."],
+      svg: function(){ return svg(
+        '<circle cx="110" cy="108" r="32" fill="#e3f1ea" stroke="#1f4b4a" stroke-width="2.4"/>' +
+        '<text x="110" y="113" text-anchor="middle" font-size="22">★</text>' +
+        '<line x1="148" y1="108" x2="212" y2="108" stroke="#1f4b4a" stroke-width="3" marker-end="url(#arrT)"/>' +
+        box(220,82,92,52,'#f7ecd6','#b8822a') +
+        '<text x="266" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#b8822a">GOOD RESULT</text>',
+        "Credit for a helpful outcome"
+      ); } },
+    { id:"in-spite-of", word:"in spite of", cat:"cause", mini:"contrast (noun phrase)",
+      rule:"Use before a noun/gerund to mean 'even with this obstacle' (same as 'despite', never 'despite of').",
+      cmp:"Use 'although' before a full subject + verb clause.", cmpId:"because-of",
+      ex:["**In spite of** the storm, they sailed.","He smiled **despite** the pain.","Finished **in spite of** delays."],
+      svg: function(){ return svg(
+        '<rect x="160" y="88" width="40" height="72" rx="6" fill="#dfd7c5" stroke="#b4463d" stroke-width="2.4"/>' +
+        '<text x="180" y="128" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#b4463d">WALL</text>' +
+        '<path d="M68,128 Q180,26 292,128" fill="none" stroke="#6c4582" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrP)"/>' +
+        ball(180,128,12,'#6c4582','a-bypass'),
+        "Succeeding right past an obstacle"
+      ); } },
+    { id:"with", word:"with", cat:"cause", mini:"tool / company / having",
+      rule:"Use to show the tool/instrument used, who accompanies you, or a feature something has.",
+      cmp:"'by' names the agent/method; 'with' names the physical tool.", cmpId:"without",
+      ex:["Cut it **with** scissors.","Came **with** my sister.","A house **with** blue shutters."],
+      svg: function(){ return svg(
+        '<circle cx="148" cy="108" r="24" fill="#dce8e6" stroke="#1f4b4a" stroke-width="2.4"/>' +
+        '<circle cx="206" cy="108" r="24" fill="#ece3f2" stroke="#6c4582" stroke-width="2.4"/>' +
+        '<text x="177" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#1f4b4a">joined together</text>',
+        "Together / using a tool"
+      ); } },
+    { id:"without", word:"without", cat:"cause", mini:"lacking / absent",
+      rule:"Use when something is missing, absent, or not used.",
+      cmp:"Opposite of 'with'.", cmpId:"with",
+      ex:["Tea **without** sugar.","Left **without** saying goodbye.","Don't drive **without** lights."],
+      svg: function(){ return svg(
+        '<circle cx="132" cy="108" r="26" fill="#dce8e6" stroke="#1f4b4a" stroke-width="2.4"/>' +
+        '<circle cx="228" cy="108" r="26" fill="none" stroke="#b4463d" stroke-width="2.4" stroke-dasharray="6 5"/>' +
+        '<line x1="210" y1="90" x2="246" y2="126" stroke="#b4463d" stroke-width="2.6"/>',
+        "Absent or missing item"
+      ); } },
+    { id:"by-agent", word:"by", cat:"cause", mini:"doer (passive) / method",
+      rule:"Use to name the doer in a passive sentence, transport mode, or method ('by + -ing').",
+      cmp:"Use 'with' for a handheld tool ('cut with a knife'), 'by' for agent ('written by Maya').", cmpId:"with",
+      ex:["Written **by** Oscar Wilde.","Travel **by** train.","Learn **by** practicing."],
+      svg: function(){ return svg(
+        '<circle cx="96" cy="108" r="24" fill="#ece3f2" stroke="#6c4582" stroke-width="2.4"/>' +
+        '<text x="96" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#6c4582">DOER</text>' +
+        '<line x1="126" y1="108" x2="218" y2="108" stroke="#6c4582" stroke-width="2.8" marker-end="url(#arrP)"/>' +
+        box(228,84,84,48,'#dce8e6','#1f4b4a') +
+        '<text x="270" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#1f4b4a">ACTION</text>',
+        "Agent performing the action"
+      ); } },
+    { id:"instead-of", word:"instead of", cat:"cause", mini:"replacement / swap",
+      rule:"Use before a noun or gerund to show one option replaces another rejected option.",
+      cmp:"'instead' alone sits at the end of a sentence with no object.", cmpId:"with",
+      ex:["Walk **instead of** driving.","Tea **instead of** coffee.","Choose calm **instead of** anger."],
+      svg: function(){ return svg(
+        box(60,82,88,52,'rgba(180,70,61,0.12)','#b4463d') +
+        '<text x="104" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#b4463d" text-decoration="line-through">A</text>' +
+        '<path d="M154,96 Q180,68 206,96" fill="none" stroke="#1f4b4a" stroke-width="2.4" marker-end="url(#arrT)"/>' +
+        box(212,82,88,52,'#dce8e6','#1f4b4a') +
+        '<text x="256" y="112" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#1f4b4a">B ✓</text>',
+        "Replacing option A with B"
+      ); } },
+    { id:"about", word:"about", cat:"cause", mini:"topic / subject of talk",
+      rule:"Use after verbs like talk, think, read, worry, or write to introduce the topic.",
+      cmp:"Can also mean 'approximately' before numbers ('about 20 minutes').", cmpId:"by-agent",
+      ex:["A book **about** space.","Stop worrying **about** tomorrow.","Tell me **about** your trip."],
+      svg: function(){ return svg(
+        '<circle cx="102" cy="126" r="22" fill="#ece3f2" stroke="#6c4582" stroke-width="2.2"/>' +
+        '<rect x="148" y="54" width="144" height="72" rx="22" fill="#fff" stroke="#6c4582" stroke-width="2.4" class="a-float"/>' +
+        '<text x="220" y="95" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="600" fill="#6c4582">TOPIC</text>',
+        "Introducing the subject/topic"
+      ); } }
+  ];
+
+  // Note: data count = 14 place + 13 move + 10 time + 8 cause = 45? Let's recount dynamically!
+  var totalCount = DATA.length;
+  var counts = { place:0, move:0, time:0, cause:0 };
+  DATA.forEach(function(d){ counts[d.cat]++; });
+  document.querySelector('[data-filter="all"]').textContent = "All (" + totalCount + ")";
+  document.querySelector('[data-filter="place"]').textContent = "Place (" + counts.place + ")";
+  document.querySelector('[data-filter="move"]').textContent = "Movement (" + counts.move + ")";
+  document.querySelector('[data-filter="time"]').textContent = "Time (" + counts.time + ")";
+  document.querySelector('[data-filter="cause"]').textContent = "Cause & Manner (" + counts.cause + ")";
+
+  var listCol = document.getElementById("listCol");
+  var stageCard = document.getElementById("stageCard");
+  var stageBadge = document.getElementById("stageBadge");
+  var stageTitle = document.getElementById("stageTitle");
+  var stageShort = document.getElementById("stageShort");
+  var animFrame = document.getElementById("animFrame");
+  var stageRule = document.getElementById("stageRule");
+  var stageCompare = document.getElementById("stageCompare");
+  var cmpJumpBtn = document.getElementById("cmpJumpBtn");
+  var stageExamples = document.getElementById("stageExamples");
+  var toggleAnimBtn = document.getElementById("toggleAnimBtn");
+  var replayAnimBtn = document.getElementById("replayAnimBtn");
+  var emptyState = document.getElementById("emptyState");
+  var searchEl = document.getElementById("prepSearch");
+  var practiceLink = document.getElementById("practiceLink");
+
+  var activeId = DATA[0].id;
+  var activeFilter = "all";
+  var paused = false;
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function fmtEx(s){
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+  }
+
+  function buildLists(){
+    var html = "";
+    ["place","move","time","cause"].forEach(function(cat){
+      var meta = CATS[cat];
+      var items = DATA.filter(function(d){ return d.cat === cat; });
+      html += '<section class="cat-panel" data-cat="'+cat+'" style="--c:'+meta.color+'">' +
+        '<div class="cat-head"><h2>'+meta.label+'</h2><span class="cat-count">'+items.length+' words</span></div>' +
+        '<p class="cat-desc">'+meta.desc+'</p>' +
+        '<div class="prep-list">' +
+        items.map(function(d){
+          return '<button type="button" class="prep-item" data-id="'+d.id+'" data-cat="'+cat+'" data-search="'+esc((d.word+" "+d.mini+" "+d.rule).toLowerCase())+'" aria-pressed="'+(d.id===activeId)+'">' +
+            '<span class="prep-item-top"><span class="prep-word">'+esc(d.word)+'</span><span class="prep-chev">&rsaquo;</span></span>' +
+            '<span class="prep-mini">'+esc(d.mini)+'</span>' +
+          '</button>';
+        }).join("") + '</div></section>';
+    });
+    listCol.innerHTML = html;
+
+    listCol.querySelectorAll(".prep-item").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        selectPrep(btn.dataset.id, window.innerWidth <= 920);
+      });
+    });
+  }
+
+  function selectPrep(id, scrollStage){
+    var item = DATA.find(function(d){ return d.id === id; });
+    if (!item) return;
+    activeId = id;
+    var meta = CATS[item.cat];
+    stageCard.style.setProperty("--sc", meta.color);
+    stageBadge.textContent = meta.label;
+    stageTitle.textContent = item.word;
+    stageShort.textContent = item.mini;
+    animFrame.innerHTML = item.svg();
+    stageRule.textContent = item.rule;
+    stageCompare.textContent = item.cmp;
+
+    var target = DATA.find(function(d){ return d.id === item.cmpId; });
+    if (target) {
+      cmpJumpBtn.hidden = false;
+      cmpJumpBtn.textContent = "Compare with '" + target.word + "' →";
+      cmpJumpBtn.onclick = function(){ selectPrep(target.id, false); };
+    } else {
+      cmpJumpBtn.hidden = true;
+    }
+
+    stageExamples.innerHTML = item.ex.map(function(s){ return "<li>"+fmtEx(s)+"</li>"; }).join("");
+    listCol.querySelectorAll(".prep-item").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false");
+    });
+    if (scrollStage) stageCard.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  function applyFilters(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    var anyVisible = false;
+    listCol.querySelectorAll(".cat-panel").forEach(function(panel){
+      var catOk = (activeFilter === "all" || panel.dataset.cat === activeFilter);
+      var visibleInCat = 0;
+      panel.querySelectorAll(".prep-item").forEach(function(btn){
+        var match = catOk && (!q || btn.dataset.search.indexOf(q) !== -1);
+        btn.hidden = !match;
+        if (match) visibleInCat++;
+      });
+      panel.hidden = (visibleInCat === 0);
+      if (visibleInCat > 0) anyVisible = true;
+    });
+    emptyState.hidden = anyVisible;
+  }
+
+  document.querySelectorAll(".chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      activeFilter = ch.dataset.filter;
+      document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c===ch ? "true":"false"); });
+      applyFilters();
+    });
+  });
+  searchEl.addEventListener("input", applyFilters);
+
+  toggleAnimBtn.addEventListener("click", function(){
+    paused = !paused;
+    animFrame.classList.toggle("is-paused", paused);
+    toggleAnimBtn.textContent = paused ? "▶ Play" : "⏸ Pause";
+  });
+  replayAnimBtn.addEventListener("click", function(){
+    var cur = animFrame.innerHTML;
+    animFrame.innerHTML = "";
+    void animFrame.offsetWidth;
+    animFrame.innerHTML = cur;
+    paused = false;
+    animFrame.classList.remove("is-paused");
+    toggleAnimBtn.textContent = "⏸ Pause";
+  });
+
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click", function(){ selectPrep(b.dataset.jump, true); });
+  });
+
+  practiceLink.addEventListener("click", function(){
+    try {
+      localStorage.setItem("egcl.focus", JSON.stringify(["preposition"]));
+      localStorage.removeItem("egcl.subtypes");
+    } catch(e){}
+  });
+
+  /* Quick Check Quiz */
+  var QUIZ = [
+    { q: "The cat jumped ____ the open window into the garden.", opts: ["in", "through", "between", "since"], ans: "through", why: "Use 'through' for movement passing inside an opening from one side to the other." },
+    { q: "She has been studying French ____ 2022.", opts: ["for", "since", "during", "until"], ans: "since", why: "2022 is a specific starting point continuing to now → 'since'." },
+    { q: "He poured cold milk ____ the tall glass.", opts: ["in", "into", "onto", "on"], ans: "into", why: "Pouring shows movement from outside to inside an enclosed container → 'into'." },
+    { q: "Please submit your report ____ Friday at 5 pm.", opts: ["until", "by", "since", "for"], ans: "by", why: "'by' marks a deadline (on or before Friday at 5 pm)." },
+    { q: "The ball rolled ____ the road to the other side.", opts: ["among", "across", "in front of", "during"], ans: "across", why: "'across' describes traveling edge-to-edge over a flat surface." },
+    { q: "They canceled the picnic ____ the heavy rain.", opts: ["in spite of", "because of", "instead of", "without"], ans: "because of", why: "'because of' introduces a direct cause before a noun phrase." }
+  ];
+  var qi = 0, score = 0, answered = 0;
+  var qEl = document.getElementById("quizQ");
+  var qOpts = document.getElementById("quizOpts");
+  var qFb = document.getElementById("quizFb");
+  var qScore = document.getElementById("quizScore");
+  var qNext = document.getElementById("quizNextBtn");
+
+  function renderQuiz(){
+    var cur = QUIZ[qi];
+    qEl.textContent = (qi+1) + ". " + cur.q;
+    qFb.textContent = "";
+    qOpts.innerHTML = cur.opts.map(function(o){
+      return '<button type="button" class="q-opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>';
+    }).join("");
+    qOpts.querySelectorAll(".q-opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        var pick = b.dataset.opt;
+        answered++;
+        var ok = pick === cur.ans;
+        if (ok) score++;
+        qOpts.querySelectorAll(".q-opt").forEach(function(x){
+          x.disabled = true;
+          if (x.dataset.opt === cur.ans) x.classList.add("is-right");
+          else if (x === b && !ok) x.classList.add("is-wrong");
+        });
+        qFb.textContent = (ok ? "✓ Correct! " : "✗ Not quite — ") + cur.why;
+        qScore.textContent = "Score: " + score + " / " + answered;
+      });
+    });
+    qNext.textContent = qi === QUIZ.length - 1 ? "Restart quiz ↻" : "Next question →";
+  }
+  qNext.addEventListener("click", function(){
+    if (qi === QUIZ.length - 1) { qi = 0; score = 0; answered = 0; qScore.textContent = "Score: 0 / 0"; }
+    else qi++;
+    renderQuiz();
+  });
+
+  buildLists();
+  selectPrep("in-place", false);
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
