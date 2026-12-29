@@ -359,6 +359,25 @@
     .stage-card{padding:16px}
     .stage-title{font-size:27px}
   }
+
+  .story-videos{margin:0 0 28px}
+  .sv-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .sv-head h2{font-family:var(--font-display);font-size:23px;margin:0;color:var(--ink)}
+  .sv-head span{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft)}
+  .sv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:720px){.sv-grid{grid-template-columns:1fr}}
+  .sv-card{background:rgba(255,255,255,0.74);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.82);border-top:4px solid var(--svc,#1f4b4a);border-radius:16px;padding:12px;box-shadow:0 8px 24px rgba(31,75,74,0.10)}
+  .sv-card video{width:100%;aspect-ratio:16/9;border-radius:10px;display:block;background:#161918;object-fit:cover;margin-bottom:9px}
+  .sv-badge{font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--svc,#1f4b4a);font-weight:700;display:block;margin-bottom:3px}
+  .sv-card h3{font-family:var(--font-display);font-size:18px;margin:0 0 4px;line-height:1.2}
+  .sv-card p{font-size:13.5px;line-height:1.45;margin:0 0 8px;color:var(--ink-soft)}
+  .sv-btns{display:flex;flex-wrap:wrap;gap:5px}
+  .sv-btn{font-family:var(--font-mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid rgba(31,75,74,0.25);background:#fff;color:#163736;cursor:pointer}
+  .sv-btn:hover{background:#1f4b4a;color:#fff;border-color:#1f4b4a}
+  .sv-btn.bn{border-color:rgba(123,71,145,0.32);color:#5a2e6d}
+  .sv-btn.bn:hover{background:#7b4791;color:#fff}
+  .sv-btn.hi{border-color:rgba(184,130,42,0.4);color:#8f6118}
+  .sv-btn.hi:hover{background:#b8822a;color:#fff}
 </style>
 </head>
 <body>
@@ -387,7 +406,64 @@
   <h1>Prepositions in Motion</h1>
   <p class="lede">Pick any preposition from the grouped lists below to watch a live animated diagram beside it showing the <strong>exact condition</strong> for when to use it, common lookalikes to avoid, and real sentence examples.</p>
 
+  <section class="story-videos" aria-label="Real-Life Story Videos (4 Categories · Audio + Subtitles)">
+    <div class="sv-head"><h2>Real-Life Story Videos (4 Categories · Audio + Subtitles)</h2><span>Tap play · Indian English voiceover</span></div>
+    <div class="sv-grid">
+      <article class="sv-card" style="--svc:#1f4b4a">
+        <video controls playsinline preload="none" poster="videos/p01-place.jpg?v=3">
+          <source src="videos/p01-place.mp4?v=3" type="video/mp4" />
+        </video>
+        <span class="sv-badge">Prepositions · Place &amp; Position</span>
+        <h3>Where Is Meera?</h3>
+        <p>Use &#x27;at&#x27; for the whole place as one pin (&#x27;at home&#x27;), &#x27;in&#x27; when zooming inside walls, &#x27;on&#x27; for touching a surface, and &#x27;under&#x27; for directly beneath.</p>
+        <div class="sv-btns">
+          <button type="button" class="sv-btn" onclick="window.egclAsk('at vs in','en')">AI EN</button>
+          <button type="button" class="sv-btn bn" onclick="window.egclAsk('at vs in','bn')">বাংলা</button>
+          <button type="button" class="sv-btn hi" onclick="window.egclAsk('at vs in','hi')">हिन्दी</button>
+        </div>
+      </article>
+      <article class="sv-card" style="--svc:#b4463d">
+        <video controls playsinline preload="none" poster="videos/p02-movement.jpg?v=3">
+          <source src="videos/p02-movement.mp4?v=3" type="video/mp4" />
+        </video>
+        <span class="sv-badge">Prepositions · Movement &amp; Direction</span>
+        <h3>The Shortcut Through the Park</h3>
+        <p>Movement prepositions track motion from point A to point B — whether crossing a flat street, passing inside trees, or going over a bridge.</p>
+        <div class="sv-btns">
+          <button type="button" class="sv-btn" onclick="window.egclAsk('across vs through','en')">AI EN</button>
+          <button type="button" class="sv-btn bn" onclick="window.egclAsk('across vs through','bn')">বাংলা</button>
+          <button type="button" class="sv-btn hi" onclick="window.egclAsk('across vs through','hi')">हिन्दी</button>
+        </div>
+      </article>
+      <article class="sv-card" style="--svc:#b8822a">
+        <video controls playsinline preload="none" poster="videos/p03-time.jpg?v=3">
+          <source src="videos/p03-time.mp4?v=3" type="video/mp4" />
+        </video>
+        <span class="sv-badge">Prepositions · Time</span>
+        <h3>A Day Around the Clock</h3>
+        <p>English sizes time like a pyramid: sharp clock times take &#x27;at&#x27;, single days/dates take &#x27;on&#x27;, and big blocks like months or seasons take &#x27;in&#x27;.</p>
+        <div class="sv-btns">
+          <button type="button" class="sv-btn" onclick="window.egclAsk('since vs for','en')">AI EN</button>
+          <button type="button" class="sv-btn bn" onclick="window.egclAsk('since vs for','bn')">বাংলা</button>
+          <button type="button" class="sv-btn hi" onclick="window.egclAsk('since vs for','hi')">हिन्दी</button>
+        </div>
+      </article>
+      <article class="sv-card" style="--svc:#7b4791">
+        <video controls playsinline preload="none" poster="videos/p04-cause-manner.jpg?v=3">
+          <source src="videos/p04-cause-manner.mp4?v=3" type="video/mp4" />
+        </video>
+        <span class="sv-badge">Prepositions · Cause &amp; Manner</span>
+        <h3>Built With Patience</h3>
+        <p>Not every preposition shows place or time! These explain HOW something is made (&#x27;with&#x27;, &#x27;by&#x27;), WHY (&#x27;because of&#x27;), or against odds (&#x27;despite&#x27;).</p>
+        <div class="sv-btns">
+          <button type="button" class="sv-btn" onclick="window.egclAsk('prepositions','en')">AI EN</button>
+          <button type="button" class="sv-btn bn" onclick="window.egclAsk('prepositions','bn')">বাংলা</button>
+          <button type="button" class="sv-btn hi" onclick="window.egclAsk('prepositions','hi')">हिन्दी</button>
+        </div>
+      </article></div>
+  </section>
   <div class="toolbar">
+
     <div class="filters" role="group" aria-label="Filter preposition type">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">All (45)</button>
       <button type="button" class="chip" data-filter="place" style="--chip-c:var(--c-place)" aria-pressed="false">Place (14)</button>
@@ -1471,5 +1547,6 @@
   renderQuiz();
 })();
 </script>
+<script src="assistant.js" defer></script>
 </body>
 </html>
