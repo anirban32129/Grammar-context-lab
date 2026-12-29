@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://mathintphys.com/English-/voice-narration.html" />
+<title>Narration &amp; Active/Passive Voice — Animated Stories &amp; Guide</title>
+<meta name="description" content="Learn Direct & Indirect Speech (Narration) and Active & Passive Voice through live animated diagrams, connected short stories, tense backshift tables, why-use-each rules, and an interactive quiz." />
+<meta name="theme-color" content="#1f4b4a" />
+<meta property="og:site_name" content="English Grammar Context Lab" />
+<meta property="og:title" content="Narration &amp; Active/Passive Voice — Animated Stories &amp; Guide" />
+<meta property="og:description" content="Watch quotes shift into reported speech and subjects swap with objects — explained with animated diagrams and stories." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ede9de; --paper-raised:rgba(255,255,255,0.66); --ink:#232320; --ink-soft:#4b4940;
+    --teal:#1f4b4a; --teal-deep:#163736; --mustard:#e3a73e; --mustard-deep:#b8822a;
+    --pen-red:#b4463d; --plum:#7b4791; --blue:#2f6f8f;
+    --glass-blur:blur(18px) saturate(160%); --glass-border:1px solid rgba(255,255,255,0.72);
+    --glass-shadow:0 8px 32px rgba(31,75,74,0.13), inset 0 1px 0 rgba(255,255,255,0.58);
+    --font-display:'Fraunces',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.58;min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(47,111,143,0.26), transparent 44%),
+      radial-gradient(circle at 88% 12%, rgba(227,167,62,0.34), transparent 44%),
+      radial-gradient(circle at 26% 86%, rgba(180,70,61,0.18), transparent 48%),
+      linear-gradient(135deg, #ece8dc 0%, #dde8ec 46%, #f4e5cd 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--teal-deep)}
+  header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.64);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:30}
+  .header-inner{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:19.5px;white-space:nowrap}
+  .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;color:#fff;font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;letter-spacing:.04em}
+  @keyframes brandShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  nav a{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-decoration:none;margin-left:12px;white-space:nowrap}
+  nav a:hover, nav a[aria-current="page"]{color:var(--teal-deep);font-weight:600}
+
+  main{max-width:1160px;margin:0 auto;padding:32px 22px 84px}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 10px;font-weight:600}
+  h1{font-family:var(--font-display);font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--ink-soft);max-width:65ch;font-size:18px;margin:0 0 22px}
+
+  /* Main 2-tab switcher */
+  .mode-tabs{
+    display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;
+    background:rgba(255,255,255,0.66);border:var(--glass-border);box-shadow:var(--glass-shadow);margin:0 0 24px;
+  }
+  .mode-tab{
+    border:none;background:transparent;padding:9px 20px;border-radius:999px;
+    font-family:var(--font-mono);font-size:12.5px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .15s ease;
+  }
+  .mode-tab:hover{color:var(--ink);background:rgba(255,255,255,0.65)}
+  .mode-tab[aria-selected="true"]{background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(31,75,74,0.22)}
+
+  .tab-panel[hidden]{display:none}
+
+  .card{
+    background:var(--paper-raised);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-radius:20px;padding:22px 24px;box-shadow:var(--glass-shadow);margin-bottom:22px;
+  }
+  .card h2{font-family:var(--font-display);font-size:24px;margin:0 0 6px}
+  .card-sub{color:var(--ink-soft);font-size:15px;margin:0 0 16px}
+
+  .scene-pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+  .pill{
+    border:1px solid rgba(35,35,32,0.16);background:rgba(255,255,255,0.72);color:var(--ink-soft);
+    padding:7px 13px;border-radius:999px;font-family:var(--font-mono);font-size:11.5px;cursor:pointer;transition:all .14s ease;
+  }
+  .pill:hover{border-color:var(--teal);background:#fff;color:var(--ink)}
+  .pill[aria-pressed="true"]{background:var(--pc, var(--blue));border-color:var(--pc, var(--blue));color:#fff;font-weight:500}
+
+  .anim-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .toggle-grp{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(31,75,74,0.08);border:1px solid rgba(31,75,74,0.14)}
+  .t-btn{
+    border:none;background:transparent;padding:6px 14px;border-radius:999px;
+    font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);cursor:pointer;transition:all .14s ease;
+  }
+  .t-btn[aria-pressed="true"]{background:var(--teal);color:#fff;font-weight:500}
+  .action-btn{
+    font-family:var(--font-mono);font-size:11.5px;padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(31,75,74,0.28);background:rgba(255,255,255,0.84);color:var(--teal-deep);cursor:pointer;
+  }
+  .action-btn:hover{background:#fff;border-color:var(--teal)}
+
+  /* Live animated SVG stage */
+  .stage-box{
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(31,75,74,0.18);
+    background:linear-gradient(180deg,#fdfbf6 0%,#f2ede2 100%);
+    background-image:radial-gradient(rgba(31,75,74,0.09) 1px,transparent 1px);
+    background-size:16px 16px;aspect-ratio:16 / 7;min-height:210px;margin:0 0 16px;
+  }
+  .stage-box svg{width:100%;height:100%;display:block}
+  .stage-box .svg-smooth{transition:transform 0.72s cubic-bezier(.34,1.25,.5,1), opacity 0.45s ease}
+
+  /* Compare sentence output cards */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+  .sent-box{
+    background:rgba(255,255,255,0.74);border:1px solid rgba(255,255,255,0.92);
+    border-left:4px solid var(--bc, var(--teal));border-radius:14px;padding:13px 15px;
+    transition:all .25s ease;
+  }
+  .sent-box.is-focus{background:#fff;box-shadow:0 8px 24px rgba(31,75,74,0.14);transform:translateY(-1px)}
+  .sent-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--bc, var(--teal));font-weight:600;display:block;margin-bottom:4px}
+  .sent-txt{font-size:17.5px;line-height:1.48;margin:0}
+  .hl-pron{background:rgba(47,111,143,0.15);color:#1f4e68;padding:1px 4px;border-radius:5px;font-weight:600}
+  .hl-tense{background:rgba(180,70,61,0.15);color:#8f2e26;padding:1px 4px;border-radius:5px;font-weight:600}
+  .hl-time{background:rgba(184,130,42,0.18);color:#825810;padding:1px 4px;border-radius:5px;font-weight:600}
+  .hl-link{background:rgba(123,71,145,0.16);color:#5d2f70;padding:1px 4px;border-radius:5px;font-weight:600}
+  .hl-doer{background:rgba(31,75,74,0.15);color:#163736;padding:1px 5px;border-radius:5px;font-weight:600}
+  .hl-obj{background:rgba(184,130,42,0.20);color:#7c520d;padding:1px 5px;border-radius:5px;font-weight:600}
+  .hl-verb{background:rgba(180,70,61,0.15);color:#8f2e26;padding:1px 5px;border-radius:5px;font-weight:600}
+
+  .shift-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+  .shift-chip{
+    font-family:var(--font-mono);font-size:11.5px;padding:4px 10px;border-radius:999px;
+    background:rgba(255,255,255,0.78);border:1px solid rgba(31,75,74,0.15);color:var(--ink);
+  }
+  .why-box{
+    background:rgba(227,167,62,0.12);border-left:3.5px solid var(--mustard-deep);
+    border-radius:11px;padding:10px 14px;font-size:14.5px;line-height:1.5;margin-top:12px;
+  }
+  .why-box b{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--mustard-deep);display:block;margin-bottom:2px}
+
+  /* Full focused story reader */
+  .story-reader{
+    background:rgba(255,255,255,0.76);border:1px solid rgba(31,75,74,0.15);border-radius:16px;
+    padding:18px 22px;font-size:17.5px;line-height:1.78;
+  }
+  .story-reader p{margin:0 0 12px}
+  .story-reader p:last-child{margin-bottom:0}
+  .v-seg{border-radius:5px;padding:1px 3px;cursor:pointer;transition:background .15s ease}
+  .story-reader[data-show="active"] .v-active,
+  .story-reader[data-show="both"] .v-active{background:rgba(31,75,74,0.14);border-bottom:2.5px solid var(--teal)}
+  .story-reader[data-show="passive"] .v-passive,
+  .story-reader[data-show="both"] .v-passive{background:rgba(180,70,61,0.14);border-bottom:2.5px solid var(--pen-red)}
+  .story-note{
+    margin-top:12px;padding:11px 14px;border-radius:12px;background:rgba(31,75,74,0.08);
+    border-left:3.5px solid var(--teal);font-size:14.5px;color:var(--ink);min-height:46px;
+  }
+
+  /* Backshift table */
+  .tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(31,75,74,0.14);background:rgba(255,255,255,0.74)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid rgba(31,75,74,0.10)}
+  th{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-deep);background:rgba(31,75,74,0.06)}
+  tr:last-child td{border-bottom:none}
+
+  /* Quiz */
+  .quiz-q{font-size:18.5px;margin:0 0 12px;font-weight:600}
+  .quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+  .q-opt{padding:10px 14px;border-radius:12px;border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.76);font-family:var(--font-mono);font-size:12.5px;color:var(--ink);cursor:pointer;text-align:left}
+  .q-opt:hover:not(:disabled){border-color:var(--teal);background:#fff}
+  .q-opt.is-right{background:#1f4b4a;border-color:#1f4b4a;color:#fff}
+  .q-opt.is-wrong{background:#b4463d;border-color:#b4463d;color:#fff}
+  .quiz-fb{margin:12px 0 0;font-size:14.5px;color:var(--ink-soft);min-height:22px}
+  .quiz-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .quiz-score{font-family:var(--font-mono);font-size:12px;color:var(--teal-deep)}
+
+  @keyframes travelDot{0%{transform:translateX(-110px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(110px);opacity:0}}
+  @keyframes pulseGlow{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+  .a-msg{animation:travelDot 2.8s ease-in-out infinite}
+  .a-pulse{transform-box:fill-box;transform-origin:center;animation:pulseGlow 2.2s ease-in-out infinite}
+
+  footer{max-width:1160px;margin:0 auto;padding:24px 22px 50px;border-top:var(--glass-border);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--teal-deep);text-decoration:none;margin-right:14px}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+  @media (max-width:780px){.compare-grid{grid-template-columns:1fr}.stage-box{aspect-ratio:4 / 3}}
+  @media (max-width:600px){main{padding:22px 14px 64px}.header-inner{padding:12px 14px}nav a{margin-left:8px;font-size:11px}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">EN</span>
+      <span class="brand-name">Grammar Context Lab</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Lessons</a>
+      <a href="parts-of-speech.html">Parts of Speech</a>
+      <a href="prepositions.html">Prepositions</a>
+      <a href="conjunctions.html">Conjunctions</a>
+      <a href="voice-narration.html" aria-current="page">Voice &amp; Narration</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Animated Visual Stories · Direct ↔ Indirect · Active ↔ Passive</p>
+  <h1>Narration &amp; Active / Passive Voice</h1>
+  <p class="lede">Watch speech bubbles transform from <strong>Direct to Indirect narration</strong>, and watch the <strong>Subject and Object physically swap places</strong> between Active and Passive voice — all taught through connected short stories.</p>
+
+  <div class="mode-tabs" role="tablist" aria-label="Choose topic">
+    <button type="button" class="mode-tab" role="tab" id="tabNar" aria-selected="true" aria-controls="panelNar">Narration (Direct ↔ Indirect)</button>
+    <button type="button" class="mode-tab" role="tab" id="tabVoice" aria-selected="false" aria-controls="panelVoice">Active &amp; Passive Voice</button>
+  </div>
+
+  <!-- ================= TAB 1: NARRATION ================= -->
+  <section id="panelNar" class="tab-panel" role="tabpanel" aria-labelledby="tabNar">
+    <div class="card">
+      <h2>Animated Narration Studio — <em>The Midnight Lantern</em></h2>
+      <p class="card-sub">Maya speaks live at the lighthouse; Arjun retells her exact words the next morning. Pick a scene and flip <strong>Direct ↔ Indirect</strong> to watch every word shift!</p>
+
+      <div class="scene-pills" id="narScenes"></div>
+
+      <div class="anim-controls">
+        <div class="toggle-grp" role="group" aria-label="Narration mode">
+          <button type="button" class="t-btn" data-nar-mode="direct" aria-pressed="true">Direct Speech (“ ”)</button>
+          <button type="button" class="t-btn" data-nar-mode="indirect" aria-pressed="false">Indirect / Reported</button>
+        </div>
+        <button type="button" class="action-btn" id="narAnimateBtn">↻ Animate Shift</button>
+      </div>
+
+      <div class="stage-box" id="narStage"></div>
+
+      <div class="compare-grid">
+        <div class="sent-box is-focus" id="narDirectBox" style="--bc:var(--blue)">
+          <span class="sent-lbl">Direct Speech — exact words spoken</span>
+          <p class="sent-txt" id="narDirectTxt"></p>
+        </div>
+        <div class="sent-box" id="narIndirectBox" style="--bc:var(--plum)">
+          <span class="sent-lbl">Indirect Narration — retold later</span>
+          <p class="sent-txt" id="narIndirectTxt"></p>
+        </div>
+      </div>
+
+      <div class="shift-chips" id="narShifts"></div>
+      <div class="why-box"><b>Why these words changed</b><div id="narWhy"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Full Mini-Story: <em>The Midnight Lantern</em></h2>
+      <p class="card-sub">Switch the entire story between live dialogue (Direct) and narrated retelling (Indirect).</p>
+      <div class="toggle-grp" style="margin-bottom:14px">
+        <button type="button" class="t-btn" data-story-nar="direct" aria-pressed="true">Read with Dialogue (Direct)</button>
+        <button type="button" class="t-btn" data-story-nar="indirect" aria-pressed="false">Read Retold (Indirect)</button>
+      </div>
+      <div class="story-reader" id="narStoryBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Backshift Cheat Sheet</h2>
+      <p class="card-sub">When the reporting verb is past (<em>said, told, asked</em>), step tenses and time words one notch back.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Direct Speech</th><th>Indirect / Reported Speech</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>am / is / are</td><td>was / were</td><td>“I <strong>am</strong> ready.” → she <strong>was</strong> ready</td></tr>
+            <tr><td>will / can / may</td><td>would / could / might</td><td>“I <strong>will</strong> help.” → he <strong>would</strong> help</td></tr>
+            <tr><td>present perfect (have + V3)</td><td>past perfect (had + V3)</td><td>“I <strong>have found</strong> it.” → she <strong>had found</strong> it</td></tr>
+            <tr><td>simple past (did / went)</td><td>past perfect (had + V3)</td><td>“Where <strong>did</strong> you go?” → where she <strong>had gone</strong></td></tr>
+            <tr><td>now / today / tomorrow / here</td><td>then / that day / the next day / there</td><td>“Come <strong>here tomorrow</strong>.” → go <strong>there the next day</strong></td></tr>
+            <tr><td>Universal fact / truth</td><td><em>No backshift!</em></td><td>“Water <strong>boils</strong> at 100°C.” → water <strong>boils</strong> at 100°C</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: ACTIVE & PASSIVE VOICE ================= -->
+  <section id="panelVoice" class="tab-panel" role="tabpanel" aria-labelledby="tabVoice" hidden>
+    <div class="card">
+      <h2>Animated Voice Swapper — <em>The Stolen Clock</em></h2>
+      <p class="card-sub">Flip <strong>Active ↔ Passive</strong> (or press <strong>Swap Positions</strong>) to watch the <strong>DOER</strong> and <strong>RECEIVER</strong> physically trade places while the verb converts to <code>be + V3</code>.</p>
+
+      <div class="scene-pills" id="voiceScenes"></div>
+
+      <div class="anim-controls">
+        <div class="toggle-grp" role="group" aria-label="Voice mode">
+          <button type="button" class="t-btn" data-voice-mode="active" aria-pressed="true">Active Voice</button>
+          <button type="button" class="t-btn" data-voice-mode="passive" aria-pressed="false">Passive Voice</button>
+        </div>
+        <button type="button" class="action-btn" id="voiceSwapBtn">⇄ Swap Positions</button>
+      </div>
+
+      <div class="stage-box" id="voiceStage"></div>
+
+      <div class="compare-grid">
+        <div class="sent-box is-focus" id="voiceActBox" style="--bc:var(--teal)">
+          <span class="sent-lbl">Active Voice — spotlight on the DOER</span>
+          <p class="sent-txt" id="voiceActTxt"></p>
+        </div>
+        <div class="sent-box" id="voicePassBox" style="--bc:var(--pen-red)">
+          <span class="sent-lbl">Passive Voice — spotlight on the RECEIVER</span>
+          <p class="sent-txt" id="voicePassTxt"></p>
+        </div>
+      </div>
+
+      <div class="shift-chips" id="voiceFormula"></div>
+      <div class="why-box"><b>Why choose Passive vs. Active here?</b><div id="voiceWhy"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Story in Focus: <em>The Stolen Clock at Elm Manor</em></h2>
+      <p class="card-sub">Tap any highlighted sentence to see <strong>why</strong> the author chose Active (fast action, clear doer) or Passive (suspense, unknown culprit, focus on the object).</p>
+      <div class="toggle-grp" style="margin-bottom:14px">
+        <button type="button" class="t-btn" data-story-voice="both" aria-pressed="true">Show Both</button>
+        <button type="button" class="t-btn" data-story-voice="active" aria-pressed="false">Only Active</button>
+        <button type="button" class="t-btn" data-story-voice="passive" aria-pressed="false">Only Passive</button>
+      </div>
+      <div class="story-reader" id="voiceStoryBox" data-show="both">
+        <p><span class="v-seg v-passive" data-why="PASSIVE — The culprit is unknown at the opening! Putting 'the brass clock' first creates instant mystery.">Last Friday at midnight, the antique brass clock <strong>was stolen</strong> from Elm Manor.</span> <span class="v-seg v-passive" data-why="PASSIVE — Focuses on the damage done to the alarm wire; whoever cut it is still hidden.">The alarm wire behind the painting <strong>had been cut</strong> cleanly with insulated shears.</span> <span class="v-seg v-active" data-why="ACTIVE — Vivid, fast-moving action puts Detective Rao right in charge as the doer.">Detective Rao <strong>arrived</strong> before sunrise and <strong>shone</strong> her torch across the muddy sill.</span></p>
+        <p><span class="v-seg v-active" data-why="ACTIVE — Clear subject ('she') makes the detective's discovery punchy and direct.">On the stone ledge, she <strong>spotted</strong> a single silver cufflink.</span> <span class="v-seg v-passive" data-why="PASSIVE — Who exactly is checking doesn't matter; the reader cares about the cufflink being examined.">By noon, every print on the cufflink <strong>was being tested</strong> at the city lab.</span> <span class="v-seg v-passive" data-why="PASSIVE — Formal announcement style focuses on the happy ending: the clock itself!">Before dusk, the stolen clock <strong>was returned</strong> to the manor hall, and <span class="v-seg v-active" data-why="ACTIVE — Strong closing verb celebrates the detective's triumph.">Detective Rao <strong>closed</strong> the case file with a quiet smile.</span></span></p>
+      </div>
+      <div class="story-note" id="voiceStoryNote">Tap any highlighted sentence above to reveal why the writer used Active or Passive voice.</div>
+    </div>
+  </section>
+
+  <!-- ================= SHARED QUIZ ================= -->
+  <section class="card" style="margin-top:28px" aria-label="Narration and Voice quick quiz">
+    <h2>Quick Check Quiz (Narration + Voice)</h2>
+    <p class="card-sub">6 quick questions mixing Direct/Indirect speech and Active/Passive voice.</p>
+    <p class="quiz-q" id="quizQ"></p>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <p class="quiz-fb" id="quizFb"></p>
+    <div class="quiz-foot">
+      <span class="quiz-score" id="quizScore">Score: 0 / 0</span>
+      <button type="button" class="action-btn" id="quizNextBtn">Next question &rarr;</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Lessons</a>
+    <a href="parts-of-speech.html">Parts of Speech</a>
+    <a href="prepositions.html">Prepositions</a>
+    <a href="conjunctions.html">Conjunctions</a>
+    <a href="sitemap.html">Sitemap</a>
+  </div>
+  <div>English Grammar Context Lab &middot; mathintphys.com</div>
+</footer>
+
+<script>
+(function(){
+  /* ===== Main Tab Switcher ===== */
+  var tabNar = document.getElementById("tabNar"), tabVoice = document.getElementById("tabVoice");
+  var panelNar = document.getElementById("panelNar"), panelVoice = document.getElementById("panelVoice");
+  function switchTab(which){
+    var isN = which === "nar";
+    tabNar.setAttribute("aria-selected", isN ? "true":"false");
+    tabVoice.setAttribute("aria-selected", !isN ? "true":"false");
+    panelNar.hidden = !isN;
+    panelVoice.hidden = isN;
+  }
+  tabNar.addEventListener("click", function(){ switchTab("nar"); });
+  tabVoice.addEventListener("click", function(){ switchTab("voice"); });
+
+  /* ===== TAB 1: NARRATION DATA & ANIMATION ===== */
+  var NAR_SCENES = [
+    { id:"stmt", label:"1. Statement", short:"“I am…” → she was",
+      bubble:'"I am leaving now."',
+      direct:'Maya said, <span class="hl-link">&ldquo;</span><span class="hl-pron">I</span> <span class="hl-tense">am</span> leaving <span class="hl-time">now</span>.<span class="hl-link">&rdquo;</span>',
+      indirect:'Maya said <span class="hl-link">that</span> <span class="hl-pron">she</span> <span class="hl-tense">was</span> leaving <span class="hl-time">then</span>.',
+      shifts:['"…" → that', 'I → she', 'am → was', 'now → then'],
+      why:'Arjun reports Maya’s words LATER: quotation marks drop, "that" links the clause, "I" flips to "she", present "am" steps back to past "was", and "now" becomes "then".' },
+    { id:"future", label:"2. Promise (will→would)", short:"tomorrow → the next day",
+      bubble:'"I will return tomorrow."',
+      direct:'Maya promised, <span class="hl-link">&ldquo;</span><span class="hl-pron">I</span> <span class="hl-tense">will</span> return <span class="hl-time">tomorrow</span>.<span class="hl-link">&rdquo;</span>',
+      indirect:'Maya promised <span class="hl-link">that</span> <span class="hl-pron">she</span> <span class="hl-tense">would</span> return <span class="hl-time">the next day</span>.',
+      shifts:['I → she', 'will → would', 'tomorrow → the next day'],
+      why:'Because the promise was made in the past ("promised"), modal "will" backshifts to "would" and "tomorrow" shifts forward to "the next day".' },
+    { id:"perf", label:"3. Discovery (have→had)", short:"present perfect → past perfect",
+      bubble:'"I have found the key!"',
+      direct:'Maya shouted, <span class="hl-link">&ldquo;</span><span class="hl-pron">I</span> <span class="hl-tense">have found</span> the key!<span class="hl-link">&rdquo;</span>',
+      indirect:'Maya shouted <span class="hl-link">that</span> <span class="hl-pron">she</span> <span class="hl-tense">had found</span> the key.',
+      shifts:['I → she', 'have found → had found', '! → .'],
+      why:'Present perfect ("have found") steps back one notch to past perfect ("had found") because Maya found the key before telling the story.' },
+    { id:"ynq", label:"4. Yes/No Question", short:"use if / whether",
+      bubble:'"Can you open this gate?"',
+      direct:'Maya asked, <span class="hl-link">&ldquo;</span><span class="hl-tense">Can</span> <span class="hl-pron">you</span> open <span class="hl-time">this</span> gate?<span class="hl-link">&rdquo;</span>',
+      indirect:'Maya asked <span class="hl-link">if</span> <span class="hl-pron">he</span> <span class="hl-tense">could</span> open <span class="hl-time">that</span> gate.',
+      shifts:['add if/whether', 'can → could', 'you → he', 'this → that', 'statement order'],
+      why:'Yes/No questions NEVER use "that" — use "if" or "whether", drop the question mark, and flip back to normal statement order ("he could", NOT "could he").' },
+    { id:"whq", label:"5. Wh- Question", short:"no do/did inversion",
+      bubble:'"Where did you hide it?"',
+      direct:'Arjun asked, <span class="hl-link">&ldquo;</span>Where <span class="hl-tense">did</span> <span class="hl-pron">you</span> hide it?<span class="hl-link">&rdquo;</span>',
+      indirect:'Arjun asked <span class="hl-link">where</span> <span class="hl-pron">she</span> <span class="hl-tense">had hidden</span> it.',
+      shifts:['keep "where"', 'drop "did"', 'hide → had hidden', 'statement order'],
+      why:'Keep the question word ("where"), remove dummy "did", shift simple past to past perfect ("had hidden"), and use statement word order.' },
+    { id:"cmd", label:"6. Command (to + V1)", short:"told him to…",
+      bubble:'"Hold the lantern steady!"',
+      direct:'She said, <span class="hl-link">&ldquo;</span><span class="hl-tense">Hold</span> the lantern steady!<span class="hl-link">&rdquo;</span>',
+      indirect:'She <span class="hl-link">told him to</span> <span class="hl-tense">hold</span> the lantern steady.',
+      shifts:['said → told him', 'add "to"', 'verb stays base (hold)'],
+      why:'Commands and requests switch the reporting verb to "told / asked / ordered" followed by object + "to + base verb" (no tense backshift!).' }
+  ];
+
+  var narIdx = 0, narMode = "direct";
+  var narScenesEl = document.getElementById("narScenes");
+  var narStage = document.getElementById("narStage");
+
+  function renderNarStage(){
+    var sc = NAR_SCENES[narIdx];
+    var isDir = narMode === "direct";
+    var speechX = isDir ? 0 : -6;
+    var speechOpacity = isDir ? 1 : 0.34;
+    var reportOpacity = isDir ? 0.30 : 1;
+    var reportX = isDir ? 6 : 0;
+    narStage.innerHTML =
+      '<svg viewBox="0 0 720 270" role="img" aria-label="Narration morph diagram">' +
+        '<defs>' +
+          '<marker id="nArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7b4791"/></marker>' +
+        '</defs>' +
+        // Maya (original speaker)
+        '<g transform="translate(88,164)">' +
+          '<circle cx="0" cy="-24" r="24" fill="#2f6f8f" stroke="#fff" stroke-width="3"/>' +
+          '<text x="0" y="-19" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#fff">M</text>' +
+          '<path d="M-30,36 C-30,6 30,6 30,36 Z" fill="#2f6f8f" opacity="0.88"/>' +
+          '<text x="0" y="58" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#1f4e68">MAYA (now)</text>' +
+        '</g>' +
+        // Direct Speech Bubble
+        '<g class="svg-smooth" style="transform:translate('+speechX+'px,0);opacity:'+speechOpacity+'">' +
+          '<rect x="108" y="30" width="234" height="78" rx="18" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.6"/>' +
+          '<polygon points="128,106 108,130 154,106" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.4"/>' +
+          '<rect x="127" y="98" width="28" height="12" fill="#ffffff"/>' +
+          '<text x="225" y="55" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#2f6f8f">EXACT WORDS (DIRECT)</text>' +
+          '<text x="225" y="81" text-anchor="middle" font-family="Source Serif 4,serif" font-size="14.5" font-weight="600" fill="#232320">'+sc.bubble.replace(/</g,"&lt;")+'</text>' +
+        '</g>' +
+        // Animated traveling bridge arrow
+        '<line x1="210" y1="170" x2="496" y2="170" stroke="#7b4791" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#nArr)"/>' +
+        '<text x="360" y="156" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#7b4791">TIME PASSES → BACKSHIFT</text>' +
+        '<circle cx="360" cy="170" r="8" fill="#e3a73e" stroke="#fff" stroke-width="2" class="a-msg"/>' +
+        // Indirect Report Bubble
+        '<g class="svg-smooth" style="transform:translate('+reportX+'px,0);opacity:'+reportOpacity+'">' +
+          '<rect x="378" y="30" width="234" height="78" rx="18" fill="#f9f3fc" stroke="#7b4791" stroke-width="2.6"/>' +
+          '<polygon points="582,106 602,130 558,106" fill="#f9f3fc" stroke="#7b4791" stroke-width="2.4"/>' +
+          '<rect x="557" y="98" width="26" height="12" fill="#f9f3fc"/>' +
+          '<text x="495" y="55" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#7b4791">RETOLD LATER (INDIRECT)</text>' +
+          '<text x="495" y="79" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#4f2961">'+sc.shifts.slice(0,2).join("  ·  ")+'</text>' +
+          (sc.shifts.length > 2 ? '<text x="495" y="95" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#6f4382">'+sc.shifts.slice(2,4).join("  ·  ")+'</text>' : '') +
+        '</g>' +
+        // Arjun (narrator)
+        '<g transform="translate(632,164)">' +
+          '<circle cx="0" cy="-24" r="24" fill="#7b4791" stroke="#fff" stroke-width="3"/>' +
+          '<text x="0" y="-19" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#fff">A</text>' +
+          '<path d="M-30,36 C-30,6 30,6 30,36 Z" fill="#7b4791" opacity="0.88"/>' +
+          '<text x="0" y="58" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="#5d2f70">ARJUN (later)</text>' +
+        '</g>' +
+      '</svg>';
+
+    document.getElementById("narDirectTxt").innerHTML = sc.direct;
+    document.getElementById("narIndirectTxt").innerHTML = sc.indirect;
+    document.getElementById("narDirectBox").classList.toggle("is-focus", isDir);
+    document.getElementById("narIndirectBox").classList.toggle("is-focus", !isDir);
+    document.getElementById("narShifts").innerHTML = sc.shifts.map(function(s){ return '<span class="shift-chip">'+s+'</span>'; }).join("");
+    document.getElementById("narWhy").textContent = sc.why;
+    document.querySelectorAll("[data-nar-mode]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.narMode === narMode ? "true":"false"); });
+  }
+
+  narScenesEl.innerHTML = NAR_SCENES.map(function(sc,i){
+    return '<button type="button" class="pill" data-nscene="'+i+'" style="--pc:var(--blue)" aria-pressed="'+(i===0)+'">'+sc.label+'</button>';
+  }).join("");
+  narScenesEl.querySelectorAll("[data-nscene]").forEach(function(b){
+    b.addEventListener("click", function(){
+      narIdx = parseInt(b.dataset.nscene,10);
+      narScenesEl.querySelectorAll("[data-nscene]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+      narMode = "direct";
+      renderNarStage();
+    });
+  });
+  document.querySelectorAll("[data-nar-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ narMode = b.dataset.narMode; renderNarStage(); });
+  });
+  document.getElementById("narAnimateBtn").addEventListener("click", function(){
+    narMode = "direct"; renderNarStage();
+    setTimeout(function(){ narMode = "indirect"; renderNarStage(); }, 520);
+  });
+
+  // Connected Narration Story
+  var narStoryBox = document.getElementById("narStoryBox");
+  var NAR_STORY = {
+    direct: '<p>At dusk beside the old lighthouse, Maya checked her coat pocket and smiled. <span class="hl-link">&ldquo;</span><span class="hl-pron">I</span> <span class="hl-tense">have found</span> the brass key!<span class="hl-link">&rdquo;</span> she whispered.</p>' +
+            '<p>Arjun raised his lantern. <span class="hl-link">&ldquo;</span>Where <span class="hl-tense">did</span> <span class="hl-pron">you</span> hide it all week?<span class="hl-link">&rdquo;</span> he asked. Maya laughed, <span class="hl-link">&ldquo;</span><span class="hl-pron">I</span> <span class="hl-tense">will</span> tell <span class="hl-pron">you</span> <span class="hl-time">tomorrow</span>. First, <span class="hl-tense">hold</span> the lantern steady!<span class="hl-link">&rdquo;</span></p>',
+    indirect: '<p>At dusk beside the old lighthouse, Maya checked her coat pocket and smiled. She whispered <span class="hl-link">that</span> <span class="hl-pron">she</span> <span class="hl-tense">had found</span> the brass key.</p>' +
+              '<p>Arjun raised his lantern and asked <span class="hl-link">where</span> <span class="hl-pron">she</span> <span class="hl-tense">had hidden</span> it all week. Maya laughed and promised <span class="hl-link">that</span> <span class="hl-pron">she</span> <span class="hl-tense">would</span> tell <span class="hl-pron">him</span> <span class="hl-time">the next day</span>, but first she <span class="hl-link">told him to</span> <span class="hl-tense">hold</span> the lantern steady.</p>'
+  };
+  function renderNarStory(m){
+    narStoryBox.innerHTML = NAR_STORY[m];
+    document.querySelectorAll("[data-story-nar]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.storyNar===m ? "true":"false"); });
+  }
+  document.querySelectorAll("[data-story-nar]").forEach(function(b){
+    b.addEventListener("click", function(){ renderNarStory(b.dataset.storyNar); });
+  });
+
+  /* ===== TAB 2: ACTIVE / PASSIVE VOICE DATA & ANIMATION ===== */
+  var VOICE_SCENES = [
+    { id:"pres", label:"1. Simple Present", doer:"The museum", verbA:"guards", verbP:"is guarded by", obj:"the ruby",
+      formula:["is / are", "+ guarded (V3)", "+ by the museum"],
+      why:"Active highlights the museum’s job. Passive puts the precious ruby first as the topic of the sentence." },
+    { id:"past", label:"2. Simple Past", doer:"A thief", verbA:"stole", verbP:"was stolen by", obj:"the clock",
+      formula:["was / were", "+ stolen (V3)", "(agent optional)"],
+      why:"In mystery stories, Passive lets you drop 'by a thief' completely to keep focus on the shocking crime!" },
+    { id:"cont", label:"3. Present Continuous", doer:"Inspectors", verbA:"are checking", verbP:"is being checked by", obj:"the vault",
+      formula:["is / are + being", "+ checked (V3)"],
+      why:"Notice 'being' preserves the continuous (-ing) feeling inside passive voice." },
+    { id:"perf", label:"4. Past Perfect", doer:"Someone", verbA:"had cut", verbP:"had been cut", obj:"the alarm wire",
+      formula:["had + been", "+ cut (V3)", "drop vague 'someone'"],
+      why:"When the doer is unknown ('someone'), English naturally prefers Passive and drops 'by someone'!" },
+    { id:"fut", label:"5. Future (will)", doer:"Detective Rao", verbA:"will solve", verbP:"will be solved by", obj:"the case",
+      formula:["will + be", "+ solved (V3)"],
+      why:"Passive keeps 'the case' as the focus of the promise." },
+    { id:"mod", label:"6. Modal (could)", doer:"Nobody", verbA:"could open", verbP:"could not be opened", obj:"the latch",
+      formula:["modal + be", "+ opened (V3)"],
+      why:"Always use bare 'be' directly after modals (can/could/must/should + be + V3)." }
+  ];
+
+  var vIdx = 0, vMode = "active";
+  var vScenesEl = document.getElementById("voiceScenes");
+  var vStage = document.getElementById("voiceStage");
+
+  function renderVoiceStage(){
+    var sc = VOICE_SCENES[vIdx];
+    var isAct = vMode === "active";
+    // Smooth physical X swap between DOER and RECEIVER tiles!
+    var doerX = isAct ? 46 : 482;
+    var objX = isAct ? 482 : 46;
+    var verbTxt = isAct ? sc.verbA : sc.verbP;
+    var verbCol = isAct ? "#1f4b4a" : "#b4463d";
+    var roleLeft = isAct ? "SUBJECT (DOER)" : "SUBJECT (RECEIVER)";
+    var roleRight = isAct ? "OBJECT (RECEIVER)" : (sc.doer === "Someone" || sc.doer === "Nobody" ? "(DROPPED AGENT)" : "AGENT (BY…)");
+
+    vStage.innerHTML =
+      '<svg viewBox="0 0 720 250" role="img" aria-label="Active Passive Subject Object Swap">' +
+        '<defs><marker id="vArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="'+verbCol+'"/></marker></defs>' +
+        '<text x="142" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#4b4940">'+roleLeft+'</text>' +
+        '<text x="578" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="#4b4940">'+roleRight+'</text>' +
+        // Center action arrow
+        '<line x1="'+(isAct?248:472)+'" y1="126" x2="'+(isAct?466:254)+'" y2="126" stroke="'+verbCol+'" stroke-width="3.2" marker-end="url(#vArr)"/>' +
+        '<rect x="268" y="88" width="184" height="34" rx="17" fill="'+verbCol+'" stroke="#fff" stroke-width="2"/>' +
+        '<text x="360" y="109" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#fff">'+verbTxt+'</text>' +
+        // Sliding DOER tile
+        '<g class="svg-smooth" style="transform:translate('+doerX+'px,82px)">' +
+          '<rect x="0" y="0" width="192" height="84" rx="16" fill="#e2eeec" stroke="#1f4b4a" stroke-width="2.8"/>' +
+          '<text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#1f4b4a">DOER</text>' +
+          '<text x="96" y="58" text-anchor="middle" font-family="Fraunces,serif" font-size="19" font-weight="600" fill="#163736">'+sc.doer+'</text>' +
+        '</g>' +
+        // Sliding RECEIVER tile
+        '<g class="svg-smooth" style="transform:translate('+objX+'px,82px)">' +
+          '<rect x="0" y="0" width="192" height="84" rx="16" fill="#f9efd7" stroke="#b8822a" stroke-width="2.8"/>' +
+          '<text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#b8822a">RECEIVER</text>' +
+          '<text x="96" y="58" text-anchor="middle" font-family="Fraunces,serif" font-size="19" font-weight="600" fill="#7c520d">'+sc.obj+'</text>' +
+        '</g>' +
+        '<text x="360" y="218" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="'+verbCol+'">'+
+          (isAct ? "ACTIVE: Subject performs the action →" : "← PASSIVE: Receiver becomes the Subject (be + V3)") +
+        '</text>' +
+      '</svg>';
+
+    document.getElementById("voiceActTxt").innerHTML = '<span class="hl-doer">'+sc.doer+'</span> <span class="hl-verb">'+sc.verbA+'</span> <span class="hl-obj">'+sc.obj+'</span>.';
+    var capObj = sc.obj.charAt(0).toUpperCase() + sc.obj.slice(1);
+    var endAgent = (sc.doer === "Someone" || sc.doer === "Nobody") ? "." : ' <span class="hl-doer">'+sc.doer.toLowerCase()+'</span>.';
+    document.getElementById("voicePassTxt").innerHTML = '<span class="hl-obj">'+capObj+'</span> <span class="hl-verb">'+sc.verbP+'</span>' + endAgent;
+    document.getElementById("voiceActBox").classList.toggle("is-focus", isAct);
+    document.getElementById("voicePassBox").classList.toggle("is-focus", !isAct);
+    document.getElementById("voiceFormula").innerHTML = sc.formula.map(function(f){ return '<span class="shift-chip">'+f+'</span>'; }).join("");
+    document.getElementById("voiceWhy").textContent = sc.why;
+    document.querySelectorAll("[data-voice-mode]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.voiceMode===vMode ? "true":"false"); });
+  }
+
+  vScenesEl.innerHTML = VOICE_SCENES.map(function(sc,i){
+    return '<button type="button" class="pill" data-vscene="'+i+'" style="--pc:var(--pen-red)" aria-pressed="'+(i===0)+'">'+sc.label+'</button>';
+  }).join("");
+  vScenesEl.querySelectorAll("[data-vscene]").forEach(function(b){
+    b.addEventListener("click", function(){
+      vIdx = parseInt(b.dataset.vscene,10);
+      vScenesEl.querySelectorAll("[data-vscene]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+      renderVoiceStage();
+    });
+  });
+  document.querySelectorAll("[data-voice-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ vMode = b.dataset.voiceMode; renderVoiceStage(); });
+  });
+  document.getElementById("voiceSwapBtn").addEventListener("click", function(){
+    vMode = vMode === "active" ? "passive" : "active";
+    renderVoiceStage();
+  });
+
+  // Focused story highlighter
+  var vStoryBox = document.getElementById("voiceStoryBox");
+  var vStoryNote = document.getElementById("voiceStoryNote");
+  document.querySelectorAll("[data-story-voice]").forEach(function(b){
+    b.addEventListener("click", function(){
+      vStoryBox.setAttribute("data-show", b.dataset.storyVoice);
+      document.querySelectorAll("[data-story-voice]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    });
+  });
+  vStoryBox.querySelectorAll(".v-seg").forEach(function(sp){
+    sp.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      vStoryNote.textContent = sp.dataset.why;
+    });
+  });
+
+  /* ===== COMBINED QUIZ ===== */
+  var QUIZ = [
+    { q:'Turn into Indirect: Maya said, "I will call you tomorrow."', opts:["Maya said she will call me tomorrow.","Maya said she would call me the next day.","Maya said I would call you tomorrow."], ans:1, why:"Backshift 'will' → 'would', flip pronouns ('I'→'she', 'you'→'me'), and shift 'tomorrow' → 'the next day'." },
+    { q:'Turn into Indirect: He asked, "Where do you live?"', opts:["He asked where did I live.","He asked where I lived.","He asked if I live there."], ans:1, why:"Drop dummy 'do', step present 'live' back to past 'lived', and keep statement word order!" },
+    { q:'Turn into Indirect: She said, "Close the door!"', opts:["She told me to close the door.","She said me close the door.","She told that I closed the door."], ans:0, why:"Commands use 'told/asked + object + to + base verb'." },
+    { q:'Convert to Passive: "A thief stole the silver ring."', opts:["The silver ring stole a thief.","The silver ring was stolen by a thief.","The silver ring is stealing."], ans:1, why:"Simple past passive uses 'was/were + V3' ('was stolen')." },
+    { q:'Which voice fits best when the DOER is unknown?', opts:["Active Voice","Passive Voice"], ans:1, why:"Passive focuses on the affected object ('My bike was stolen!') without needing to name an unknown doer." },
+    { q:'Choose the correct Passive form: "They are painting the bridge."', opts:["The bridge is being painted.","The bridge was painted.","The bridge is painting."], ans:0, why:"Present continuous passive uses 'is/are + being + V3'." }
+  ];
+  var qi = 0, score = 0, answered = 0;
+  var qEl = document.getElementById("quizQ"), qOpts = document.getElementById("quizOpts"), qFb = document.getElementById("quizFb"), qScore = document.getElementById("quizScore"), qNext = document.getElementById("quizNextBtn");
+  function renderQuiz(){
+    var cur = QUIZ[qi];
+    qEl.textContent = (qi+1) + ". " + cur.q; qFb.textContent = "";
+    qOpts.innerHTML = cur.opts.map(function(o,idx){ return '<button type="button" class="q-opt" data-idx="'+idx+'">'+o+'</button>'; }).join("");
+    qOpts.querySelectorAll(".q-opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        var pick = parseInt(b.dataset.idx,10); answered++;
+        var ok = pick === cur.ans; if (ok) score++;
+        qOpts.querySelectorAll(".q-opt").forEach(function(x,xi){
+          x.disabled = true;
+          if (xi === cur.ans) x.classList.add("is-right");
+          else if (x === b && !ok) x.classList.add("is-wrong");
+        });
+        qFb.textContent = (ok ? "✓ Correct! " : "✗ Not quite — ") + cur.why;
+        qScore.textContent = "Score: " + score + " / " + answered;
+      });
+    });
+    qNext.textContent = qi === QUIZ.length - 1 ? "Restart quiz ↻" : "Next question →";
+  }
+  qNext.addEventListener("click", function(){
+    if (qi === QUIZ.length - 1) { qi = 0; score = 0; answered = 0; qScore.textContent = "Score: 0 / 0"; }
+    else qi++;
+    renderQuiz();
+  });
+
+  renderNarStage();
+  renderNarStory("direct");
+  renderVoiceStage();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
