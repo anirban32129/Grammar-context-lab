@@ -113,6 +113,14 @@
   .st-detail .st-ex{font-style:italic;color:var(--ink-soft);background:rgba(237,233,222,0.5);padding:5px 8px;border-radius:7px;font-size:13px}
   .st-detail .st-tip{font-size:12.5px;color:var(--ink-soft)}
   .st-detail .st-tip b{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--c, var(--teal-deep))}
+  .st-practice-btn{
+    display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+    font-family:var(--font-mono);font-size:11.5px;font-weight:500;
+    padding:6px 12px;border-radius:999px;text-decoration:none;
+    background:var(--c, var(--teal));color:#fff !important;
+    transition:opacity .14s ease,transform .12s ease;
+  }
+  .st-practice-btn:hover{opacity:.9;transform:translateY(-1px)}
   @keyframes stPop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
   .pos-foot{margin-top:auto;padding-top:4px;display:flex;justify-content:flex-end}
   .pos-link{font-family:var(--font-mono);font-size:12px;text-decoration:none;color:var(--c, var(--teal-deep));font-weight:500}
@@ -558,10 +566,43 @@
     'interjection:greeting': { t: 'Greeting / Response', d: 'Short polite openers, closers, or reactions in conversation.', ex: 'Hello! / Good afternoon. / Thanks. / Goodbye.', tip: 'Most polite greetings drop the article ("Good morning", not "a good morning").' }
   };
 
+  var SUB_FILTER_KEY = {
+    'noun:common': 'common', 'noun:proper': 'proper', 'noun:uncountable': 'uncountable', 'noun:plural': 'plural', 'noun:possessive': 'possessive',
+    'pronoun:subject': 'subject', 'pronoun:object': 'object', 'pronoun:possessive': 'possessive', 'pronoun:relative': 'relative', 'pronoun:demonstrative': 'demonstrative',
+    'verb:action': 'action', 'verb:linking': 'linking', 'verb:auxiliary': 'auxiliary', 'verb:modal': 'modal', 'verb:gerund': 'gerund',
+    'adjective:opinion': 'descriptive', 'adjective:comparative': 'comparative', 'adjective:predicate': 'predicative', 'adjective:quantifier': 'quantifier', 'adjective:participle': 'participle',
+    'adverb:manner': 'manner', 'adverb:frequency': 'frequency', 'adverb:time': 'time', 'adverb:degree': 'degree', 'adverb:negation': 'negation',
+    'preposition:place': 'place', 'preposition:time': 'time', 'preposition:direction': 'direction', 'preposition:cause': 'topic', 'preposition:partitive': 'belonging',
+    'conjunction:coordinating (FANBOYS)': 'coordinating', 'conjunction:subordinating': 'subordinating', 'conjunction:time clause': 'time',
+    'article:a (indefinite)': 'indefinite', 'article:an (vowel sound)': 'indefinite', 'article:the (definite)': 'definite'
+  };
+
+  function setFocusPref(pos, subKey) {
+    try {
+      localStorage.setItem('egcl.focus', JSON.stringify([pos]));
+      if (subKey) {
+        var map = {};
+        map[pos] = [subKey];
+        localStorage.setItem('egcl.subtypes', JSON.stringify(map));
+      } else {
+        localStorage.removeItem('egcl.subtypes');
+      }
+    } catch (e) {}
+  }
+
   document.querySelectorAll('#posGrid .pos-card').forEach(function (card) {
     var pos = card.dataset.pos;
     var detail = card.querySelector('.st-detail');
     var pills = card.querySelectorAll('.st-pill');
+    var footLink = card.querySelector('.pos-link');
+
+    // Auto-set focus to this part of speech when clicking the card's bottom link
+    if (footLink) {
+      footLink.addEventListener('click', function () {
+        setFocusPref(pos, null);
+      });
+    }
+
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         var wasActive = pill.getAttribute('aria-pressed') === 'true';
@@ -572,20 +613,26 @@
           return;
         }
         var label = pill.textContent.trim();
-        var info = SUBTYPES[pos + ':' + label];
+        var fullKey = pos + ':' + label;
+        var info = SUBTYPES[fullKey];
         if (!info) return;
+        var filterKey = SUB_FILTER_KEY[fullKey] || null;
         pill.setAttribute('aria-pressed', 'true');
         detail.innerHTML =
           '<div class="st-detail-head"><strong>' + info.t + '</strong>' +
           '<button type="button" class="st-close" aria-label="Close detail">&times; Close</button></div>' +
           '<p>' + info.d + '</p>' +
           '<p class="st-ex">' + info.ex + '</p>' +
-          '<p class="st-tip"><b>Tip:</b> ' + info.tip + '</p>';
+          '<p class="st-tip"><b>Tip:</b> ' + info.tip + '</p>' +
+          '<a class="st-practice-btn" href="tools.html">Practice ' + info.t + ' in stories &rarr;</a>';
         detail.hidden = false;
         detail.querySelector('.st-close').addEventListener('click', function () {
           pill.setAttribute('aria-pressed', 'false');
           detail.hidden = true;
           detail.innerHTML = '';
+        });
+        detail.querySelector('.st-practice-btn').addEventListener('click', function () {
+          setFocusPref(pos, filterKey);
         });
       });
     });

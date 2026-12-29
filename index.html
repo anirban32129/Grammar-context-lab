@@ -82,6 +82,29 @@
   .focus-option input:focus-visible + label{outline:2px solid var(--teal-deep);outline-offset:2px}
   .focus-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .focus-hint{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);margin-top:10px}
+  .subtype-card{
+    margin:18px 0 8px;padding:20px 22px;border-radius:18px;
+    background:rgba(255,255,255,0.62);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:var(--glass-border);border-left:4px solid var(--mustard-deep);
+    box-shadow:var(--glass-shadow);animation:subReveal .18s ease;
+  }
+  .subtype-card[hidden]{display:none}
+  @keyframes subReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .subtype-card-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .subtype-card-head h3{font-family:var(--font-display);font-size:19px;margin:0;color:var(--ink)}
+  .subtype-card-head span{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft)}
+  .sub-group{padding:11px 0;border-top:1px dashed rgba(35,35,32,0.14)}
+  .sub-group:first-of-type{border-top:none;padding-top:2px}
+  .sub-group-title{font-family:var(--font-mono);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--teal-deep);margin:0 0 8px;display:flex;align-items:center;gap:7px}
+  .sub-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--dot,var(--teal))}
+  .sub-pills{display:flex;flex-wrap:wrap;gap:7px}
+  .sub-pill{
+    font-family:var(--font-mono);font-size:12px;padding:6px 12px;border-radius:999px;
+    border:1px solid rgba(35,35,32,0.18);background:rgba(255,255,255,0.65);color:var(--ink-soft);
+    cursor:pointer;transition:all .14s ease;line-height:1.25;
+  }
+  .sub-pill:hover{border-color:var(--dot,var(--teal));color:var(--ink);background:rgba(255,255,255,0.92)}
+  .sub-pill[aria-pressed="true"]{background:var(--dot,var(--teal));border-color:var(--dot,var(--teal));color:#fff;font-weight:500}
   footer{max-width:1100px;margin:0 auto;padding:30px 24px 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid rgba(255,255,255,0.5)}
 
   .brand-mark{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f4b4a,#3f8a7a,#e3a73e,#b4463d,#1f4b4a);background-size:300% 300%;animation:brandShimmer 7s ease-in-out infinite;box-shadow:0 0 0 rgba(227,167,62,0.0);}
@@ -126,6 +149,14 @@
         <div class="focus-option"><input type="checkbox" id="fo-clause" value="clause"><label for="fo-clause">Clauses</label></div>
         <div class="focus-option"><input type="checkbox" id="fo-phrase" value="phrase"><label for="fo-phrase">Phrases</label></div>
         <div class="focus-option"><input type="checkbox" id="fo-interjection" value="interjection"><label for="fo-interjection">Interjections</label></div>
+      </div>
+
+      <div id="subtypeCard" class="subtype-card" hidden aria-live="polite">
+        <div class="subtype-card-head">
+          <h3>Narrow down by type</h3>
+          <span>Pick specific types — or keep &ldquo;All types&rdquo; to practice every word in that group.</span>
+        </div>
+        <div id="subtypeGroups"></div>
       </div>
 
       <h2 style="margin-top:26px;">How long should each paragraph be?</h2>
@@ -178,35 +209,208 @@
 
 <script>
   const FOCUS_KEY = "egcl.focus";
+  const SUB_KEY = "egcl.subtypes";
 
-  // Pre-check any boxes matching a previously saved focus
+  const SUBTYPE_OPTIONS = {
+    noun: {
+      label: "Nouns", color: "#1f4b4a",
+      items: [
+        ["common", "Common"],
+        ["plural", "Plural"],
+        ["proper", "Proper"],
+        ["uncountable", "Uncountable"],
+        ["collective", "Collective"],
+        ["possessive", "Possessive"],
+        ["attributive", "Modifier / Attributive"]
+      ]
+    },
+    pronoun: {
+      label: "Pronouns", color: "#3f7a3f",
+      items: [
+        ["subject", "Subject"],
+        ["object", "Object"],
+        ["possessive", "Possessive"],
+        ["relative", "Relative"],
+        ["indefinite", "Indefinite"],
+        ["demonstrative", "Demonstrative"],
+        ["contraction", "Contraction"]
+      ]
+    },
+    verb: {
+      label: "Verbs", color: "#8a4f9e",
+      items: [
+        ["past", "Past simple"],
+        ["present", "Present simple"],
+        ["continuous", "Continuous / -ing"],
+        ["perfect", "Perfect (had/has)"],
+        ["auxiliary", "Auxiliary / Helping"],
+        ["modal", "Modal (would/can)"],
+        ["linking", "Linking (be/look)"],
+        ["infinitive", "Infinitive (to + base)"],
+        ["participle", "Participle"]
+      ]
+    },
+    adjective: {
+      label: "Adjectives", color: "#2f6f8f",
+      items: [
+        ["descriptive", "Descriptive"],
+        ["comparative", "Comparative (-er/more)"],
+        ["superlative", "Superlative (-est/most)"],
+        ["participle", "Participle (-ed/-ing)"],
+        ["quantifier", "Number / Quantifier"],
+        ["determiner", "Determiner"],
+        ["predicative", "Predicate"]
+      ]
+    },
+    adverb: {
+      label: "Adverbs", color: "#a05a2c",
+      items: [
+        ["time", "Time"],
+        ["manner", "Manner"],
+        ["place", "Place"],
+        ["degree", "Degree / Intensifier"],
+        ["frequency", "Frequency"],
+        ["negation", "Negation (not/never)"]
+      ]
+    },
+    preposition: {
+      label: "Prepositions", color: "#b8822a",
+      items: [
+        ["place", "Place"],
+        ["time", "Time / Duration"],
+        ["direction", "Direction"],
+        ["infinitive", "Infinitive marker (to)"],
+        ["topic", "Topic / Cause"],
+        ["belonging", "Belonging / Partitive"]
+      ]
+    },
+    conjunction: {
+      label: "Conjunctions", color: "#6b6b3f",
+      items: [
+        ["coordinating", "Coordinating (and/but/so)"],
+        ["subordinating", "Subordinating"],
+        ["time", "Time clause"],
+        ["conditional", "Conditional (if)"],
+        ["comparative", "Comparative"]
+      ]
+    },
+    article: {
+      label: "Articles", color: "#b4463d",
+      items: [
+        ["definite", "Definite (the)"],
+        ["indefinite", "Indefinite (a / an)"]
+      ]
+    }
+  };
+
+  let chosenSubtypes = {};
+
+  function getCheckedGroups(){
+    return Array.from(document.querySelectorAll('#focusForm .focus-options input[type="checkbox"]:checked')).map(i=>i.value);
+  }
+
+  function renderSubtypes(){
+    const card = document.getElementById("subtypeCard");
+    const host = document.getElementById("subtypeGroups");
+    const groups = getCheckedGroups().filter(g => SUBTYPE_OPTIONS[g]);
+
+    if(groups.length === 0){
+      card.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+
+    host.innerHTML = groups.map(g => {
+      const cfg = SUBTYPE_OPTIONS[g];
+      const activeList = Array.isArray(chosenSubtypes[g]) ? chosenSubtypes[g] : [];
+      const allActive = activeList.length === 0;
+      const pills = `<button type="button" class="sub-pill" data-group="${g}" data-sub="__all__" aria-pressed="${allActive}" style="--dot:${cfg.color}">All types</button>` +
+        cfg.items.map(([key, lbl]) =>
+          `<button type="button" class="sub-pill" data-group="${g}" data-sub="${key}" aria-pressed="${activeList.includes(key)}" style="--dot:${cfg.color}">${lbl}</button>`
+        ).join("");
+      return `<div class="sub-group">
+        <div class="sub-group-title"><span class="sub-dot" style="--dot:${cfg.color}"></span>Types of ${cfg.label}</div>
+        <div class="sub-pills">${pills}</div>
+      </div>`;
+    }).join("");
+
+    host.querySelectorAll(".sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const g = btn.dataset.group;
+        const sub = btn.dataset.sub;
+        if(sub === "__all__"){
+          delete chosenSubtypes[g];
+        } else {
+          const cur = new Set(Array.isArray(chosenSubtypes[g]) ? chosenSubtypes[g] : []);
+          if(cur.has(sub)) cur.delete(sub);
+          else cur.add(sub);
+          if(cur.size === 0) delete chosenSubtypes[g];
+          else chosenSubtypes[g] = Array.from(cur);
+        }
+        renderSubtypes();
+      });
+    });
+
+    card.hidden = false;
+  }
+
+  document.querySelectorAll('#focusForm .focus-options input[type="checkbox"]').forEach(box => {
+    box.addEventListener("change", () => {
+      if(!box.checked) delete chosenSubtypes[box.value];
+      renderSubtypes();
+    });
+  });
+
+  // Pre-check any boxes & subtypes matching a previously saved focus
   (function restoreFocus(){
     try{
       const raw = localStorage.getItem(FOCUS_KEY);
       if(!raw) return;
       const arr = JSON.parse(raw);
       if(!Array.isArray(arr)) return;
+      const rawSub = localStorage.getItem(SUB_KEY);
+      if(rawSub){
+        const parsed = JSON.parse(rawSub);
+        if(parsed && typeof parsed === "object") chosenSubtypes = parsed;
+      }
       arr.forEach(v=>{
         const box = document.getElementById("fo-" + v);
         if(box) box.checked = true;
       });
+      renderSubtypes();
       if(arr.length){
+        const summary = arr.map(g => {
+          const subs = chosenSubtypes[g];
+          return (subs && subs.length) ? `${g} (${subs.join(", ")})` : g;
+        }).join(", ");
         document.getElementById("focusHint").textContent =
-          "Currently saved focus: " + arr.join(", ") + ". Pick different boxes and start again to change it.";
+          "Currently saved focus: " + summary + ". Pick different boxes and start again to change it.";
       }
     }catch{}
   })();
 
   document.getElementById("focusForm").addEventListener("submit", (e)=>{
     e.preventDefault();
-    const checked = Array.from(document.querySelectorAll('.focus-options input[type="checkbox"]:checked')).map(i=>i.value);
+    const checked = getCheckedGroups();
     const lengthPref = document.querySelector('input[name="lengthPref"]:checked').value;
     const genrePref = document.querySelector('input[name="genrePref"]:checked').value;
+
+    const cleanSubs = {};
+    checked.forEach(g => {
+      if(Array.isArray(chosenSubtypes[g]) && chosenSubtypes[g].length > 0){
+        cleanSubs[g] = chosenSubtypes[g];
+      }
+    });
 
     if(checked.length > 0){
       localStorage.setItem(FOCUS_KEY, JSON.stringify(checked));
     } else {
       localStorage.removeItem(FOCUS_KEY);
+    }
+    if(Object.keys(cleanSubs).length > 0){
+      localStorage.setItem(SUB_KEY, JSON.stringify(cleanSubs));
+    } else {
+      localStorage.removeItem(SUB_KEY);
     }
     localStorage.setItem("egcl.lengthPref", lengthPref);
     localStorage.setItem("egcl.genrePref", genrePref);
@@ -216,6 +420,7 @@
   document.getElementById("showAllBtn").addEventListener("click", (e)=>{
     e.preventDefault();
     localStorage.removeItem(FOCUS_KEY);
+    localStorage.removeItem(SUB_KEY);
     localStorage.removeItem("egcl.lengthPref");
     localStorage.removeItem("egcl.genrePref");
     location.href = "tools.html";

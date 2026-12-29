@@ -347,12 +347,16 @@
       if(!raw) return;
       const arr = JSON.parse(raw);
       if(!Array.isArray(arr) || arr.length === 0) return;
+      let subs = {};
+      try{ subs = JSON.parse(localStorage.getItem("egcl.subtypes") || "{}") || {}; }catch{}
+      const label = arr.map(g => (Array.isArray(subs[g]) && subs[g].length) ? `${g} (${subs[g].join(", ")})` : g).join(", ");
       const el = document.getElementById("focusStatus");
       el.style.display = "block";
-      el.innerHTML = `Focusing on: <strong>${arr.join(", ")}</strong> — lessons below will only make those words tappable. <a href="index.html">Change focus</a> · <a href="#" id="clearFocus">Show all parts of speech</a>`;
+      el.innerHTML = `Focusing on: <strong>${label}</strong> — lessons below will only make those words tappable. <a href="index.html">Change focus</a> · <a href="#" id="clearFocus">Show all parts of speech</a>`;
       document.getElementById("clearFocus").addEventListener("click", (e)=>{
         e.preventDefault();
         localStorage.removeItem("egcl.focus");
+        localStorage.removeItem("egcl.subtypes");
         location.reload();
       });
     }catch{}

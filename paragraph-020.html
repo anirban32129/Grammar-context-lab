@@ -246,6 +246,70 @@ const GROUP_LABEL = {
   conjunction:"Conjunctions", clause:"Clauses", phrase:"Phrases", interjection:"Interjections"
 };
 
+const SUB_KEY = "egcl.subtypes";
+function getFocusSubtypes(){
+  try{
+    const raw = localStorage.getItem(SUB_KEY);
+    if(!raw) return {};
+    const obj = JSON.parse(raw);
+    return (obj && typeof obj === "object") ? obj : {};
+  }catch{ return {}; }
+}
+const SUB_MATCH = {
+  common: s => s.includes("common") && !s.includes("proper") && !s.includes("uncountable") && !s.includes("collective") && !s.includes("plural"),
+  plural: s => s.includes("plural"),
+  proper: s => s.includes("proper"),
+  uncountable: s => s.includes("uncountable") || s.includes("mass"),
+  collective: s => s.includes("collective"),
+  possessive: s => s.includes("possessive"),
+  attributive: s => s.includes("attributive") || s.includes("adjunct") || s.includes("modifier"),
+  subject: s => s.includes("subject"),
+  object: s => s.includes("object"),
+  relative: s => s.includes("relative"),
+  indefinite: s => s.includes("indefinite"),
+  demonstrative: s => s.includes("demonstrative"),
+  contraction: s => s.includes("contraction"),
+  past: s => s.includes("simple past") || s.includes("past simple"),
+  present: s => s.includes("simple present") || s.includes("present simple"),
+  continuous: s => s.includes("continuous") || s.includes("progressive"),
+  perfect: s => s.includes("perfect"),
+  auxiliary: s => s.includes("auxiliary") || s.includes("helping"),
+  modal: s => s.includes("modal") && !s.includes("after modal") && !s.includes("semi-modal"),
+  linking: s => s.includes("linking"),
+  infinitive: s => s.includes("infinitive"),
+  action: s => s.includes("action") || s.includes("main verb") || s.includes("simple past") || s.includes("simple present"),
+  gerund: s => s.includes("gerund"),
+  participle: s => s.includes("participle") || s.includes("participial"),
+  descriptive: s => s.includes("descriptive") || s.includes("opinion"),
+  comparative: s => s.includes("comparative"),
+  superlative: s => s.includes("superlative"),
+  quantifier: s => s.includes("quantifier") || s.includes("number") || s.includes("cardinal"),
+  determiner: s => s.includes("determiner"),
+  predicative: s => s.includes("predicative") || s.includes("predicate"),
+  time: s => s.includes("time") || s.includes("duration") || s.includes("deadline"),
+  manner: s => s.includes("manner"),
+  place: s => s.includes("place") || s.includes("location"),
+  degree: s => s.includes("degree") || s.includes("intensifier"),
+  frequency: s => s.includes("frequency"),
+  negation: s => s.includes("negat"),
+  direction: s => s.includes("direction") || s.includes("destination"),
+  topic: s => s.includes("topic") || s.includes("cause") || s.includes("reason"),
+  belonging: s => s.includes("belonging") || s.includes("partitive") || s.includes("composition"),
+  coordinating: s => s.includes("coordinating"),
+  subordinating: s => s.includes("subordinating"),
+  conditional: s => s.includes("conditional"),
+  definite: s => s.includes("definite") && !s.includes("indefinite")
+};
+function matchesFocusSubtype(group, ann, subMap){
+  const list = subMap && subMap[group];
+  if(!Array.isArray(list) || list.length === 0) return true;
+  const hay = (ann.subtype || "").toLowerCase();
+  return list.some(k => {
+    const fn = SUB_MATCH[k];
+    return fn ? fn(hay) : hay.includes(k);
+  });
+}
+
 function getFocusGroups(){
   try{
     const raw = localStorage.getItem(FOCUS_KEY);
@@ -263,13 +327,19 @@ function renderFocusStatus(focus){
     el.innerHTML = "";
     return;
   }
-  const labels = Array.from(focus).map(g => GROUP_LABEL[g] || g).join(", ");
+  const subMap = getFocusSubtypes();
+  const labels = Array.from(focus).map(g => {
+    const name = GROUP_LABEL[g] || g;
+    const subs = Array.isArray(subMap[g]) ? subMap[g] : [];
+    return subs.length ? `${name} (${subs.join(", ")})` : name;
+  }).join(", ");
   el.classList.add("active");
   el.innerHTML = `Focusing on: <strong>${esc(labels)}</strong> — everything else in this passage is plain text. <a href="index.html">Change focus</a> · <a href="#" id="showAllLink">Show all parts of speech</a>`;
   const showAll = document.getElementById("showAllLink");
   showAll.addEventListener("click", (e)=>{
     e.preventDefault();
     localStorage.removeItem(FOCUS_KEY);
+    localStorage.removeItem(SUB_KEY);
     location.reload();
   });
 }
@@ -373,10 +443,12 @@ function renderPassage(focus){
 
   LESSON.paragraphs.forEach(p=>{
     const pEl = document.createElement("p");
+    const subMap = getFocusSubtypes();
     const activeAnns = (p.annotations || []).filter(a=>{
       if(!focus) return true;
       const group = CATEGORY_TO_GROUP[a.category] || a.category;
-      return focus.has(group);
+      if(!focus.has(group)) return false;
+      return matchesFocusSubtype(group, a, subMap);
     });
     const spans = buildSpans(p.text, activeAnns);
     spans.forEach(seg=>{
