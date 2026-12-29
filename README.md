@@ -5,7 +5,7 @@ where specific words and phrases are annotated — tap one to see its part of
 speech, a plain-English definition, the grammar rule behind it, a comparison
 to a similar construction, and more examples.
 
-Live at: **https://mathintphys.com/English-/**
+Live at: **https://mathintphys.com/Grammar-context-lab/**
 
 ---
 
@@ -151,7 +151,7 @@ writing, not sourced from any existing show, book, or article.
 Every page in this site has its own self-referencing canonical tag, e.g.:
 
 ```html
-<link rel="canonical" href="https://mathintphys.com/English-/paragraph-001.html" />
+<link rel="canonical" href="https://mathintphys.com/Grammar-context-lab/paragraph-001.html" />
 ```
 
 placed right after the viewport meta tag. This tells search engines the
@@ -162,7 +162,7 @@ Without a canonical tag, search engines have to guess which version to
 index; with one, there's no ambiguity.
 
 The homepage (`index.html`) canonicalizes to the folder root
-(`https://mathintphys.com/English-/`), not to `.../index.html` — every other
+(`https://mathintphys.com/Grammar-context-lab/`), not to `.../index.html` — every other
 page canonicalizes to its own exact filename. **Never** point every page's
 canonical tag at the homepage; that would tell Google all 32 pages are
 "really" just the homepage, and everything except the homepage would drop
@@ -196,7 +196,7 @@ out of search results.
 - In Google Search Console, add `mathintphys.com` as a property, verify
   ownership (HTML tag, HTML file, or DNS TXT record — whichever Search
   Console offers you), then submit
-  `https://mathintphys.com/English-/sitemap.xml` under **Sitemaps**.
+  `https://mathintphys.com/Grammar-context-lab/sitemap.xml` under **Sitemaps**.
 
 ---
 

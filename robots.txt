@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mathintphys.com/English-/sitemap.xml
+Sitemap: https://mathintphys.com/Grammar-context-lab/sitemap.xml
