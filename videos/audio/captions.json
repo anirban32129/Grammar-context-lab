@@ -1,0 +1,439 @@
+{
+  "t01-simple-present": [
+    {
+      "start": 0.0,
+      "end": 7.72,
+      "en": "Every morning at six, Aarav boils fresh ginger tea and opens his small corner shop.",
+      "bn": "প্রতিদিন সকালে ছয়টায় আরভ তাজা আদা চা বানায় আর তার ছোট্ট কোণের দোকানটা খোলে।",
+      "hi": "हर सुबह छह बजे आरव ताज़ी अदरक चाय उबालता है और अपनी छोटी सी कोने की दुकान खोलता है।"
+    },
+    {
+      "start": 7.72,
+      "end": 15.75,
+      "en": "He greets every neighbor with a warm smile and reads the morning newspaper beside the window.",
+      "bn": "সে প্রত্যেক প্রতিবেশীকে মিষ্টি হাসি দিয়ে স্বাগত জানায় এবং জানালার পাশে বসে সকালের খবরের কাগজ পড়ে।",
+      "hi": "वह हर पड़ोसी का प्यार भरी मुस्कान से स्वागत करता है और खिड़की के पास सुबह का अख़बार पढ़ता है।"
+    },
+    {
+      "start": 15.75,
+      "end": 25.9,
+      "en": "We use Simple Present — boils, opens, greets, reads — because this happens every single day as a habit.",
+      "bn": "আমরা Simple Present ব্যবহার করি — boils, opens, greets, reads — কারণ এই কাজগুলো প্রতিদিন অভ্যাস হিসেবে ঘটে।",
+      "hi": "हम Simple Present का प्रयोग करते हैं — boils, opens, greets, reads — क्योंकि ये काम हर रोज़ आदत के रूप में होते हैं।"
+    }
+  ],
+  "t02-present-continuous": [
+    {
+      "start": 0.0,
+      "end": 8.27,
+      "en": "Look into the kitchen right now! Priya is chopping fresh vegetables while the dal is boiling on the stove.",
+      "bn": "ঠিক এখন রান্নাঘরে দেখুন! প্রিয়া তাজা সবজি কাটছে, আর চুলার ওপর ডাল ফুটছে।",
+      "hi": "अभी रसोई में देखिए! प्रिया ताज़ी सब्ज़ियाँ काट रही है, जबकि चूल्हे पर दाल उबल रही है।"
+    },
+    {
+      "start": 8.27,
+      "end": 15.83,
+      "en": "At this very moment, her phone is ringing on the counter and her toddler is laughing nearby.",
+      "bn": "ঠিক এই মুহূর্তে কাউন্টারে তার ফোন বাজছে, আর পাশে তার ছোট্ট বাচ্চাটি হাসছে।",
+      "hi": "ठीक इसी पल काउंटर पर उसका फ़ोन बज रहा है और पास में उसका छोटा बच्चा हँस रहा है।"
+    },
+    {
+      "start": 15.83,
+      "end": 25.22,
+      "en": "We use am, is, or are plus verb-ing because all these actions are happening right now, unfinished.",
+      "bn": "আমরা am, is বা are-এর সাথে verb-ing ব্যবহার করি, কারণ সবকটি কাজ ঠিক এখনই চলছে, এখনো শেষ হয়নি।",
+      "hi": "हम am, is या are के साथ verb-ing लगाते हैं, क्योंकि ये सारे काम ठीक इसी समय चल रहे हैं, अभी पूरे नहीं हुए।"
+    }
+  ],
+  "t03-present-perfect": [
+    {
+      "start": 0.0,
+      "end": 9.12,
+      "en": "Rohan has lost his scooter keys. He has checked his jacket pocket and his backpack twice already.",
+      "bn": "রোহান তার স্কুটারের চাবি হারিয়ে ফেলেছে। সে ইতিমধ্যে দুবার জ্যাকেটের পকেট আর ব্যাকপ্যাক দেখেছে।",
+      "hi": "रोहन ने अपने स्कूटर की चाबियाँ खो दी हैं। वह पहले ही दो बार अपनी जैकेट की जेब और बैग देख चुका है।"
+    },
+    {
+      "start": 9.12,
+      "end": 15.17,
+      "en": "Look — his sister has found them hanging right behind the wooden door!",
+      "bn": "দেখো — তার বোন কাঠের দরজার ঠিক পেছনে ঝুলতে থাকা চাবিগুলো খুঁজে পেয়েছে!",
+      "hi": "देखो — उसकी बहन को वे चाबियाँ लकड़ी के दरवाज़े के ठीक पीछे टँगी हुई मिल गई हैं!"
+    },
+    {
+      "start": 15.17,
+      "end": 24.21,
+      "en": "We use has or have plus V3 because the past action connects directly to the result we see right now.",
+      "bn": "আমরা has বা have-এর সাথে V3 ব্যবহার করি, কারণ অতীতের কাজটির ফলাফল ঠিক এখনই সামনে দেখা যাচ্ছে।",
+      "hi": "हम has या have के साथ V3 लगाते हैं, क्योंकि पहले हुए काम का नतीजा ठीक अभी हमारे सामने दिख रहा है।"
+    }
+  ],
+  "t04-present-perfect-cont": [
+    {
+      "start": 0.0,
+      "end": 7.51,
+      "en": "Neha has been painting the balcony railing since nine o'clock, and sweat is running down her forehead.",
+      "bn": "নেহা সকাল নয়টা থেকে বারান্দার রেলিংয়ে রং করছে, আর তার কপাল দিয়ে ঘাম গড়িয়ে পড়ছে।",
+      "hi": "नेहा सुबह नौ बजे से बालकनी की रेलिंग रंग रही है और उसके माथे से पसीना बह रहा है।"
+    },
+    {
+      "start": 7.51,
+      "end": 14.92,
+      "en": "Her paint-stained hands show how hard she has been working all morning for three straight hours.",
+      "bn": "তার রং-মাখা হাত দেখেই বোঝা যায়, পুরো সকাল জুড়ে টানা তিন ঘণ্টা সে কত পরিশ্রম করে চলেছে।",
+      "hi": "उसके रंग से सने हाथ दिखाते हैं कि वह पूरी सुबह लगातार तीन घंटे से कितनी मेहनत कर रही है।"
+    },
+    {
+      "start": 14.92,
+      "end": 23.44,
+      "en": "Use have or has been plus verb-ing to highlight duration from the past right up to the present moment.",
+      "bn": "অতীত থেকে এখন পর্যন্ত একটি কাজ কত সময় ধরে চলছে, তা বোঝাতে have বা has been-এর সাথে verb-ing বসে।",
+      "hi": "अतीत से अब तक कोई काम कितनी देर से चल रहा है, यह दिखाने के लिए have या has been के साथ verb-ing लगता है।"
+    }
+  ],
+  "t05-simple-past": [
+    {
+      "start": 0.0,
+      "end": 8.55,
+      "en": "Last evening, Kabir missed the last bus in heavy monsoon rain and stood shivering under the shelter.",
+      "bn": "গত সন্ধ্যায় প্রবল বর্ষার বৃষ্টিতে কবির শেষ বাসটা মিস করল এবং ছাউনির নিচে কাঁপতে কাঁপতে দাঁড়িয়ে রইল।",
+      "hi": "कल शाम भारी मॉनसून की बारिश में कबीर की आखिरी बस छूट गई और वह शेड के नीचे काँपता हुआ खड़ा रहा।"
+    },
+    {
+      "start": 8.55,
+      "end": 16.27,
+      "en": "A kind stranger offered him an umbrella, and together they reached the metro station safely.",
+      "bn": "একজন দয়ালু অচেনা মানুষ তাকে ছাতা এগিয়ে দিলেন, আর দুজনে মিলে নিরাপদে মেট্রো স্টেশনে পৌঁছে গেল।",
+      "hi": "एक दयालु अजनबी ने उसे छाता दिया और दोनों साथ मिलकर सुरक्षित मेट्रो स्टेशन पहुँच गए।"
+    },
+    {
+      "start": 16.27,
+      "end": 26.14,
+      "en": "We use Simple Past — missed, stood, offered, reached — because the story finished at a clear time in the past.",
+      "bn": "আমরা Simple Past ব্যবহার করি — missed, stood, offered, reached — কারণ গল্পটি অতীতের একটি নির্দিষ্ট সময়ে শেষ হয়েছে।",
+      "hi": "हम Simple Past का प्रयोग करते हैं — missed, stood, offered, reached — क्योंकि यह कहानी अतीत के साफ़ समय पर ख़त्म हो गई।"
+    }
+  ],
+  "t06-past-continuous": [
+    {
+      "start": 0.0,
+      "end": 7.92,
+      "en": "At eight last night, Ananya was studying beside her desk lamp while her grandmother was sewing on the sofa.",
+      "bn": "গত রাত আটটায় অনন্যা টেবিল ল্যাম্পের পাশে পড়ছিল, আর তার ঠাকুমা সোফায় বসে সেলাই করছিলেন।",
+      "hi": "कल रात आठ बजे अनन्या स्टडी लैंप के पास पढ़ रही थी, जबकि उसकी दादी सोफ़े पर सिलाई कर रही थीं।"
+    },
+    {
+      "start": 7.92,
+      "end": 15.63,
+      "en": "Suddenly, the power went out, and the whole family gathered around a glowing brass candle.",
+      "bn": "হঠাৎ বিদ্যুৎ চলে গেল, আর পুরো পরিবার জ্বলন্ত পিতলের প্রদীপের চারপাশে এসে বসল।",
+      "hi": "अचानक बिजली चली गई और पूरा परिवार जलते हुए पीतल के दीये के चारों ओर इकट्ठा हो गया।"
+    },
+    {
+      "start": 15.63,
+      "end": 24.61,
+      "en": "Use was or were plus verb-ing for the longer background action happening when another event suddenly broke in.",
+      "bn": "অতীতে যে লম্বা কাজটি চলছিল এমন সময় হঠাৎ অন্য ঘটনা ঘটল, তার জন্য was বা were-এর সাথে verb-ing বসে।",
+      "hi": "अतीत में जो लंबा काम चल रहा था जब अचानक कोई दूसरी घटना घटी, उसके लिए was या were के साथ verb-ing लगता है।"
+    }
+  ],
+  "t07-past-perfect": [
+    {
+      "start": 0.0,
+      "end": 8.07,
+      "en": "Vikram sprinted onto the station platform, breathing hard, only to see an empty railway track.",
+      "bn": "বিক্রম হাঁপাতে হাঁপাতে ছুটে স্টেশনের প্ল্যাটফর্মে পৌঁছাল, কিন্তু সামনে শুধু খালি রেললাইন দেখতে পেল।",
+      "hi": "विक्रम हाँफता हुआ दौड़कर प्लेटफ़ॉर्म पर पहुँचा, पर वहाँ उसे सिर्फ़ खाली रेलवे पटरी दिखाई दी।"
+    },
+    {
+      "start": 8.07,
+      "end": 17.16,
+      "en": "The evening express had already left five minutes earlier, even though he had packed his bag before noon.",
+      "bn": "যদিও সে দুপুরের আগেই ব্যাগ গুছিয়ে রেখেছিল, সন্ধ্যার এক্সপ্রেস ট্রেনটি পাঁচ মিনিট আগেই ছেড়ে গিয়েছিল।",
+      "hi": "भले ही उसने दोपहर से पहले बैग पैक कर लिया था, शाम की एक्सप्रेस ट्रेन पाँच मिनट पहले ही जा चुकी थी।"
+    },
+    {
+      "start": 17.16,
+      "end": 27.31,
+      "en": "Use had plus V3 to point clearly to the earlier of two past events — the train left first, then he arrived.",
+      "bn": "অতীতের দুটি ঘটনার মধ্যে যেটি আগে ঘটেছিল, তা পরিষ্কারভাবে দেখাতে had-এর সাথে V3 বসে।",
+      "hi": "अतीत की दो घटनाओं में से जो पहले घटी उसे साफ़ दिखाने के लिए had के साथ V3 का प्रयोग होता है।"
+    }
+  ],
+  "t08-past-perfect-cont": [
+    {
+      "start": 0.0,
+      "end": 6.88,
+      "en": "The young runners had been training for months in the morning mist before race day finally arrived.",
+      "bn": "প্রতিযোগিতার দিন আসার আগে তরুণ দৌড়বিদরা ভোরের কুয়াশায় মাসের পর মাস অনুশীলন করে আসছিল।",
+      "hi": "दौड़ का दिन आने से पहले युवा धावक सुबह की धुंध में महीनों से अभ्यास कर रहे थे।"
+    },
+    {
+      "start": 6.88,
+      "end": 14.58,
+      "en": "By the time Maya crossed the finish line, her parents had been cheering from the sidelines for an hour.",
+      "bn": "মায়া যখন ফিনিশ লাইন পার করল, তখন তার বাবা-মা এক ঘণ্টা ধরে পাশ থেকে উৎসাহ দিয়ে আসছিলেন।",
+      "hi": "जब तक माया ने फ़िनिश लाइन पार की, उसके माता-पिता एक घंटे से किनारे खड़े होकर चीयर कर रहे थे।"
+    },
+    {
+      "start": 14.58,
+      "end": 23.32,
+      "en": "Use had been plus verb-ing to show ongoing effort or duration leading right up to a moment in the past.",
+      "bn": "অতীতের একটি মুহূর্ত পর্যন্ত কাজটির দীর্ঘ সময়কাল বা পরিশ্রম বোঝাতে had been-এর সাথে verb-ing বসে।",
+      "hi": "अतीत के किसी पल तक चली लंबी अवधि या मेहनत को दिखाने के लिए had been के साथ verb-ing लगता है।"
+    }
+  ],
+  "t09-simple-future": [
+    {
+      "start": 0.0,
+      "end": 9.48,
+      "en": "Seeing his grandmother lift heavy boxes, Dev smiles and says, don't worry — I will help you pack tomorrow.",
+      "bn": "ঠাকুমাকে ভারী বাক্স তুলতে দেখে দেব হেসে বলল, চিন্তা কোরো না — কাল আমি তোমাকে গোছাতে সাহায্য করব।",
+      "hi": "दादी को भारी डिब्बे उठाते देखकर देव मुस्कुराकर बोला, चिंता मत करो — कल मैं पैक करने में तुम्हारी मदद करूँगा।"
+    },
+    {
+      "start": 9.48,
+      "end": 17.41,
+      "en": "We will load the car before breakfast, and I will call you the moment everything reaches safely.",
+      "bn": "নাস্তার আগেই আমরা গাড়িতে সব তুলে নেব, আর নিরাপদে পৌঁছেই আমি তোমাকে ফোন করব।",
+      "hi": "नाश्ते से पहले हम सारा सामान कार में रख लेंगे और सुरक्षित पहुँचते ही मैं तुम्हें फ़ोन करूँगा।"
+    },
+    {
+      "start": 17.41,
+      "end": 27.51,
+      "en": "Use will plus the base verb for spontaneous decisions, warm offers, and clear promises about the future.",
+      "bn": "কথা বলার মুহূর্তে নেওয়া সিদ্ধান্ত, সাহায্যের প্রস্তাব বা প্রতিশ্রুতির জন্য will-এর সাথে মূল ক্রিয়া বসে।",
+      "hi": "उसी पल लिए गए फ़ैसले, मदद की पेशकश या भविष्य के वादे के लिए will के साथ मूल क्रिया लगती है।"
+    }
+  ],
+  "t10-future-continuous": [
+    {
+      "start": 0.0,
+      "end": 7.25,
+      "en": "At eight o'clock tonight, Tara will be flying high above the glittering city lights on her way home.",
+      "bn": "আজ রাত আটটায় তারা বাড়ি ফেরার পথে ঝলমলে শহরের আলোর অনেক ওপর দিয়ে উড়ে যাবে।",
+      "hi": "आज रात आठ बजे तारा घर लौटते हुए जगमगाती शहर की रोशनियों के ऊपर उड़ रही होगी।"
+    },
+    {
+      "start": 7.25,
+      "end": 15.19,
+      "en": "Down at the airport gate, her father will be waiting with hot samosas and a bright welcome smile.",
+      "bn": "নিচে বিমানবন্দরের গেটে তার বাবা গরম সিঙাড়া আর উজ্জ্বল হাসি নিয়ে অপেক্ষা করতে থাকবেন।",
+      "hi": "नीचे एयरपोर्ट गेट पर उसके पिता गर्मागर्म समोसों और प्यारी मुस्कान के साथ इंतज़ार कर रहे होंगे।"
+    },
+    {
+      "start": 15.19,
+      "end": 23.96,
+      "en": "Use will be plus verb-ing when you zoom into an exact future time and picture the action in progress.",
+      "bn": "ভবিষ্যতের কোনো নির্দিষ্ট সময়ে কাজটি মাঝপথে চলছে বোঝাতে will be-এর সাথে verb-ing বসে।",
+      "hi": "भविष्य के किसी निश्चित समय पर काम बीच में चल रहा होगा — यह दिखाने के लिए will be के साथ verb-ing आता है।"
+    }
+  ],
+  "t11-future-perfect": [
+    {
+      "start": 0.0,
+      "end": 8.33,
+      "en": "The carpenters work steadily in the afternoon light, determined to finish every shelf before the weekend.",
+      "bn": "ছুটির আগেই প্রতিটি তাক বানিয়ে ফেলার লক্ষ্যে ছুতার মিস্ত্রিরা বিকেলের আলোয় মন দিয়ে কাজ করছে।",
+      "hi": "छुट्टी से पहले हर शेल्फ़ तैयार करने के लिए बढ़ई दोपहर की धूप में लगातार काम कर रहे हैं।"
+    },
+    {
+      "start": 8.33,
+      "end": 17.49,
+      "en": "By sunset on Friday, they will have built the entire library and will have arranged every single book.",
+      "bn": "শুক্রবার সূর্যাস্তের মধ্যেই তারা পুরো লাইব্রেরি তৈরি করে ফেলবে এবং প্রতিটি বই সাজিয়ে ফেলবে।",
+      "hi": "शुक्रवार सूर्यास्त तक वे पूरी लाइब्रेरी बना चुके होंगे और हर एक किताब को सजा चुके होंगे।"
+    },
+    {
+      "start": 17.49,
+      "end": 27.93,
+      "en": "Use will have plus V3 whenever an action finishes BEFORE a specific future deadline like Friday or sunset.",
+      "bn": "ভবিষ্যতের কোনো নির্দিষ্ট ডেডলাইনের আগেই যে কাজ শেষ হয়ে যাবে, তাতে will have-এর সাথে V3 বসে।",
+      "hi": "भविष्य की किसी समय-सीमा से पहले जो काम पूरा हो चुका होगा, उसके लिए will have के साथ V3 लगता है।"
+    }
+  ],
+  "t12-future-perfect-cont": [
+    {
+      "start": 0.0,
+      "end": 7.33,
+      "en": "This humble family bakery started with one small oven and fresh loaves wrapped in brown paper.",
+      "bn": "এই ছোট্ট পারিবারিক বেকারিটি শুরু হয়েছিল একটি ছোট ওভেন আর বাদামি কাগজে মোড়ানো রুটি দিয়ে।",
+      "hi": "यह छोटी पारिवारिक बेकरी एक छोटे ओवन और भूरे कागज़ में लिपटी ताज़ी रोटियों से शुरू हुई थी।"
+    },
+    {
+      "start": 7.33,
+      "end": 15.86,
+      "en": "By next Diwali, the family will have been baking here for ten years and will have been serving the whole street.",
+      "bn": "আগামী দীপাবলির মধ্যে এই পরিবার দশ বছর ধরে বেক করে আসবে এবং পুরো পাড়াকে সেবা দিয়ে আসবে।",
+      "hi": "अगली दिवाली तक यह परिवार यहाँ दस सालों से बेकिंग कर रहा होगा और पूरी गली की सेवा कर रहा होगा।"
+    },
+    {
+      "start": 15.86,
+      "end": 25.06,
+      "en": "Use will have been plus verb-ing to celebrate how long an ongoing journey will have lasted by a future date.",
+      "bn": "ভবিষ্যতের কোনো তারিখ পর্যন্ত চলমান যাত্রার মোট সময়কাল বোঝাতে will have been-এর সাথে verb-ing বসে।",
+      "hi": "भविष्य की किसी तारीख़ तक कोई सफ़र कुल कितने समय से चल रहा होगा, यह बताने के लिए will have been + verb-ing लगता है।"
+    }
+  ],
+  "p01-place": [
+    {
+      "start": 0.0,
+      "end": 7.78,
+      "en": "Meera calls her friend: I am at home right now, relaxing on the veranda beside the potted plants.",
+      "bn": "মীরা বন্ধুকে ফোন করে বলল: আমি এখন at home আছি, টবের গাছগুলোর পাশে বারান্দায় বসে আরাম করছি।",
+      "hi": "मीरा अपनी दोस्त को फ़ोन करके बोलती है: मैं अभी at home हूँ, गमले के पौधों के पास बरामदे में आराम कर रही हूँ।"
+    },
+    {
+      "start": 7.78,
+      "end": 19.83,
+      "en": "Her tea mug sits on the wooden table, her keys are in her canvas bag, and her dog sleeps under the chair.",
+      "bn": "তার চায়ের মগ রয়েছে on the wooden table, চাবিগুলো in her bag, আর কুকুরটি ঘুমাচ্ছে under the chair।",
+      "hi": "उसका चाय का मग on the wooden table रखा है, चाबियाँ in her bag हैं, और कुत्ता under the chair सो रहा है।"
+    },
+    {
+      "start": 19.83,
+      "end": 29.22,
+      "en": "At marks the whole spot or pin. On touches a surface. In puts you inside walls or containers. Under sits directly below.",
+      "bn": "মনে রাখবেন: at পুরো জায়গাটা বোঝায়, on পৃষ্ঠ স্পর্শ করলে বসে, in চার দেয়ালের ভেতরে, আর under সরাসরি নিচে।",
+      "hi": "याद रखें: at पूरी जगह या पॉइंट बताता है, on सतह छूने पर, in अंदर होने पर, और under ठीक नीचे के लिए लगता है।"
+    }
+  ],
+  "p02-movement": [
+    {
+      "start": 0.0,
+      "end": 7.25,
+      "en": "Arjun jogs across the quiet lane and cuts through the shady green park every evening.",
+      "bn": "অর্জুন প্রতিদিন সন্ধ্যায় শান্ত গলিটা across করে ছায়াঘেরা সবুজ পার্কের through দৌড়ায়।",
+      "hi": "अर्जुन हर शाम शांत गली को across करता है और छायादार हरे पार्क से through होते हुए दौड़ता है।"
+    },
+    {
+      "start": 7.25,
+      "end": 18.64,
+      "en": "He crosses over the stone footbridge and walks straight into the bustling neighbourhood bookshop.",
+      "bn": "সে পাথরের সেতুটির over দিয়ে পেরিয়ে সোজা পাড়ার ব্যস্ত বইয়ের দোকানের into ঢুকে পড়ে।",
+      "hi": "वह पत्थर के पुल के over से पार करके सीधे मोहल्ले की किताबों की दुकान के into चला जाता है।"
+    },
+    {
+      "start": 18.64,
+      "end": 28.97,
+      "en": "Across goes side to side. Through goes inside and out the other side. Over goes above. Into enters an enclosed space.",
+      "bn": "সহজ নিয়ম: across মানে এপার-ওপার, through মানে ভেতর দিয়ে যাওয়া, over মানে ওপর দিয়ে, আর into মানে বাইরে থেকে ভেতরে।",
+      "hi": "आसान नियम: across यानी आर-पार, through यानी भीतर से गुज़रना, over यानी ऊपर से, और into यानी बाहर से अंदर।"
+    }
+  ],
+  "p03-time": [
+    {
+      "start": 0.0,
+      "end": 6.82,
+      "en": "The school festival begins at nine o'clock on Saturday morning in the cool breeze of November.",
+      "bn": "স্কুলের উৎসব শুরু হয় নভেম্বরের ঠান্ডা হাওয়ায়, শনিবার সকালে, ঠিক নয়টায় — at nine, on Saturday, in November।",
+      "hi": "स्कूल का त्योहार नवंबर की ठंडी हवा में शनिवार सुबह नौ बजे शुरू होता है — at nine, on Saturday, in November।"
+    },
+    {
+      "start": 6.82,
+      "end": 18.34,
+      "en": "Students have practised for three weeks, working together since sunrise so everything shines by noon.",
+      "bn": "ছাত্রছাত্রীরা তিন সপ্তাহ ধরে অনুশীলন করেছে — for three weeks — আর ভোর থেকে একসাথে কাজ করছে — since sunrise।",
+      "hi": "छात्रों ने तीन हफ़्तों से अभ्यास किया है — for three weeks — और सूर्योदय से साथ काम कर रहे हैं — since sunrise।"
+    },
+    {
+      "start": 18.34,
+      "end": 29.14,
+      "en": "At for exact clock times. On for days and dates. In for months, years, and seasons. For measures length; since marks the start.",
+      "bn": "সময়ের পিরামিড: ঘড়ির সময়ে at, দিন বা তারিখে on, মাস বা বছরে in; মোট সময়ে for এবং শুরুর সময়ে since।",
+      "hi": "समय का पिरामिड: घड़ी के समय पर at, दिन या तारीख़ पर on, महीना या साल में in; अवधि के लिए for और शुरुआत के लिए since।"
+    }
+  ],
+  "p04-cause-manner": [
+    {
+      "start": 0.0,
+      "end": 8.13,
+      "en": "The potter shapes each clay lamp with steady hands, working patiently without rushing a single curve.",
+      "bn": "কুমোর স্থির হাতে প্রতিটি মাটির প্রদীপ গড়েন — with steady hands — একটুও তাড়াহুড়ো না করে — without rushing।",
+      "hi": "कुम्हार स्थिर हाथों से हर मिट्टी का दीया बनाता है — with steady hands — बिना किसी जल्दबाज़ी के — without rushing।"
+    },
+    {
+      "start": 8.13,
+      "end": 20.5,
+      "en": "He delivers the finished pots by bicycle before dusk, smiling brightly despite the crowded street traffic.",
+      "bn": "তিনি সন্ধ্যার আগে সাইকেলে করে — by bicycle — ভীড়ের মাঝেও — despite the traffic — হাসিমুখে পাত্র পৌঁছে দেন।",
+      "hi": "वह शाम से पहले साइकिल से — by bicycle — भीड़भाड़ के बावजूद — despite the traffic — मुस्कुराकर बर्तन पहुँचाता है।"
+    },
+    {
+      "start": 20.5,
+      "end": 29.77,
+      "en": "With names the tool or care. Without shows what is missing. By tells how. Despite shows effort against a problem.",
+      "bn": "সহজ নিয়ম: হাতিয়ারে with, কিছু ছাড়া বোঝাতে without, উপায় বা যানে by, আর বাধা সত্ত্বেও বোঝাতে despite।",
+      "hi": "आसान नियम: औज़ार के लिए with, किसी चीज़ के बिना without, तरीक़े के लिए by, और चुनौती के बावजूद despite।"
+    }
+  ],
+  "c01-fanboys": [
+    {
+      "start": 0.0,
+      "end": 7.79,
+      "en": "The wind turned cool, and string lights glowed warmly above the terrace, but the food was not ready yet.",
+      "bn": "বাতাস ঠান্ডা হয়ে এল, আর — and — ছাদের ওপর আলোগুলো জ্বলে উঠল, কিন্তু — but — খাবার তখনো প্রস্তুত ছিল না।",
+      "hi": "हवा ठंडी हो गई और — and — छत पर लाइटें जगमगा उठीं, लेकिन — but — खाना अभी तैयार नहीं था।"
+    },
+    {
+      "start": 7.79,
+      "end": 15.49,
+      "en": "Everyone looked hungry, so they served fresh rotis with soup or crispy pakoras right away.",
+      "bn": "সবাই ক্ষুধার্ত দেখাচ্ছিল, তাই — so — তারা সাথে সাথে গরম রুটি, স্যুপ অথবা — or — মুচমুচে পকোড়া পরিবেশন করল।",
+      "hi": "सबको भूख लग रही थी, इसलिए — so — उन्होंने तुरंत गरम रोटी, सूप या — or — कुरकुरे पकौड़े परोसे।"
+    },
+    {
+      "start": 15.49,
+      "end": 26.59,
+      "en": "For, and, nor, but, or, yet, and so — these seven tiny bridges keep two equal ideas flowing cleanly together.",
+      "bn": "মনে রাখুন FANBOYS: for, and, nor, but, or, yet, so — এই সাতটি ছোট সেতু দুটি সমান বাক্যকে জোড়ে।",
+      "hi": "याद रखें FANBOYS: for, and, nor, but, or, yet, so — ये सात छोटे पुल दो बराबर वाक्यों को जोड़ते हैं।"
+    }
+  ],
+  "c02-subordinating": [
+    {
+      "start": 0.0,
+      "end": 7.27,
+      "en": "Although they hurried to the river jetty, they missed the boat because traffic blocked the bridge.",
+      "bn": "যদিও — although — তারা তাড়াহুড়ো করে ঘাটে পৌঁছাল, তবুও নৌকাটা মিস করল কারণ — because — ব্রিজে জ্যাম ছিল।",
+      "hi": "हालांकि — although — वे जल्दी से घाट पहुँचे, फिर भी उनकी नाव छूट गई क्योंकि — because — पुल पर जाम था।"
+    },
+    {
+      "start": 7.27,
+      "end": 16.44,
+      "en": "They laughed over hot chai while the sunset painted the water, waiting patiently until the next ferry arrived.",
+      "bn": "সূর্যাস্তের সময় — while — তারা গরম চা খেতে খেতে হাসছিল, এবং পরের ফেরি না আসা পর্যন্ত — until — অপেক্ষা করছিল।",
+      "hi": "जब — while — सूरज पानी पर रंग बिखेर रहा था, वे गरम चाय पर हँसते रहे और अगली फ़ेरी आने तक — until — इंतज़ार करते रहे।"
+    },
+    {
+      "start": 16.44,
+      "end": 26.89,
+      "en": "Words like although, because, while, and until show exactly how two uneven ideas depend on each other.",
+      "bn": "although, because, while, until-এর মতো শব্দগুলো দেখায় দুটি অসমান ভাব একে অপরের ওপর কীভাবে নির্ভর করে।",
+      "hi": "although, because, while और until जैसे शब्द दिखाते हैं कि दो विचार एक-दूसरे पर कैसे निर्भर करते हैं।"
+    }
+  ],
+  "c03-correlative": [
+    {
+      "start": 0.0,
+      "end": 8.68,
+      "en": "For Saturday's trip, they can visit either the misty hills or the quiet beach, leaving neither camera nor snacks behind.",
+      "bn": "শনিবারের ভ্রমণে তারা হয় — either — কুয়াশাচ্ছন্ন পাহাড়ে অথবা — or — শান্ত সমুদ্রসৈকতে যেতে পারে, ক্যামেরা বা খাবার কিছুই না ছেড়ে।",
+      "hi": "शनिवार की यात्रा के लिए वे या तो — either — धुंधली पहाड़ियों या — or — शांत समुद्र तट पर जा सकते हैं, बिना कैमरा या नाश्ता छोड़े।"
+    },
+    {
+      "start": 8.68,
+      "end": 16.73,
+      "en": "The drive brought not only breathtaking mountain views but also fresh roasted corn along the roadside.",
+      "bn": "এই যাত্রায় শুধু — not only — অসাধারণ পাহাড়ের দৃশ্যই নয়, বরং — but also — রাস্তার ধারের তাজা ভুট্টাও পাওয়া গেল।",
+      "hi": "इस सफ़र में न केवल — not only — शानदार पहाड़ी नज़ारे मिले, बल्कि — but also — सड़क किनारे ताज़ा भुना भुट्टा भी मिला।"
+    },
+    {
+      "start": 16.73,
+      "end": 26.46,
+      "en": "Correlative pairs like either-or, neither-nor, and not only-but also always work together as matched twins.",
+      "bn": "either-or, neither-nor, not only-but also — এই জোড়া Conjunction-গুলো সবসময় যমজের মতো একসাথে কাজ করে।",
+      "hi": "either-or, neither-nor और not only-but also — ये Correlative जोड़ियाँ हमेशा जुड़वाँ की तरह साथ काम करती हैं।"
+    }
+  ]
+}
