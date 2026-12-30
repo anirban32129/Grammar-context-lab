@@ -769,7 +769,13 @@
 
   function setupPWA() {
     try {
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      if (/MathIntPhysApp\//i.test(navigator.userAgent || "")) {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            for (var i = 0; i < regs.length; i++) regs[i].unregister();
+          }).catch(function () {});
+        }
+      } else if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
         navigator.serviceWorker.register("/Grammar-context-lab/sw.js", { scope: "/Grammar-context-lab/" }).catch(function () {});
       }
     } catch (e) {}
