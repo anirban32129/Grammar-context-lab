@@ -38,7 +38,14 @@
       exLbl: "Example",
       tipLbl: "Common Mistake / Tip",
       dictLbl: "Dictionary & Translation",
-      close: "Close"
+      close: "Close",
+      micTitle: "Speak your question",
+      micStop: "Stop listening",
+      listening: "Listening in English… speak now",
+      micUnsupported: "Voice input isn't supported in this browser. Try Chrome or Edge on desktop/Android.",
+      micDenied: "Microphone permission was blocked. Allow microphone access in your browser settings and try again.",
+      micNoSpeech: "I didn't hear anything — tap the mic and speak clearly.",
+      micError: "Could not start the microphone. Please try again."
     },
     bn: {
       fab: "AI শিক্ষক",
@@ -57,7 +64,14 @@
       exLbl: "উদাহরণ",
       tipLbl: "সাধারণ ভুল / টিপস",
       dictLbl: "অভিধান ও অনুবাদ",
-      close: "বন্ধ করুন"
+      close: "বন্ধ করুন",
+      micTitle: "কথা বলে প্রশ্ন করুন",
+      micStop: "শোনা বন্ধ করুন",
+      listening: "বাংলায় শুনছি… এখন বলুন",
+      micUnsupported: "এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। দয়া করে Chrome বা Edge ব্যবহার করুন।",
+      micDenied: "মাইক্রোফোনের অনুমতি বন্ধ আছে। ব্রাউজার সেটিংস থেকে মাইক্রোফোন অনুমতি দিয়ে আবার চেষ্টা করুন।",
+      micNoSpeech: "কিছু শোনা যায়নি — মাইকে ট্যাপ করে পরিষ্কারভাবে বলুন।",
+      micError: "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।"
     },
     hi: {
       fab: "AI शिक्षक",
@@ -76,7 +90,14 @@
       exLbl: "उदाहरण",
       tipLbl: "आम गलती / टिप",
       dictLbl: "शब्दकोश और अनुवाद",
-      close: "बंद करें"
+      close: "बंद करें",
+      micTitle: "बोलकर अपना सवाल पूछें",
+      micStop: "सुनना बंद करें",
+      listening: "हिन्दी में सुन रहा हूँ… अब बोलें",
+      micUnsupported: "इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है। कृपया Chrome या Edge का उपयोग करें।",
+      micDenied: "माइक्रोफ़ोन की अनुमति बंद है। ब्राउज़र सेटिंग्स में माइक्रोफ़ोन की अनुमति दें और फिर से प्रयास करें।",
+      micNoSpeech: "कुछ सुनाई नहीं दिया — माइक पर टैप करके साफ़ बोलें।",
+      micError: "माइक्रोफ़ोन शुरू नहीं हो सका। कृपया फिर से प्रयास करें।"
     }
   };
 
@@ -587,15 +608,119 @@
       + ".egcl-speak{margin-top:7px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 9px;border-radius:999px;"
       + "border:1px solid rgba(31,75,74,0.28);background:#fff;color:#163736;cursor:pointer}"
       + ".egcl-speak:hover{background:#1f4b4a;color:#fff}"
-      + ".egcl-ai-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid rgba(31,75,74,0.12);background:rgba(255,255,255,0.72)}"
-      + ".egcl-ai-form input{flex:1;padding:9px 12px;border-radius:11px;border:1px solid rgba(31,75,74,0.22);background:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:14px;color:#232320;outline:none}"
+      + ".egcl-mic-bar{display:none;align-items:center;gap:8px;padding:6px 14px;background:rgba(180,70,61,0.10);border-top:1px solid rgba(180,70,61,0.22);font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8c2820;font-weight:600}"
+      + ".egcl-mic-bar.show{display:flex}"
+      + ".egcl-mic-dot{width:8px;height:8px;border-radius:50%;background:#c0392b;animation:egclMicBlink 1s infinite}"
+      + "@keyframes egclMicBlink{0%,100%{opacity:1}50%{opacity:.25}}"
+      + ".egcl-ai-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid rgba(31,75,74,0.12);background:rgba(255,255,255,0.72);align-items:center}"
+      + ".egcl-ai-form input{flex:1;min-width:0;padding:9px 12px;border-radius:11px;border:1px solid rgba(31,75,74,0.22);background:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:14px;color:#232320;outline:none}"
       + ".egcl-ai-form input:focus{border-color:#1f4b4a}"
-      + ".egcl-ai-form button{padding:9px 14px;border-radius:11px;border:none;background:#7b4791;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;cursor:pointer}"
-      + ".egcl-ai-form button:hover{background:#5a2e6d}"
+      + ".egcl-ai-mic{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid rgba(31,75,74,0.28);background:#fff;color:#1f4b4a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:all .16s ease}"
+      + ".egcl-ai-mic:hover{background:rgba(31,75,74,0.10);border-color:#1f4b4a}"
+      + ".egcl-ai-mic.recording{background:#c0392b;border-color:#c0392b;color:#fff;animation:egclMicPulse 1.25s infinite}"
+      + "@keyframes egclMicPulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,0.52)}70%{box-shadow:0 0 0 9px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}"
+      + ".egcl-ai-send{padding:9px 14px;border-radius:11px;border:none;background:#7b4791;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}"
+      + ".egcl-ai-send:hover{background:#5a2e6d}"
       + "@media (max-width:480px){.egcl-ai-fab{right:12px;bottom:12px;padding:10px 13px}.egcl-ai-panel{right:12px;bottom:64px}}";
     var st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);
+  }
+
+  var MIC_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>';
+  var STOP_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>';
+  var activeRec = null;
+  var isListening = false;
+
+  function setMicUI(listening) {
+    isListening = listening;
+    var micBtn = document.getElementById("egclAiMic");
+    var bar = document.getElementById("egclMicBar");
+    var txt = document.getElementById("egclMicTxt");
+    if (micBtn) {
+      micBtn.classList.toggle("recording", listening);
+      micBtn.innerHTML = listening ? STOP_ICON : MIC_ICON;
+      micBtn.title = listening ? UI[currentLang].micStop : UI[currentLang].micTitle;
+      micBtn.setAttribute("aria-label", micBtn.title);
+      micBtn.setAttribute("aria-pressed", listening ? "true" : "false");
+    }
+    if (bar) bar.classList.toggle("show", listening);
+    if (txt) txt.textContent = UI[currentLang].listening;
+  }
+
+  function stopMic() {
+    if (activeRec) {
+      try { activeRec.abort(); } catch (e) {}
+      activeRec = null;
+    }
+    setMicUI(false);
+  }
+
+  function startMic() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      appendBotNotice(UI[currentLang].micUnsupported);
+      return;
+    }
+    if (isListening) {
+      stopMic();
+      return;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    var inp = document.getElementById("egclAiInput");
+    var rec = new SR();
+    activeRec = rec;
+    rec.lang = LANGS[currentLang].voice;
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    var finalText = "";
+    var hadError = false;
+
+    rec.onstart = function () {
+      setMicUI(true);
+    };
+    rec.onresult = function (e) {
+      var interim = "";
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var piece = e.results[i][0] ? e.results[i][0].transcript : "";
+        if (e.results[i].isFinal) finalText += piece + " ";
+        else interim += piece;
+      }
+      if (inp) inp.value = (finalText + interim).trim();
+    };
+    rec.onerror = function (ev) {
+      hadError = true;
+      var code = ev && ev.error;
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        appendBotNotice(UI[currentLang].micDenied);
+      } else if (code === "no-speech") {
+        appendBotNotice(UI[currentLang].micNoSpeech);
+      } else if (code !== "aborted") {
+        appendBotNotice(UI[currentLang].micError);
+      }
+    };
+    rec.onend = function () {
+      var spoken = (finalText || (inp ? inp.value : "")).trim();
+      activeRec = null;
+      setMicUI(false);
+      if (!hadError && spoken) {
+        if (inp) inp.value = "";
+        handleQuery(spoken, false, true);
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (err) {
+      activeRec = null;
+      setMicUI(false);
+      appendBotNotice(UI[currentLang].micError);
+    }
   }
 
   function buildUI() {
@@ -623,9 +748,11 @@
       '</div>' +
       '<div class="egcl-ai-chips" id="egclAiChips"></div>' +
       '<div class="egcl-ai-msgs" id="egclAiMsgs"></div>' +
+      '<div class="egcl-mic-bar" id="egclMicBar" aria-live="polite"><span class="egcl-mic-dot"></span><span id="egclMicTxt"></span></div>' +
       '<form class="egcl-ai-form" id="egclAiForm">' +
         '<input type="text" id="egclAiInput" autocomplete="off" />' +
-        '<button type="submit" id="egclAiSend"></button>' +
+        '<button type="button" class="egcl-ai-mic" id="egclAiMic" aria-pressed="false">' + MIC_ICON + '</button>' +
+        '<button type="submit" class="egcl-ai-send" id="egclAiSend"></button>' +
       '</form>';
 
     document.body.appendChild(fab);
@@ -635,21 +762,29 @@
       panel.classList.toggle("open");
       if (panel.classList.contains("open")) {
         document.getElementById("egclAiInput").focus();
+      } else {
+        stopMic();
       }
     });
     document.getElementById("egclAiClose").addEventListener("click", function () {
+      stopMic();
       panel.classList.remove("open");
     });
+    document.getElementById("egclAiMic").addEventListener("click", startMic);
     panel.querySelectorAll("[data-egcl-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () { setLang(btn.getAttribute("data-egcl-lang")); });
+      btn.addEventListener("click", function () {
+        stopMic();
+        setLang(btn.getAttribute("data-egcl-lang"));
+      });
     });
     document.getElementById("egclAiForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      if (isListening) stopMic();
       var inp = document.getElementById("egclAiInput");
       var q = inp.value.trim();
       if (!q) return;
       inp.value = "";
-      handleQuery(q);
+      handleQuery(q, false, false);
     });
 
     refreshChrome();
@@ -670,6 +805,7 @@
     if (inp) inp.placeholder = u.placeholder;
     var se = document.getElementById("egclAiSend");
     if (se) se.textContent = u.send;
+    setMicUI(isListening);
 
     document.querySelectorAll("[data-egcl-lang]").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-egcl-lang") === currentLang);
@@ -785,7 +921,22 @@
       .replace(/\n/g, "<br>");
   }
 
-  async function askRealAI(question) {
+  async function liveTrToEn(text) {
+    var clean = String(text || "").trim().slice(0, 480);
+    if (!clean) return "";
+    var gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=" + encodeURIComponent(clean);
+    try {
+      var r = await fetch(gUrl);
+      if (r.ok) {
+        var j = await r.json();
+        var out = (j && Array.isArray(j[0])) ? j[0].map(function (seg) { return seg && seg[0] ? seg[0] : ""; }).join("").trim() : "";
+        if (out) return out;
+      }
+    } catch (e) {}
+    return clean;
+  }
+
+  async function askRealAI(question, autoSpeak) {
     var box = document.getElementById("egclAiMsgs");
     var loading = document.createElement("div");
     loading.className = "egcl-msg bot";
@@ -794,12 +945,15 @@
     box.appendChild(loading);
     scrollBottom();
 
+    // If the student spoke or typed in Bengali/Hindi, translate to English first so the LLM answers accurately.
+    var enQuestion = /[^\x00-\x7F]/.test(question) ? await liveTrToEn(question) : question;
+
     var pageCtx = document.title ? ("Current lesson page: " + document.title + ". ") : "";
     var sysPrompt = "You are a friendly, expert English grammar teacher on Grammar Context Lab. " + pageCtx +
       "Answer the student's EXACT question clearly and accurately in simple English (3-6 short sentences with 1-2 concrete examples). " +
       "Never switch topics or give a canned answer.";
 
-    chatHistory.push({ role: "user", content: question });
+    chatHistory.push({ role: "user", content: enQuestion });
     var recent = chatHistory.slice(-8);
 
     var enAnswer = "";
@@ -853,9 +1007,13 @@
         "<button type='button' class='egcl-speak'>🔊 " + u.speak + "</button>" +
         "<span style='font-family:\"IBM Plex Mono\",monospace;font-size:9px;opacity:.65'>Live AI</span>" +
       "</div>";
+    var spokenOut = (translated || enAnswer).replace(/\*\*/g, "").replace(/[`*_#]/g, "");
     loading.querySelector(".egcl-speak").addEventListener("click", function () {
-      speakText(translated || enAnswer.replace(/\*\*/g, ""), capturedLang);
+      speakText(spokenOut, capturedLang);
     });
+    if (autoSpeak) {
+      speakText(spokenOut, capturedLang);
+    }
     scrollBottom();
   }
 
@@ -921,7 +1079,7 @@
     scrollBottom();
   }
 
-  function handleQuery(raw, fromChip) {
+  function handleQuery(raw, fromChip, autoSpeak) {
     var q = String(raw || "").trim();
     if (!q) return;
     appendUser(q);
@@ -934,12 +1092,12 @@
       }
     }
     // Single dictionary word (no spaces, no question mark) -> live dictionary + BN/HI
-    if (/^[a-zA-Z'-]+$/.test(q) && q.length >= 2) {
+    if (/^[a-zA-Z'-]+$/.test(q) && q.length >= 2 && !autoSpeak) {
       lookupWord(q);
       return;
     }
-    // ALL free-form user questions go directly to the REAL AI model!
-    askRealAI(q);
+    // ALL free-form user questions (and spoken questions) go directly to the REAL AI model!
+    askRealAI(q, !!autoSpeak);
   }
 
   window.egclAsk = function (query, forceLang) {

@@ -40,10 +40,10 @@
   }
   a{color:var(--teal-deep)}
   header{border-bottom:var(--glass-border);position:sticky;top:0;background:rgba(237,233,222,0.45);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);z-index:10}
-  .header-inner{max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .header-inner{max-width:1240px;margin:0 auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
   .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
   .brand-name{font-family:var(--font-display);font-weight:600;font-size:20px}
-  nav a{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);text-decoration:none;margin-left:20px}
+  nav a{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);text-decoration:none;margin-left:12px;white-space:nowrap}
   nav a:hover{color:var(--teal-deep)}
   .hero{max-width:1100px;margin:0 auto;padding:70px 24px 50px}
   .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:14px}
@@ -118,7 +118,8 @@
 <header>
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">EN</span><span class="brand-name">Grammar Context Lab</span></a>
-    <nav><a href="index.html" aria-current="page">Home</a><a href="tools.html">Lessons</a><a href="parts-of-speech.html">Parts of Speech</a><a href="verbs.html">Verbs</a><a href="prepositions.html">Prepositions</a><a href="conjunctions.html">Conjunctions</a><a href="voice-narration.html">Voice &amp; Narration</a><a href="about.html">About</a></nav>
+    <nav><a href="index.html" aria-current="page">Home</a><a href="tools.html">Lessons</a><a href="parts-of-speech.html">Parts of Speech</a><a href="verbs.html">Verbs</a><a href="prepositions.html">Prepositions</a><a href="conjunctions.html">Conjunctions</a><a href="voice-narration.html">Voice &amp; Narration</a>
+      <a href="pronunciation.html">Pronunciation</a><a href="about.html">About</a></nav>
   </div>
 </header>
 
@@ -134,6 +135,7 @@
       <a class="btn btn-ghost" href="prepositions.html">Prepositions</a>
       <a class="btn btn-ghost" href="conjunctions.html">Conjunctions</a>
       <a class="btn btn-ghost" href="voice-narration.html">Voice &amp; Narration</a>
+      <a class="btn btn-ghost" href="pronunciation.html">Pronunciation</a>
     </div>
   </section>
 
@@ -430,6 +432,6 @@
     location.href = "tools.html";
   });
 </script>
-<script src="assistant.js" defer></script>
+<script src="assistant.js?v=2" defer></script>
 </body>
 </html>
