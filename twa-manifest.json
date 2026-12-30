@@ -1,0 +1,29 @@
+{
+  "packageId": "com.mathintphys.grammarlab",
+  "host": "mathintphys.com",
+  "name": "English Grammar Context Lab",
+  "launcherName": "Grammar Lab",
+  "display": "standalone",
+  "themeColor": "#1f4b4a",
+  "navigationColor": "#1f4b4a",
+  "backgroundColor": "#e9e4d6",
+  "startUrl": "/Grammar-context-lab/",
+  "iconUrl": "https://mathintphys.com/Grammar-context-lab/icon-512.png",
+  "maskableIconUrl": "https://mathintphys.com/Grammar-context-lab/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "androidkey"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "webManifestUrl": "https://mathintphys.com/Grammar-context-lab/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": { "enabled": false },
+  "enableNotifications": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://mathintphys.com/Grammar-context-lab/",
+  "minSdkVersion": 21
+}

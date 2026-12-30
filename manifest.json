@@ -1,0 +1,57 @@
+{
+  "id": "/Grammar-context-lab/",
+  "name": "English Grammar Context Lab",
+  "short_name": "Grammar Lab",
+  "description": "Learn English grammar through real stories, narrated videos in English, বাংলা & हिन्दी, visual pronunciation guides, and a live AI Tutor.",
+  "lang": "en",
+  "start_url": "/Grammar-context-lab/?source=pwa",
+  "scope": "/Grammar-context-lab/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#e9e4d6",
+  "theme_color": "#1f4b4a",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "12 Tenses & Videos",
+      "short_name": "Tenses",
+      "url": "/Grammar-context-lab/verbs.html"
+    },
+    {
+      "name": "Prepositions",
+      "short_name": "Prepositions",
+      "url": "/Grammar-context-lab/prepositions.html"
+    },
+    {
+      "name": "Pronunciation Guide",
+      "short_name": "Pronunciation",
+      "url": "/Grammar-context-lab/pronunciation.html"
+    },
+    {
+      "name": "Conjunctions",
+      "short_name": "Conjunctions",
+      "url": "/Grammar-context-lab/conjunctions.html"
+    }
+  ]
+}

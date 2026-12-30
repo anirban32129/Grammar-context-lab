@@ -45,7 +45,19 @@
       micUnsupported: "Voice input isn't supported in this browser. Try Chrome or Edge on desktop/Android.",
       micDenied: "Microphone permission was blocked. Allow microphone access in your browser settings and try again.",
       micNoSpeech: "I didn't hear anything — tap the mic and speak clearly.",
-      micError: "Could not start the microphone. Please try again."
+      micError: "Could not start the microphone. Please try again.",
+      installApp: "Install App",
+      openChrome: "Open in Chrome",
+      copyLink: "Copy link",
+      copied: "Link copied!",
+      retryMic: "Retry mic",
+      micInAppAndroid: "You opened this inside an in-app browser (such as WhatsApp, Instagram, Telegram, or Google App), which blocks microphone access. Tap 'Open in Chrome' below or install it as an app so the mic works!",
+      micInAppIOS: "This in-app browser blocks the microphone. Tap ⋯ or Share → 'Open in Safari', then tap Share → 'Add to Home Screen' to use it as an app.",
+      micInsecure: "The microphone requires HTTPS or an installed app. Open https://mathintphys.com/Grammar-context-lab/ in Chrome or Safari.",
+      micStandaloneDenied: "Microphone is turned off in this app's permissions. Open Phone Settings → Apps → Grammar Lab → Permissions → Microphone → Allow, then tap Retry mic.",
+      iosInstallGuide: "To install Grammar Lab as an app on iPhone/iPad: open in Safari, tap the Share button (↑), then tap 'Add to Home Screen'.",
+      manualInstallGuide: "To install as an app: tap your browser menu (⋮) and choose 'Install app' or 'Add to Home screen'.",
+      installedMsg: "Grammar Lab is installed! Open it from your home screen anytime."
     },
     bn: {
       fab: "AI শিক্ষক",
@@ -71,7 +83,19 @@
       micUnsupported: "এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। দয়া করে Chrome বা Edge ব্যবহার করুন।",
       micDenied: "মাইক্রোফোনের অনুমতি বন্ধ আছে। ব্রাউজার সেটিংস থেকে মাইক্রোফোন অনুমতি দিয়ে আবার চেষ্টা করুন।",
       micNoSpeech: "কিছু শোনা যায়নি — মাইকে ট্যাপ করে পরিষ্কারভাবে বলুন।",
-      micError: "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।"
+      micError: "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।",
+      installApp: "অ্যাপ ইনস্টল",
+      openChrome: "Chrome-এ খুলুন",
+      copyLink: "লিংক কপি",
+      copied: "লিংক কপি হয়েছে!",
+      retryMic: "আবার চেষ্টা",
+      micInAppAndroid: "আপনি এটি WhatsApp, Instagram বা Google-এর মিনি-ব্রাউজারে খুলেছেন, যা মাইক্রোফোন বন্ধ করে দেয়। নিচের 'Chrome-এ খুলুন' ট্যাপ করুন অথবা অ্যাপ হিসেবে ইনস্টল করুন!",
+      micInAppIOS: "এই ইন-অ্যাপ ব্রাউজার মাইক্রোফোন বন্ধ রাখে। ⋯ বা Share → 'Open in Safari' চাপুন, তারপর 'Add to Home Screen' দিয়ে অ্যাপ বানিয়ে নিন।",
+      micInsecure: "মাইক্রোফোন শুধু নিরাপদ HTTPS লিংক বা ইনস্টল করা অ্যাপে কাজ করে।",
+      micStandaloneDenied: "অ্যাপ সেটিংসে মাইক্রোফোন বন্ধ আছে। Phone Settings → Apps → Grammar Lab → Permissions → Microphone → Allow করুন।",
+      iosInstallGuide: "iPhone/iPad-এ অ্যাপ ইনস্টল করতে: Safari-তে Share (↑) → 'Add to Home Screen' ট্যাপ করুন।",
+      manualInstallGuide: "অ্যাপ হিসেবে ইনস্টল করতে: ব্রাউজার মেনু (⋮) খুলে 'Install app' বা 'Add to Home screen' চাপুন।",
+      installedMsg: "Grammar Lab ইনস্টল হয়ে গেছে! এখন হোম স্ক্রিন থেকে সরাসরি খুলুন।"
     },
     hi: {
       fab: "AI शिक्षक",
@@ -97,7 +121,19 @@
       micUnsupported: "इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है। कृपया Chrome या Edge का उपयोग करें।",
       micDenied: "माइक्रोफ़ोन की अनुमति बंद है। ब्राउज़र सेटिंग्स में माइक्रोफ़ोन की अनुमति दें और फिर से प्रयास करें।",
       micNoSpeech: "कुछ सुनाई नहीं दिया — माइक पर टैप करके साफ़ बोलें।",
-      micError: "माइक्रोफ़ोन शुरू नहीं हो सका। कृपया फिर से प्रयास करें।"
+      micError: "माइक्रोफ़ोन शुरू नहीं हो सका। कृपया फिर से प्रयास करें।",
+      installApp: "ऐप इंस्टॉल",
+      openChrome: "Chrome में खोलें",
+      copyLink: "लिंक कॉपी",
+      copied: "लिंक कॉपी हो गया!",
+      retryMic: "फिर कोशिश करें",
+      micInAppAndroid: "आपने यह पेज WhatsApp, Instagram या Google के मिनी-ब्राउज़र में खोला है, जो माइक ब्लॉक कर देता है। नीचे 'Chrome में खोलें' टैप करें या इसे ऐप की तरह इंस्टॉल करें!",
+      micInAppIOS: "यह इन-ऐप ब्राउज़र माइक ब्लॉक करता है। ⋯ या Share → 'Open in Safari' टैप करें, फिर 'Add to Home Screen' से ऐप बनाएँ।",
+      micInsecure: "माइक्रोफ़ोन केवल सुरक्षित HTTPS लिंक या इंस्टॉल किए गए ऐप में काम करता है।",
+      micStandaloneDenied: "ऐप सेटिंग्स में माइक बंद है। Phone Settings → Apps → Grammar Lab → Permissions → Microphone → Allow करें।",
+      iosInstallGuide: "iPhone/iPad पर ऐप इंस्टॉल करने के लिए: Safari में Share (↑) → 'Add to Home Screen' टैप करें।",
+      manualInstallGuide: "ऐप की तरह इंस्टॉल करने के लिए: ब्राउज़र मेनू (⋮) → 'Install app' या 'Add to Home screen' दबाएँ।",
+      installedMsg: "Grammar Lab इंस्टॉल हो गया! अब होम स्क्रीन से सीधे खोलें।"
     }
   };
 
@@ -588,6 +624,14 @@
       + ".egcl-ai-head h3{margin:0;font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.15}"
       + ".egcl-ai-head p{margin:2px 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;opacity:.86}"
       + ".egcl-ai-close{background:rgba(255,255,255,0.16);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}"
+      + ".egcl-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}"
+      + ".egcl-install-btn{background:rgba(227,167,62,0.95);color:#163736;border:none;border-radius:999px;padding:4px 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}"
+      + ".egcl-install-btn:hover{background:#f2be5c}"
+      + ".egcl-install-btn.hidden{display:none}"
+      + ".egcl-help-card{align-self:stretch;background:rgba(254,243,199,0.92);border:1px solid rgba(180,83,9,0.30);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:#78350f}"
+      + ".egcl-help-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}"
+      + ".egcl-help-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid rgba(31,75,74,0.28);background:#fff;color:#163736;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}"
+      + ".egcl-help-btn.primary{background:#1f4b4a;border-color:#1f4b4a;color:#fff}"
       + ".egcl-ai-langs{display:flex;gap:6px;padding:9px 14px;background:rgba(31,75,74,0.06);border-bottom:1px solid rgba(31,75,74,0.10)}"
       + ".egcl-ai-langs button{flex:1;padding:6px 8px;border-radius:999px;border:1px solid rgba(31,75,74,0.22);"
       + "background:#fff;color:#163736;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .14s}"
@@ -656,10 +700,154 @@
     setMicUI(false);
   }
 
+  var deferredInstallPrompt = null;
+
+  function isStandaloneApp() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  function detectBrowserEnv() {
+    var ua = (navigator.userAgent || "");
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var isKnownInApp = /(FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|GSA\/|MicroMessenger|Twitter|Snapchat|LinkedInApp|TikTok|BytedanceWebview)/i.test(ua);
+    var isAndroidWV = isAndroid && /; wv\)/i.test(ua);
+    var isIOSWV = isIOS && !/Safari/i.test(ua);
+    return {
+      isAndroid: isAndroid,
+      isIOS: isIOS,
+      isInApp: isKnownInApp || isAndroidWV || isIOSWV,
+      isStandalone: isStandaloneApp()
+    };
+  }
+
+  function chromeIntentUrl() {
+    var href = location.href.replace(/^https?:\/\//i, "");
+    return "intent://" + href + "#Intent;scheme=https;package=com.android.chrome;end";
+  }
+
+  function triggerInstallApp() {
+    var u = UI[currentLang];
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(function (res) {
+        if (res && res.outcome === "accepted") {
+          appendBotNotice(u.installedMsg);
+        }
+        deferredInstallPrompt = null;
+        var b = document.getElementById("egclInstallBtn");
+        if (b && isStandaloneApp()) b.classList.add("hidden");
+      }).catch(function () {});
+      return;
+    }
+    var env = detectBrowserEnv();
+    if (env.isIOS) {
+      appendBotNotice(u.iosInstallGuide);
+    } else if (env.isAndroid && env.isInApp) {
+      appendMicHelpCard("inapp-android");
+    } else {
+      appendBotNotice(u.manualInstallGuide);
+    }
+  }
+  window.egclInstallApp = triggerInstallApp;
+
+  function setupPWA() {
+    try {
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("/Grammar-context-lab/sw.js", { scope: "/Grammar-context-lab/" }).catch(function () {});
+      }
+    } catch (e) {}
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      var btn = document.getElementById("egclInstallBtn");
+      if (btn) btn.classList.remove("hidden");
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      var btn = document.getElementById("egclInstallBtn");
+      if (btn) btn.classList.add("hidden");
+      appendBotNotice(UI[currentLang].installedMsg);
+    });
+  }
+
+  function appendMicHelpCard(kind) {
+    var box = document.getElementById("egclAiMsgs");
+    if (!box) return;
+    var u = UI[currentLang];
+    var env = detectBrowserEnv();
+    var msg = u.micDenied;
+    if (kind === "inapp-android") msg = u.micInAppAndroid;
+    else if (kind === "inapp-ios") msg = u.micInAppIOS;
+    else if (kind === "insecure") msg = u.micInsecure;
+    else if (kind === "standalone") msg = u.micStandaloneDenied;
+    else if (kind === "unsupported") msg = u.micUnsupported;
+
+    var card = document.createElement("div");
+    card.className = "egcl-help-card";
+    var textEl = document.createElement("div");
+    textEl.textContent = msg;
+    card.appendChild(textEl);
+
+    var actions = document.createElement("div");
+    actions.className = "egcl-help-actions";
+
+    if (env.isAndroid && (kind === "inapp-android" || kind === "unsupported" || kind === "denied")) {
+      var openA = document.createElement("a");
+      openA.className = "egcl-help-btn primary";
+      openA.href = chromeIntentUrl();
+      openA.textContent = "🌐 " + u.openChrome;
+      actions.appendChild(openA);
+    }
+
+    if (!env.isStandalone && kind !== "standalone") {
+      var inst = document.createElement("button");
+      inst.type = "button";
+      inst.className = "egcl-help-btn" + (env.isAndroid && kind === "inapp-android" ? "" : " primary");
+      inst.textContent = "📲 " + u.installApp;
+      inst.addEventListener("click", triggerInstallApp);
+      actions.appendChild(inst);
+    }
+
+    var copyB = document.createElement("button");
+    copyB.type = "button";
+    copyB.className = "egcl-help-btn";
+    copyB.textContent = "📋 " + u.copyLink;
+    copyB.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () {
+          copyB.textContent = "✓ " + u.copied;
+        }).catch(function () {});
+      }
+    });
+    actions.appendChild(copyB);
+
+    if (kind !== "unsupported" && kind !== "insecure") {
+      var retryB = document.createElement("button");
+      retryB.type = "button";
+      retryB.className = "egcl-help-btn";
+      retryB.textContent = "🎤 " + u.retryMic;
+      retryB.addEventListener("click", startMic);
+      actions.appendChild(retryB);
+    }
+
+    card.appendChild(actions);
+    box.appendChild(card);
+    scrollBottom();
+  }
+
   function startMic() {
+    var env = detectBrowserEnv();
+    if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      appendMicHelpCard("insecure");
+      return;
+    }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      appendBotNotice(UI[currentLang].micUnsupported);
+      appendMicHelpCard(env.isInApp ? (env.isAndroid ? "inapp-android" : "inapp-ios") : "unsupported");
       return;
     }
     if (isListening) {
@@ -697,7 +885,9 @@
       hadError = true;
       var code = ev && ev.error;
       if (code === "not-allowed" || code === "service-not-allowed") {
-        appendBotNotice(UI[currentLang].micDenied);
+        if (env.isStandalone) appendMicHelpCard("standalone");
+        else if (env.isInApp) appendMicHelpCard(env.isAndroid ? "inapp-android" : "inapp-ios");
+        else appendMicHelpCard("denied");
       } else if (code === "no-speech") {
         appendBotNotice(UI[currentLang].micNoSpeech);
       } else if (code !== "aborted") {
@@ -739,7 +929,10 @@
     panel.innerHTML =
       '<div class="egcl-ai-head">' +
         '<div><h3 id="egclAiTitle"></h3><p id="egclAiSub"></p></div>' +
-        '<button type="button" class="egcl-ai-close" id="egclAiClose" aria-label="Close">×</button>' +
+        '<div class="egcl-head-actions">' +
+          '<button type="button" class="egcl-install-btn' + (isStandaloneApp() ? ' hidden' : '') + '" id="egclInstallBtn">📲 Install</button>' +
+          '<button type="button" class="egcl-ai-close" id="egclAiClose" aria-label="Close">×</button>' +
+        '</div>' +
       '</div>' +
       '<div class="egcl-ai-langs" role="group" aria-label="Explanation language">' +
         '<button type="button" data-egcl-lang="en">English</button>' +
@@ -770,6 +963,8 @@
       stopMic();
       panel.classList.remove("open");
     });
+    var instBtn = document.getElementById("egclInstallBtn");
+    if (instBtn) instBtn.addEventListener("click", triggerInstallApp);
     document.getElementById("egclAiMic").addEventListener("click", startMic);
     panel.querySelectorAll("[data-egcl-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -805,6 +1000,8 @@
     if (inp) inp.placeholder = u.placeholder;
     var se = document.getElementById("egclAiSend");
     if (se) se.textContent = u.send;
+    var ib = document.getElementById("egclInstallBtn");
+    if (ib) ib.textContent = "📲 " + u.installApp;
     setMicUI(isListening);
 
     document.querySelectorAll("[data-egcl-lang]").forEach(function (b) {
@@ -1200,6 +1397,7 @@
   }
 
   function init() {
+    setupPWA();
     injectStyles();
     buildUI();
     attachStageTranslator();

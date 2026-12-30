@@ -121,6 +121,13 @@
   @media (max-width:900px){.pair-grid{grid-template-columns:1fr}.silent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:540px){.pair-sides{grid-template-columns:1fr}.silent-grid{grid-template-columns:1fr}nav a{margin-left:8px;font-size:11px}}
 </style>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Grammar Lab" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 </head>
 <body>
 <header>
@@ -378,11 +385,31 @@
     { word: "honest", silentIdx: 0, say: "/ˈɒnɪst/  (like 'on-ist')", pic: "🤝", tip: "Silent H — takes 'an honest'" }
   ];
 
+  function showMicHelp(bar, resEl, reason){
+    var ua = navigator.userAgent || "";
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var isInApp = /(FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|GSA\/|MicroMessenger|Twitter|Snapchat|LinkedInApp|TikTok|BytedanceWebview)/i.test(ua) || (isAndroid && /; wv\)/i.test(ua)) || (isIOS && !/Safari/i.test(ua));
+    var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    var intentUrl = "intent://" + location.href.replace(/^https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+    resEl.className = "mic-res try";
+    resEl.textContent = isInApp ? "Blocked in in-app browser" : (reason === "unsupported" ? "Use Chrome / Edge" : "Allow mic permission");
+    if (isInApp && isAndroid) {
+      bar.innerHTML = 'This mini-browser blocks the mic. <a href="' + intentUrl + '" style="display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:999px;background:#1f4b4a;color:#fff;text-decoration:none;font-weight:600">🌐 Open in Chrome</a> <button type="button" onclick="window.egclInstallApp && window.egclInstallApp()" style="padding:4px 10px;border-radius:999px;border:1px solid #1f4b4a;background:#fff;color:#1f4b4a;cursor:pointer;font-weight:600">📲 Install App</button>';
+    } else if (isInApp && isIOS) {
+      bar.innerHTML = 'This in-app browser blocks the mic. Tap <strong>⋯</strong> or <strong>Share → Open in Safari</strong>, then <strong>Add to Home Screen</strong> to install Grammar Lab as an app.';
+    } else if (isStandalone) {
+      bar.innerHTML = 'Microphone is turned off for this app. Open <strong>Phone Settings → Apps → Grammar Lab → Permissions → Microphone → Allow</strong>.';
+    } else {
+      bar.innerHTML = 'Microphone was blocked by your browser. Click the address-bar lock/settings icon → <strong>Microphone → Allow</strong>, or <button type="button" onclick="window.egclInstallApp && window.egclInstallApp()" style="padding:3px 10px;border-radius:999px;border:1px solid #1f4b4a;background:#1f4b4a;color:#fff;cursor:pointer;font-weight:600">📲 Install as App</button>.';
+    }
+  }
+
   function startWordMic(targetWord, btn, resEl){
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var bar = document.getElementById("practiceBar");
     if (!SR) {
-      bar.textContent = "Microphone speech check isn't supported in this browser. Try Chrome or Edge on desktop/Android!";
+      showMicHelp(bar, resEl, "unsupported");
       return;
     }
     if (activeRec) {
@@ -419,14 +446,24 @@
       }
     };
     rec.onerror = function(ev){
-      resEl.className = "mic-res try";
-      resEl.textContent = ev.error === "not-allowed" ? "Allow mic permission" : "Try again";
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+        showMicHelp(bar, resEl, "denied");
+      } else {
+        resEl.className = "mic-res try";
+        resEl.textContent = ev.error === "no-speech" ? "No speech heard" : "Try again";
+      }
     };
     rec.onend = function(){
       btn.classList.remove("rec");
       activeRec = null;
     };
-    rec.start();
+    try {
+      rec.start();
+    } catch (e) {
+      btn.classList.remove("rec");
+      activeRec = null;
+      showMicHelp(bar, resEl, "denied");
+    }
   }
 
   function makeWordBox(info){
@@ -501,6 +538,6 @@
   });
 })();
 </script>
-<script src="assistant.js?v=2" defer></script>
+<script src="assistant.js?v=3" defer></script>
 </body>
 </html>
