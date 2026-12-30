@@ -692,7 +692,19 @@
     if (txt) txt.textContent = UI[currentLang].listening;
   }
 
+  var nativeMicActive = false;
+
+  function hasNativeAndroidVoice() {
+    try {
+      return !!(window.AndroidBridge && typeof window.AndroidBridge.startSpeech === "function");
+    } catch (e) { return false; }
+  }
+
   function stopMic() {
+    if (nativeMicActive && hasNativeAndroidVoice()) {
+      nativeMicActive = false;
+      try { window.AndroidBridge.stopSpeech(); } catch (e) {}
+    }
     if (activeRec) {
       try { activeRec.abort(); } catch (e) {}
       activeRec = null;
@@ -704,7 +716,8 @@
 
   function isStandaloneApp() {
     try {
-      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      return hasNativeAndroidVoice() ||
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
         window.navigator.standalone === true;
     } catch (e) { return false; }
   }
@@ -840,6 +853,57 @@
   }
 
   function startMic() {
+    if (isListening) {
+      stopMic();
+      return;
+    }
+    var inp = document.getElementById("egclAiInput");
+    if (hasNativeAndroidVoice()) {
+      if (window.AndroidBridge && window.AndroidBridge.stopSpeak) {
+        try { window.AndroidBridge.stopSpeak(); } catch (e) {}
+      }
+      var nativeFinal = "";
+      var nativeErr = false;
+      nativeMicActive = true;
+      window.__androidVoiceEvent = function (type, text) {
+        if (type === "start") {
+          setMicUI(true);
+        } else if (type === "interim") {
+          if (inp) inp.value = String(text || "").trim();
+        } else if (type === "final") {
+          nativeFinal = String(text || "").trim();
+          if (inp) inp.value = nativeFinal;
+        } else if (type === "not-allowed") {
+          nativeErr = true;
+          appendMicHelpCard("standalone");
+        } else if (type === "no-speech") {
+          nativeErr = true;
+          appendBotNotice(UI[currentLang].micNoSpeech);
+        } else if (type === "unsupported") {
+          nativeErr = true;
+          appendBotNotice(UI[currentLang].micUnsupported);
+        } else if (type === "error") {
+          nativeErr = true;
+          appendBotNotice(UI[currentLang].micError);
+        } else if (type === "end") {
+          nativeMicActive = false;
+          setMicUI(false);
+          if (!nativeErr && nativeFinal) {
+            if (inp) inp.value = "";
+            handleQuery(nativeFinal, false, true);
+          }
+        }
+      };
+      try {
+        setMicUI(true);
+        window.AndroidBridge.startSpeech(LANGS[currentLang].voice);
+      } catch (err) {
+        nativeMicActive = false;
+        setMicUI(false);
+        appendBotNotice(UI[currentLang].micError);
+      }
+      return;
+    }
     var env = detectBrowserEnv();
     if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
       appendMicHelpCard("insecure");
@@ -848,10 +912,6 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       appendMicHelpCard(env.isInApp ? (env.isAndroid ? "inapp-android" : "inapp-ios") : "unsupported");
-      return;
-    }
-    if (isListening) {
-      stopMic();
       return;
     }
     if ("speechSynthesis" in window) {
@@ -1056,6 +1116,12 @@
   }
 
   function speakText(text, langCode) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.speak === "function") {
+      try {
+        window.AndroidBridge.speak(String(text || ""), (LANGS[langCode] || LANGS.en).voice);
+        return;
+      } catch (e) {}
+    }
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);

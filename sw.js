@@ -1,5 +1,5 @@
 /* Grammar Context Lab — Service Worker (App Shell + Offline Cache) */
-const CACHE_NAME = "egcl-app-v1";
+const CACHE_NAME = "egcl-app-v2";
 const CORE_ASSETS = [
   "/Grammar-context-lab/",
   "/Grammar-context-lab/index.html",
@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   "/Grammar-context-lab/voice-narration.html",
   "/Grammar-context-lab/parts-of-speech.html",
   "/Grammar-context-lab/pronunciation.html",
-  "/Grammar-context-lab/assistant.js?v=3",
+  "/Grammar-context-lab/assistant.js?v=4",
   "/Grammar-context-lab/dictionary.js",
   "/Grammar-context-lab/video-lang.js",
   "/Grammar-context-lab/manifest.json",

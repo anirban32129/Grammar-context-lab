@@ -406,8 +406,39 @@
   }
 
   function startWordMic(targetWord, btn, resEl){
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var bar = document.getElementById("practiceBar");
+    if (window.AndroidBridge && typeof window.AndroidBridge.startSpeech === "function") {
+      document.querySelectorAll(".spk-btn.mic.rec").forEach(function(x){ x.classList.remove("rec"); });
+      btn.classList.add("rec");
+      resEl.className = "mic-res";
+      resEl.textContent = "Listening…";
+      bar.innerHTML = 'Listening for <strong>' + targetWord + '</strong>… speak clearly now!';
+      var target = targetWord.toLowerCase();
+      window.__androidVoiceEvent = function(type, text){
+        if (type === "final") {
+          var heard = String(text || "").toLowerCase().trim();
+          if (heard && (heard === target || heard.indexOf(target) !== -1)) {
+            resEl.className = "mic-res ok";
+            resEl.textContent = "✓ Great! Heard: " + heard;
+            bar.innerHTML = '✓ Nice pronunciation of <strong>' + targetWord + '</strong>!';
+          } else if (heard) {
+            resEl.className = "mic-res try";
+            resEl.textContent = "Heard: \"" + heard + "\" — try again";
+            bar.innerHTML = 'I heard <strong>"' + heard + '"</strong> instead of <strong>"' + targetWord + '"</strong>. Tap Slow (0.65×) and try once more!';
+          }
+        } else if (type === "not-allowed") {
+          showMicHelp(bar, resEl, "denied");
+        } else if (type === "no-speech" || type === "error") {
+          resEl.className = "mic-res try";
+          resEl.textContent = type === "no-speech" ? "No speech heard" : "Try again";
+        } else if (type === "end") {
+          btn.classList.remove("rec");
+        }
+      };
+      try { window.AndroidBridge.startSpeech(currentAccent); } catch (e) { btn.classList.remove("rec"); showMicHelp(bar, resEl, "denied"); }
+      return;
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       showMicHelp(bar, resEl, "unsupported");
       return;
@@ -538,6 +569,6 @@
   });
 })();
 </script>
-<script src="assistant.js?v=3" defer></script>
+<script src="assistant.js?v=4" defer></script>
 </body>
 </html>
